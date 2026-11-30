@@ -39,7 +39,7 @@ PLAN_ASSETS_DIR = BASE_DIR / "plan_assets"
 PLAN_ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
 KALODATA_API_BASE = "https://ttvip.sj88ai.com/final/api"
-DEFAULT_PORT = 8765
+DEFAULT_PORT = 8766
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

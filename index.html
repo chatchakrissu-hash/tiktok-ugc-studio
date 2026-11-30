@@ -3394,7 +3394,7 @@
     let monthlyPlanData = null;
     let planViewMode = 'today';
     let planDoneMap = {};
-    const LOCAL_PLANNER_BASE = 'http://127.0.0.1:8765';
+    const LOCAL_PLANNER_BASE = 'http://127.0.0.1:8766';
 
     function getPlanDoneStorageKey(planId) {
       return `AGY_TIKTOK_PLAN_DONE_${planId || 'default'}`;
@@ -3438,7 +3438,7 @@
           return;
         }
       } catch (e) { }
-      alert('ระบบจัดตารางรายเดือนทำงานบนคอมพิวเตอร์เจ้าของช่องครับ:\n\n👉 ดับเบิลคลิกไฟล์ "จัดตารางคลิปรายเดือน_TikTok" บนหน้าจอ Desktop แล้วระบบจะเปิดหน้าจัดตาราง (http://127.0.0.1:8765/planner.html) ขึ้นมาทันทีครับ!');
+      alert('ระบบจัดตารางรายเดือนทำงานบนคอมพิวเตอร์เจ้าของช่องครับ:\n\n👉 ดับเบิลคลิกไฟล์ "จัดตารางคลิปรายเดือน_TikTok" บนหน้าจอ Desktop แล้วระบบจะเปิดหน้าจัดตาราง (http://127.0.0.1:8766/planner.html) ขึ้นมาทันทีครับ!');
     }
 
     function selectStyleChipByNumber(styleNum) {
