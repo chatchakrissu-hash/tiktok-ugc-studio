@@ -18,7 +18,7 @@ USER_AGENTS = [
 ]
 
 
-def api_get(path: str) -> dict | list:
+def api_get(path: str, timeout: int = 20) -> dict | list:
     req_id = f"catalogeasy-{uuid.uuid4()}"
     url = f"{BASE_API}{path}"
     req = urllib.request.Request(
@@ -30,7 +30,7 @@ def api_get(path: str) -> dict | list:
             "X-Request-ID": req_id,
         },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -100,7 +100,11 @@ def slim_product(p: dict) -> dict | None:
 
 def main(force: bool = False):
     print("🔍 กำลังเช็กสถานะฐานข้อมูล Kalodata ต้นทาง (Stealth Heartbeat)...")
-    stats = api_get("/products/stats")
+    try:
+        stats = api_get("/products/stats", timeout=5)
+    except Exception as e:
+        print(f"ℹ️ เซิร์ฟเวอร์ Kalodata ต้นทางไม่ตอบสนองชั่วคราว ({e}) -> ใช้คลังข้อมูลล่าสุดในเครื่องต่อทันที")
+        return
     total_products = stats.get("total", 0)
     total_revenue = stats.get("total_revenue", 0)
 
@@ -113,7 +117,11 @@ def main(force: bool = False):
         except Exception:
             pass
 
-    cats_raw = api_get("/products/categories")
+    try:
+        cats_raw = api_get("/products/categories")
+    except Exception as e:
+        print(f"ℹ️ โหลดหมวดหมู่ Kalodata ไม่สำเร็จชั่วคราว ({e}) -> ใช้คลังข้อมูลล่าสุดในเครื่องต่อทันที")
+        return
     categories = [c for c in cats_raw if c.get("count", 0) >= 5000]
 
     by_sku: dict[str, dict] = {}
