@@ -1125,6 +1125,7 @@
       </p>
       <div class="key-row">
         <input type="password" id="apiKeyInput" placeholder="วาง Gemini API Key ที่นี่ (เช่น AIza... หรือ AQ...)" />
+        <button class="btn-copy" type="button" id="btnToggleKeyVis" onclick="toggleKeyVisibility()" title="แสดง/ซ่อนคีย์">👁️</button>
         <button class="btn-copy" onclick="saveApiKey()"
           style="background: var(--green); border-color: var(--green); color: #fff;">💾 บันทึกคีย์</button>
         <button class="btn-copy" onclick="copyMagicLink()">🔗
@@ -1837,11 +1838,30 @@
       return s.replace(/[ \t]{2,}/g, ' ').trim();
     }
 
+    function sanitizeApiKey(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      // Extract clean AIza... or AQ.... token even if user accidentally pasted surrounding Thai chat text
+      const m = s.match(/(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{20,})/);
+      if (m) return m[0];
+      // Fallback: strip all whitespace and non-ASCII characters so WebKit fetch never throws Type error
+      return s.replace(/[^\x21-\x7E]/g, '');
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      const btn = document.getElementById('btnToggleKeyVis');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? '🙈' : '👁️';
+    }
+
     // 1. Check URL Hash for #key=...
     (function initKey() {
       const hash = window.location.hash || '';
       if (hash.startsWith('#key=')) {
-        const k = decodeURIComponent(hash.replace('#key=', '').trim());
+        const k = sanitizeApiKey(decodeURIComponent(hash.replace('#key=', '')));
         if (k) {
           localStorage.setItem(STORAGE_KEY, k);
           history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -1851,7 +1871,7 @@
     })();
 
     function getApiKey() {
-      return (localStorage.getItem(STORAGE_KEY) || '').trim();
+      return sanitizeApiKey(localStorage.getItem(STORAGE_KEY) || '');
     }
 
     function updateKeyStatusUI() {
@@ -1875,23 +1895,25 @@
     }
 
     function saveApiKey() {
-      const val = document.getElementById('apiKeyInput').value.trim();
-      if (!val) {
-        alert('กรุณาวาง Gemini API Key ก่อนกดบันทึกครับ');
+      const val = sanitizeApiKey(document.getElementById('apiKeyInput').value);
+      if (!val || val.length < 20) {
+        alert('กรุณาวางเฉพาะรหัส Gemini API Key ที่ขึ้นต้นด้วย AIza... หรือ AQ... ให้ครบก่อนกดบันทึกครับ');
         return;
       }
       localStorage.setItem(STORAGE_KEY, val);
+      quotaExhaustedModels.clear();
       updateKeyStatusUI();
       document.getElementById('keyPanel').classList.remove('open');
     }
 
     function copyMagicLink() {
-      const val = document.getElementById('apiKeyInput').value.trim() || getApiKey();
-      if (!val) {
-        alert('กรุณาใส่ Gemini API Key ก่อนคัดลอกลิงก์ครับ');
+      const val = sanitizeApiKey(document.getElementById('apiKeyInput').value) || getApiKey();
+      if (!val || val.length < 20) {
+        alert('กรุณาใส่เฉพาะรหัส Gemini API Key (AIza... หรือ AQ...) ก่อนคัดลอกลิงก์ครับ');
         return;
       }
       localStorage.setItem(STORAGE_KEY, val);
+      quotaExhaustedModels.clear();
       updateKeyStatusUI();
       const url = window.location.origin + window.location.pathname + '#key=' + encodeURIComponent(val);
       copyToClipboard(url);
@@ -2446,6 +2468,7 @@
         statusText.textContent = `${currentLabel} ⏱️ ${secs} วินาที (ปกติใช้ 15–60 วินาที)`;
       }, 1000);
 
+      let fatalAlertMsg = '';
       for (const modelName of modelsToTry) {
         const ac = new AbortController();
         const timer = setTimeout(() => ac.abort(), PER_MODEL_TIMEOUT_MS);
@@ -2454,13 +2477,12 @@
             ? `โมเดล ${failedModels[failedModels.length - 1]} ไม่ว่าง ➡️ สลับมาใช้ ${modelName} อัตโนมัติ...`
             : `กำลังวิเคราะห์ภาพและเขียนบทด้วย ${modelName}...`;
           statusText.textContent = currentLabel;
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
           const resp = await fetch(url, {
             method: 'POST',
             signal: ac.signal,
             headers: {
-              'Content-Type': 'application/json',
-              'x-goog-api-key': apiKey
+              'Content-Type': 'application/json'
             },
             body: JSON.stringify({
               system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
@@ -2475,6 +2497,16 @@
           const data = await resp.json().catch(() => ({}));
           if (!resp.ok) {
             const errMsg = data.error?.message || `HTTP ${resp.status}`;
+            if (/prepayment credits are depleted|billing/i.test(errMsg)) {
+              fatalAlertMsg = `เครดิตเงิน (Prepayment) ของ API Key นี้หมดแล้วครับ กรุณาเติมเครดิตที่ aistudio.google.com/projects หรือเปลี่ยนใช้คีย์จากโปรเจกต์ฟรีใหม่\n\nรายละเอียด: ${errMsg}`;
+              clearTimeout(timer);
+              break;
+            }
+            if (/API key not valid|API_KEY_INVALID/i.test(errMsg)) {
+              fatalAlertMsg = `API Key ไม่ถูกต้องหรือถูกคัดลอกมาไม่ครบครับ กรุณากดปุ่ม 👁️ เช็กคีย์ในช่องตั้งค่า API Key (ต้องขึ้นต้นด้วย AIza... หรือ AQ...)\n\nรายละเอียด: ${errMsg}`;
+              clearTimeout(timer);
+              break;
+            }
             if (resp.status === 429 || resp.status === 404 || /quota|limit:\s*0|no longer available/i.test(errMsg)) {
               quotaExhaustedModels.add(modelName);
             }
@@ -2508,7 +2540,11 @@
       clearInterval(tick);
       statusBox.classList.remove('show');
       btn.disabled = false;
-      alert('ตอนนี้เซิร์ฟเวอร์ Gemini ไม่ว่างทุกโมเดล (Google แจ้งว่ามีคนใช้งานหนาแน่น) กรุณารอ 1–2 นาทีแล้วกดใหม่อีกครั้งครับ\n\nรายละเอียด: ' + (lastErr ? lastErr.message : 'Unknown error'));
+      if (fatalAlertMsg) {
+        alert(fatalAlertMsg);
+      } else {
+        alert('ตอนนี้เซิร์ฟเวอร์ Gemini ไม่ว่างทุกโมเดล (Google แจ้งว่ามีคนใช้งานหนาแน่น) กรุณารอ 1–2 นาทีแล้วกดใหม่อีกครั้งครับ\n\nรายละเอียด: ' + (lastErr ? lastErr.message : 'Unknown error'));
+      }
     }
 
     function parseGeminiJson(rawText) {
