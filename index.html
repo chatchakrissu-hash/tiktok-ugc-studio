@@ -1139,7 +1139,7 @@
         <div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:17.5px; font-weight:800; color:var(--text);" id="planBoardTitle">📅
-              ตารางสั่งทำคลิปประจำเดือน (7 Omni × 16 แนว)</span>
+              ตารางสั่งทำคลิปประจำเดือน (7 Omni × 18 แนว)</span>
             <span class="badge-skill" id="planBoardBadge"
               style="background:rgba(255,214,0,0.16); color:var(--gold); border-color:rgba(255,214,0,0.45);">กำลังตรวจตารางล่าสุด...</span>
           </div>
@@ -1341,7 +1341,7 @@
 
         <div>
           <div class="section-label">
-            3. เลือกแนวคลิปจาก 16 แนวหลัก (12 แนวครีเอเตอร์ + 4 แนวฮาร์ดเซล โกดัง/โรงงาน/หน้าร้าน)
+            3. เลือกแนวคลิปจาก 18 แนวหลัก (12 แนวครีเอเตอร์ + 4 แนวฮาร์ดเซล + 2 แนว POV 2 สเต็ป/ใส่เพลง TikTok)
             <span class="opt-tag">เลือก 1 แนว หรือให้ AI เลือกแนวที่หยุดนิ้วดีที่สุดให้อัตโนมัติ</span>
           </div>
           <div class="chips" id="styleChips">
@@ -1430,6 +1430,30 @@
               onclick="selectChip(this)">
               📦 16. คนงานแพ็กของหน้าคลัง (โชว์ของจริงก่อนส่ง + โปรราคาคลัง)
             </div>
+            <!-- 2 New 2-Step Thai POV / Roadside Silent-Music Styles -->
+            <div class="chip" style="border-color: rgba(37,244,238,0.65); background: rgba(37,244,238,0.08);"
+              data-val="17. POV งานมือริมถนน/กลางแจ้ง ไม่พูด+ใส่เพลง TikTok (Roadside Hands-Only Silent Loop [music]): ฉากริมถนนไทย ลานจอดรถ หรือหน้าบ้านกลางแจ้งแสงแดดธรรมชาติ เห็นแต่มือหยิบ/พลิก/โชว์ของจริงชัดๆ 6-8 วินาทีวนลูป ไม่มีบทพูด (เติม [music] ในชื่อไฟล์อัตโนมัติ เพื่อให้บอทกดเพลงเชิงพาณิชย์ในรายการโปรด TikTok)"
+              onclick="selectChip(this)">
+              🛣️ 17. POV งานมือริมถนน/กลางแจ้ง (ไม่พูด + ใส่เพลง TikTok [music])
+            </div>
+            <div class="chip" style="border-color: rgba(16,185,129,0.65); background: rgba(16,185,129,0.08);"
+              data-val="18. POV สาธิตใช้งานจริงบ้านไทย 2 สเต็ป (Thai Home Real-Use Demo POV — สไตล์ปืนพ่นโฟมล้างรถ): บังคับฉากบ้านคนไทยธรรมดา บ้านปูน/บ้านไม้/ลานซักล้าง/หน้าบ้าน/ราวตากผ้า ห้ามฉากสตูดิโอหรือบ้านหรู เห็นแต่มือกำลังใช้งานสินค้าจริง (ถ้าเป็นสกินแคร์ให้เทสต์บนหลังมือ/ท้องแขน) แนะนำเจนภาพนิ่ง 3.1 ตรวจสินค้าตรงปกก่อนนำไปขยับในข้อ 3"
+              onclick="selectChip(this)">
+              🏡 18. POV สาธิตใช้งานจริงบ้านไทย 2 สเต็ป (สไตล์ปืนพ่นโฟม — ห้ามหรู)
+            </div>
+          </div>
+          <div id="audioModeBar"
+            style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; margin-bottom:10px; padding:10px 12px; border-radius:12px; background:var(--card-2); border:1px solid var(--border);">
+            <span style="font-size:12.5px; font-weight:700; color:var(--muted);">🔊 โหมดเสียงคลิป:</span>
+            <button type="button" class="btn-copy active-audio-mode" data-audio="voice" onclick="selectAudioMode('voice')"
+              style="border-color:var(--green); background:rgba(16,185,129,0.16); color:var(--text);">
+              🎙️ มีบทพูดไทย + เสียงใช้งานจริง
+            </button>
+            <button type="button" class="btn-copy" data-audio="music" onclick="selectAudioMode('music')"
+              style="border-color:var(--border); color:var(--muted);">
+              🎵 ไม่พูด + ใส่เพลงรายการโปรด TikTok อัตโนมัติ (เติม [music] ในชื่อไฟล์)
+            </button>
+            <span id="audioModeHint" style="font-size:11.8px; color:var(--muted); margin-left:auto;"></span>
           </div>
           <input type="text" id="customStyle"
             placeholder="พิมพ์สั่งแนวความต้องการเพิ่มเติมได้ตามใจชอบ เช่น 'ขอคนงานผู้ชายยืนหน้าลังสินค้าในโกดัง พูดเสียงดังฟังชัดเน้นโปรลดหนัก' (หรือเว้นว่างไว้ได้เลย)..." />
@@ -1597,6 +1621,13 @@
 
       <!-- 3. Gemini Omni Video Prompt -->
       <div class="card">
+        <div id="twoStepPovBanner"
+          style="display:none; background:rgba(37,244,238,0.09); border:1px solid rgba(37,244,238,0.55); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:13.2px; line-height:1.65;">
+          <b>🎯 สูตร 2 สเต็ปกันสินค้าเพี้ยน (สำหรับแนว 17 / 18):</b><br>
+          1) เลื่อนลงไปก๊อป <b>ข้อ 3.1 (Prompt เฟรมแรก)</b> + แนบรูปสินค้าจริง → เจนภาพนิ่ง 9:16 <b>ตรวจด้วยตาว่าสินค้า/โลโก้/ทรงตรงปก 100%</b> ก่อน (ถ้าเพี้ยนเจนใหม่ตรงนี้ได้เลย ไม่เปลืองโควตาวิดีโอ)<br>
+          2) เมื่อได้ภาพนิ่งที่เป๊ะแล้ว ค่อยกดปุ่ม <b>"🖼️ โหมดเฟรม: แนบภาพเฟรมแรก (ข้อ 3.1)"</b> ด้านล่างแล้วนำภาพนั้นไปสั่งขยับเบาๆ แค่การกระทำเดียว!
+          <span id="twoStepMusicNote" style="display:none; color:var(--accent-2); font-weight:700;"><br>🎵 โหมด [music] เปิดอยู่: คลิปนี้ไม่มีบทพูด (6–8 วิ) — ชื่อไฟล์จะมี [music] ต่อท้ายเพื่อให้บอทใส่เพลงเชิงพาณิชย์จากรายการโปรด TikTok อัตโนมัติ!</span>
+        </div>
         <div class="out-header">
           <div class="out-title">3. 🤖 Gemini Omni Video Prompt (ล็อกทรงสินค้า + กำกับมุมกล้อง/แสงวัสดุ DirectorSKILL +
             บทพูดไทย + เสียง Foley)</div>
@@ -1724,6 +1755,7 @@
     const quotaExhaustedModels = new Set();
     let uploadedImages = []; // { mimeType, base64, dataUrl }
     let selectedChipStyle = 'auto';
+    let selectedAudioMode = 'voice';
     let selectedLivelyStyle = 'auto';
     let lastResultData = null;
 
@@ -2108,10 +2140,34 @@
       `).join('');
     }
 
+    function selectAudioMode(mode, skipPreviewSync = false) {
+      selectedAudioMode = mode === 'music' ? 'music' : 'voice';
+      document.querySelectorAll('#audioModeBar [data-audio]').forEach(btn => {
+        const isOn = btn.getAttribute('data-audio') === selectedAudioMode;
+        btn.style.borderColor = isOn ? (selectedAudioMode === 'music' ? 'var(--accent-2)' : 'var(--green)') : 'var(--border)';
+        btn.style.background = isOn ? (selectedAudioMode === 'music' ? 'rgba(37,244,238,0.18)' : 'rgba(16,185,129,0.16)') : '';
+        btn.style.color = isOn ? 'var(--text)' : 'var(--muted)';
+        btn.style.fontWeight = isOn ? '700' : '';
+      });
+      const hint = document.getElementById('audioModeHint');
+      if (hint) {
+        hint.textContent = selectedAudioMode === 'music'
+          ? '✅ จะเติม [music] ท้ายชื่อไฟล์ & เจนพรอมต์คลิปสั้น 6–8 วิแบบไม่พูด'
+          : '✅ เจนบทพูดไทย 10 วิ + เสียง Foley ตามปกติ';
+      }
+      if (!skipPreviewSync) updateLiveFilenamePreview();
+    }
+
     function selectChip(el) {
       document.querySelectorAll('#styleChips .chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
       selectedChipStyle = el.getAttribute('data-val');
+      // Auto-sync audio mode: Style 17 defaults to [music]; Styles 1-16 & 18 default to voice (user can toggle manually after)
+      if (/^17\.\s/.test(String(selectedChipStyle || ''))) {
+        selectAudioMode('music', false);
+      } else {
+        selectAudioMode('voice', false);
+      }
     }
 
     function selectLivelyChip(el) {
@@ -2290,7 +2346,7 @@
 ตอบกลับเป็น JSON Object ตามโครงสร้างนี้เท่านั้น (ห้ามมีข้อความอื่นนอก JSON):
 {
   "exact_product_name_from_image": "ถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำ (Exact OCR Verbatim) ทุกตัวอักษร ไม่ตัดคำ ไม่สรุปย่อ",
-  "selected_style_name": "ชื่อแนวคลิปที่เลือกใช้จาก 16 แนว พร้อมเหตุผลสั้นๆ 1 ประโยค",
+  "selected_style_name": "ชื่อแนวคลิปที่เลือกใช้จาก 18 แนว พร้อมเหตุผลสั้นๆ 1 ประโยค",
   "product_title": "ชื่อสินค้าและรุ่น/สีที่วิเคราะห์ได้",
   "product_summary": "สรุปภาพรวมสินค้า จุดขายหลัก การจัดแสงตามวัสดุ (DirectorSKILL) และเพดานราคาแบบเซฟ",
   "specs": [
@@ -2302,7 +2358,7 @@
     {"label": "คุณสมบัติเด่น", "value": "..."},
     {"label": "องค์ประกอบความมีชีวิตชีวา & สถานการณ์ธรรมชาติ", "value": "เช่น เปิดด้วยซีนตื่นนอนบิดขี้เกียจยามเช้า / มีน้องแมวเดินผ่านและลูกบอลกลิ้งข้างพรม / มีคนงานเดินยกของแพ็กกล่องในฉากหลังโกดัง"},
     {"label": "ราคาในภาพ ➡️ คำพูดราคาแบบเซฟ", "value": "เช่น ในภาพ 79 บาท (ลด 78%) ➡️ ใช้คำว่า 'งบไม่ถึงร้อย / แบงก์ร้อยมีทอน' และ 'ลด 75%'"},
-    {"label": "แนวคลิปที่ใช้ (จาก 16 แนว)", "value": "..."}
+    {"label": "แนวคลิปที่ใช้ (จาก 18 แนว)", "value": "..."}
   ],
   "voiceover_10s": "บทพูด TikTok 10 วินาที (ประมาณ 25-32 คำไทย พูดเป็นธรรมชาติสอดคล้องกับสถานการณ์ในฉาก เซฟราคาและส่วนลดตามกฎ ปิดท้ายชวนดูที่ตะกร้าเหลืองซ้ายล่าง)...",
   "storyboard": [
@@ -2420,8 +2476,23 @@
       const styleInstruction = customStyle
         ? `แนวความต้องการของผู้ใช้: ${customStyle} (แนวหลักที่เลือก: ${selectedChipStyle})`
         : (selectedChipStyle === 'auto'
-          ? 'แนวความต้องการ: ให้วิเคราะห์สินค้าแล้วเลือก 1 แนวจาก 16 แนวหลักที่หยุดนิ้วและเหมาะกับสินค้านี้มากที่สุดโดยอัตโนมัติ'
+          ? 'แนวความต้องการ: ให้วิเคราะห์สินค้าแล้วเลือก 1 แนวจาก 18 แนวหลักที่หยุดนิ้วและเหมาะกับสินค้านี้มากที่สุดโดยอัตโนมัติ (แนว 1–16 มีบทพูด, แนว 17 ริมถนนไม่พูด+ใส่เพลง, แนว 18 บ้านไทย 2 สเต็ป)'
           : `แนวความต้องการ: ${selectedChipStyle}`);
+
+      const isPovThaiHome = /(?:^|\b)(?:17|18)\.\s|POV งานมือริมถนน|POV สาธิตใช้งานจริงบ้านไทย/i.test(`${customStyle} ${selectedChipStyle}`);
+      const isMusicSilentMode = selectedAudioMode === 'music';
+      const povThaiHomeRule = isPovThaiHome
+        ? `\n🏡 กฎพิเศษแนว 17/18 (2-Step Ultra-Photorealistic Thai POV):
+- ฉากหลังต้องเป็น "บ้านคนไทยธรรมดา หรือริมถนนไทยจริง" (เช่น บ้านปูน บ้านไม้ หน้าบ้านมีราวตากผ้า ลานซักล้าง ครัวบ้านๆ หรือริมถนนไทย/ลานจอดรถมีต้นไม้และแสงแดดธรรมชาติ) ห้ามใช้ฉากสตูดิโอหรือบ้านหรูเกินจริงเด็ดขาด!
+- ต้องเน้น "มือกำลังใช้งานสินค้าจริง" ไม่ใช่แค่ถือสินค้าโชว์เฉยๆ (ถ้าเป็นสกินแคร์/ครีม/เซรั่ม ให้ทดลองบนหลังมือหรือท้องแขน เลี่ยงการโชว์หน้าคน)
+- เขียน keyframe_image_prompt (ข้อ 3.1) ให้ละเอียดเป็นพิเศษสำหรับนำไปเจนภาพนิ่ง 9:16 ตรวจสินค้าตรงปกก่อน 100% (ล็อกทรง สี โลโก้ สัดส่วน มือ 5 นิ้วเป็นธรรมชาติ) แล้วให้ kling_master_prompt อ้างอิงเริ่มจากภาพนิ่งเฟรมแรกนั้นและสั่งขยับแค่การกระทำเดียว`
+        : '';
+      const audioModeRule = isMusicSilentMode
+        ? `\n🎵 โหมดเสียง [music] (ไม่พูด + ใส่เพลงในแอป TikTok — สำคัญมาก):
+- คลิปนี้ต้องเป็นคลิปสั้น 6–8 วินาที แนวตั้ง 9:16 แบบ **เห็นแต่มือและตัวสินค้า (hands-only / POV framing, NO face visible)** วนลูปง่าย
+- **ห้ามใส่บทพูดภาษาไทยหรือคำสั่งให้คนพูดเด็ดขาด!** ในฟิลด์ voiceover_10s ให้เขียนสั้นๆ เป็นข้อความแนะนำ Visual Hook 1 บรรทัดสำหรับแปะ/อ่านเข้าใจเท่านั้น (ขึ้นต้นด้วย "[โหมดใส่เพลง TikTok — ไม่พูด] ...")
+- ใน kling_master_prompt ต้องระบุชัดเจนว่า: "6–8 seconds continuous shot, silent creator (NO voiceover, NO dialogue, NO speaking, NO background music — subtle natural physical foley only)" เพื่อไม่ให้ AI สร้างเสียงพูดหลอนๆ ทับเพลง TikTok`
+        : '';
 
       const randomAngle = pickRandomScenarioSeed();
       const hookArchetype = pickNextHookArchetype(`${customStyle} ${selectedChipStyle}`);
@@ -2454,7 +2525,7 @@
       });
 
       userPromptParts.push({
-        text: `กรุณาวิเคราะห์ข้อมูลจากภาพสินค้าที่แนบมานี้ ${infoText ? `(ข้อมูลเพิ่มเติมจากผู้ใช้: ${infoText})` : ''}\n${styleInstruction}\n${livelyInstruction}${planAngleInstruction}\nจำกฎเหล็ก:\n0) ต้องถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำครบทุกตัวอักษรใส่ใน exact_product_name_from_image (ส่วนในบทพูด ปก แคปชั่น ตะกร้า ห้ามมีคำว่า ปวดหลัง/แก้ปวดหลัง/ไม่ปวดหลัง/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% เด็ดขาด)\n1) ห้ามเปิดบทพูดด้วยคำว่า "เบื่อไหม...", "ใครเคย...", "ทุกคน วันนี้..." และห้ามพูดคำว่า "จะรอดหรือร่วง" เด็ดขาด! รอบนี้ต้องเปิดใน 1.5 วิแรกตามสูตรฮุคประจำรอบคือ -> ${hookArchetype} <- และต้องใส่อินเนอร์เสียงพูดภาษาอังกฤษแบบเร้าใจมีชีวิตชีวาใน Video Prompt (ห้ามใช้คำว่า speaking warmly)\n2) คุม Lip-Sync vs Hands-Only: ถ้าเห็นหน้าคนต้องระบุให้ปากขยับพูดภาษาไทยเป๊ะตามบท (accurate Thai lip-sync, never silent smiling face); ถ้าใช้เสียงบรรยายนอกจอให้ถ่ายเฉพาะมือกับสินค้า (hands-only below-chin framing)\n3) ห้ามพูดคำว่า "ราคาหลักสิบ" ให้ปัดเป็นเพดานราคาปลอดภัย (เช่น 79 บาท -> "งบไม่ถึงร้อย / แบงก์ร้อยมีทอน", 2XX บาท -> "สามร้อยมีทอน") และถ้าพูด % ส่วนลด ต้องปัดลงให้ต่ำกว่าในภาพและลงท้ายด้วย 0 หรือ 5 เท่านั้น (เช่น 78% -> 75%)\n4) ห้ามมีข้อความขึ้นในคลิปและใน Storyboard และต้องใส่ "no background music" ใน Negatives ของ Gemini Omni Video Prompt (ฟิลด์ kling_master_prompt) พร้อมใส่บล็อก [Living Background & Natural Life Detail] และห้ามใช้ไวยากรณ์ Kling อย่าง <<<image_1>>> หรือ ++\n5) ชุดแฮชแท็กต้องมี 5 แบบ แบบละ 5 แฮชแท็กเป๊ะๆ`
+        text: `กรุณาวิเคราะห์ข้อมูลจากภาพสินค้าที่แนบมานี้ ${infoText ? `(ข้อมูลเพิ่มเติมจากผู้ใช้: ${infoText})` : ''}\n${styleInstruction}\n${livelyInstruction}${planAngleInstruction}${povThaiHomeRule}${audioModeRule}\nจำกฎเหล็ก:\n0) ต้องถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำครบทุกตัวอักษรใส่ใน exact_product_name_from_image (ส่วนในบทพูด ปก แคปชั่น ตะกร้า ห้ามมีคำว่า ปวดหลัง/แก้ปวดหลัง/ไม่ปวดหลัง/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% เด็ดขาด)\n1) ${isMusicSilentMode ? 'โหมด [music]: ห้ามแต่งบทพูดใน Video Prompt ให้เน้นช็อตใช้งานจริงด้วยมือล้วน 6–8 วิ วนลูปสวยๆ!' : 'ห้ามเปิดบทพูดด้วยคำว่า "เบื่อไหม...", "ใครเคย...", "ทุกคน วันนี้..." และห้ามพูดคำว่า "จะรอดหรือร่วง" เด็ดขาด! รอบนี้ต้องเปิดใน 1.5 วิแรกตามสูตรฮุคประจำรอบคือ -> ' + hookArchetype + ' <- และต้องใส่อินเนอร์เสียงพูดภาษาอังกฤษแบบเร้าใจมีชีวิตชีวาใน Video Prompt (ห้ามใช้คำว่า speaking warmly)'}\n2) คุม Lip-Sync vs Hands-Only: ${isMusicSilentMode ? 'ต้องเป็น hands-only / POV framing ไม่เห็นหน้าคนเด็ดขาด!' : 'ถ้าเห็นหน้าคนต้องระบุให้ปากขยับพูดภาษาไทยเป๊ะตามบท (accurate Thai lip-sync, never silent smiling face); ถ้าใช้เสียงบรรยายนอกจอให้ถ่ายเฉพาะมือกับสินค้า (hands-only below-chin framing)'}\n3) ห้ามพูดคำว่า "ราคาหลักสิบ" ให้ปัดเป็นเพดานราคาปลอดภัย (เช่น 79 บาท -> "งบไม่ถึงร้อย / แบงก์ร้อยมีทอน", 2XX บาท -> "สามร้อยมีทอน") และถ้าพูด % ส่วนลด ต้องปัดลงให้ต่ำกว่าในภาพและลงท้ายด้วย 0 หรือ 5 เท่านั้น (เช่น 78% -> 75%)\n4) ห้ามมีข้อความขึ้นในคลิปและใน Storyboard และต้องใส่ "no background music" ใน Negatives ของ Gemini Omni Video Prompt (ฟิลด์ kling_master_prompt) พร้อมใส่บล็อก [Living Background & Natural Life Detail] และห้ามใช้ไวยากรณ์ Kling อย่าง <<<image_1>>> หรือ ++\n5) ชุดแฮชแท็กต้องมี 5 แบบ แบบละ 5 แฮชแท็กเป๊ะๆ`
       });
 
       const modelsToTry = getModelQueue();
@@ -2583,11 +2654,13 @@
       return 'Expressive, curious, high-conviction Thai creator voice opening with an immediate scroll-stopping hook, lively pitch inflection, and genuine impressed "wow!" energy on the reveal (NEVER flat or monotone)';
     }
 
-    function ensureVoiceAndNoTextInKlingPrompt(klingPrompt, cleanScript, styleText = '') {
+    function ensureVoiceAndNoTextInKlingPrompt(klingPrompt, cleanScript, styleText = '', isMusicMode = false) {
       let kp = String(klingPrompt || '').trim()
         .replace(/\.{0,3}\s*จะรอดหรือร่วง\s*(?:มาดู)?\s*[?!]*/g, ' ของจริงตรงปกแค่ไหนดู!');
+      const isRoadsideOrThaiHome = /(?:^|\b)(?:17|18)\.\s|ริมถนน|บ้านไทย|roadside|thai home/i.test(String(styleText || ''));
       const voiceDirection = buildVoiceActingDirection(styleText);
-      const isHandsOnlyPov = /(?:^|\b)(?:3\.|4\.|Hands-Only|POV Experience)\b/i.test(String(styleText || ''))
+      const isHandsOnlyPov = isMusicMode
+        || /(?:^|\b)(?:3\.|4\.|17\.|18\.|Hands-Only|POV Experience|POV งานมือ|POV สาธิต)\b/i.test(String(styleText || ''))
         || /hands-only|hands only|below-chin|no face visible/i.test(kp);
 
       // Convert any leftover Kling-only syntax into natural language for Gemini Omni
@@ -2595,6 +2668,22 @@
         .replace(/\[Subject\s*&\s*Invariant Lock\]/gi, '[Product Lock]')
         .replace(/<<<\s*image_\d+\s*>>>\s*,?\s*/gi, 'The product in the attached photo: ')
         .replace(/\+\+([^+]+)\+\+/g, '$1');
+
+      if (isMusicMode) {
+        // Strip any stray voiceover / Thai dialogue blocks when using TikTok commercial music mode
+        kp = kp.replace(/\[Voiceover\s*\/?\s*Thai Dialogue Script\][^\n]*(?:\n[^\n\[]*)*/gi, '');
+        if (!/single continuous shot|no scene cuts/i.test(kp)) {
+          kp = `[Format]: Photorealistic vertical 9:16 TikTok product video, 7 seconds (loop-friendly). Single continuous shot, no scene cuts.\n\n${kp}`;
+        }
+        if (isRoadsideOrThaiHome && !/ordinary Thai|everyday Thai/i.test(kp)) {
+          kp += `\n\n[Realism Setting Lock]: Everyday ordinary Thai environment (local concrete/wooden house porch, laundry rack, street-side parked cars, tropical trees bokeh in natural daylight — NO luxury studio, NO fake perfection). Hands actively using the product.`;
+        }
+        kp += `\n\n[Camera Framing & Silent Audio Lock (TikTok Music Mode)]: Keep framing strictly on hands and the product (POV / below-chin only, NO person's face visible). NO voiceover, NO dialogue, NO speaking, NO background music (subtle natural physical foley only — music will be added from TikTok Commercial Sounds upon upload).`;
+        if (!/no on-screen text/i.test(kp)) {
+          kp += `\n\n[Strict Visual Rule]: Generate NO text, no on-screen text, no captions, no subtitles, no logos, no watermarks, no animation overlays, no extra products, natural hands with five fingers.`;
+        }
+        return kp.trim();
+      }
 
       // Upgrade any weak / flat voiceover descriptions into expressive high-inner acting direction
       kp = kp.replace(
@@ -2605,6 +2694,9 @@
       // Prevent unwanted scene cuts (single continuous take is the most stable for product videos)
       if (!/single continuous shot|no scene cuts/i.test(kp)) {
         kp = `[Format]: Photorealistic vertical 9:16 TikTok product video, 10 seconds. Single continuous shot, no scene cuts.\n\n${kp}`;
+      }
+      if (isRoadsideOrThaiHome && !/ordinary Thai|everyday Thai/i.test(kp)) {
+        kp += `\n\n[Realism Setting Lock]: Everyday ordinary Thai home or local roadside setting (concrete/wooden house, laundry rack, porch, natural daylight — NO luxury studio). Hands actively using the product.`;
       }
       // Ensure the Thai voiceover script is embedded inside the video prompt with dynamic vocal inner
       if (cleanScript && !kp.includes(cleanScript.slice(0, 15))) {
@@ -2755,9 +2847,18 @@
         `วิเคราะห์สินค้า: ${safeTitle}\n${styleBanner}${safeSummary}\n` +
         specs.map(s => `- ${s.label}: ${s.value}`).join('\n');
 
-      // 1. Script 10s
+      // 1. Script 10s (or Silent TikTok Music note)
+      const isMusicOut = selectedAudioMode === 'music';
       const cleanScript = sanitizeTikTokText((d.voiceover_10s || '').replace(/^"|"$/g, ''));
-      document.getElementById('scriptBox').textContent = `"${cleanScript}"`;
+      document.getElementById('scriptBox').textContent = isMusicOut
+        ? `🔇 [โหมดไม่พูด + ใส่เพลง TikTok อัตโนมัติ (6–8 วิ)]\n${cleanScript || 'ไม่ต้องพูด — เน้นช็อตมือสาธิตชัดๆ และใส่ป้ายชื่อไฟล์ [music] ให้บอทเลือกเพลงเชิงพาณิชย์ในรายการโปรด TikTok'}`
+        : `"${cleanScript}"`;
+
+      const twoStepBanner = document.getElementById('twoStepPovBanner');
+      const twoStepMusicNote = document.getElementById('twoStepMusicNote');
+      const isTwoStepStyle = /(?:^|\b)(?:17|18)\.\s|POV งานมือริมถนน|POV สาธิตใช้งานจริงบ้านไทย/i.test(`${d.selected_style_name || ''} ${selectedChipStyle || ''}`);
+      if (twoStepBanner) twoStepBanner.style.display = (isTwoStepStyle || isMusicOut) ? 'block' : 'none';
+      if (twoStepMusicNote) twoStepMusicNote.style.display = isMusicOut ? 'inline' : 'none';
 
       // 2. Storyboard (4-Column DirectorSKILL + video-shotcraft Commercial Shot Table)
       const sb = d.storyboard || [];
@@ -2786,7 +2887,7 @@
 
       // 3. Gemini Omni Video Prompt (with embedded Thai speech + vocal inner + lip-sync lock + DirectorSKILL lighting/blocking + Foley + no-text lock)
       const styleContext = `${d.selected_style_name || ''} ${selectedChipStyle || ''}`;
-      const finalKlingPrompt = ensureVoiceAndNoTextInKlingPrompt(d.kling_master_prompt, cleanScript, styleContext);
+      const finalKlingPrompt = ensureVoiceAndNoTextInKlingPrompt(d.kling_master_prompt, cleanScript, styleContext, selectedAudioMode === 'music');
       document.getElementById('klingPromptBox').textContent = finalKlingPrompt;
 
       // 3.1 Start Frame + 3.2 End Frame + 3.3 Storyboard grid image prompts (AI output, or built from the storyboard)
@@ -3117,11 +3218,17 @@
       return s || 'คลิปสินค้า_TikTok';
     }
 
-    function buildSafeVideoFilename(sku, fullName, angleCode = '') {
+    function buildSafeVideoFilename(sku, fullName, angleCode = '', forceMusic = null) {
       const cleanSku = extractCleanSku(sku);
-      let cleanName = sanitizeFilenamePart(String(fullName || '').replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, ' '));
+      let cleanName = sanitizeFilenamePart(
+        String(fullName || '')
+          .replace(/\s*\[(?:tiktok_)?music\]|\s*\[ใส่เพลง(?:ตต|tiktok)?\]/gi, ' ')
+          .replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, ' ')
+      );
       const code = String(angleCode || '').trim().toUpperCase();
       if (/^A[1-3]$/.test(code)) cleanName = `${cleanName} [${code}]`;
+      const useMusic = forceMusic === null ? (selectedAudioMode === 'music') : Boolean(forceMusic);
+      if (useMusic) cleanName = `${cleanName} [music]`;
       return cleanSku ? `${cleanSku}__${cleanName}` : cleanName;
     }
 
@@ -3479,7 +3586,7 @@
 
     function selectStyleChipByNumber(styleNum) {
       const num = parseInt(styleNum, 10);
-      if (!num || num < 1 || num > 16) return;
+      if (!num || num < 1 || num > 18) return;
       const targetPrefix = `${num}. `;
       const chips = Array.from(document.querySelectorAll('#styleChips .chip'));
       const matched = chips.find(c => (c.getAttribute('data-val') || '').startsWith(targetPrefix));
@@ -3566,12 +3673,14 @@
         infoEl.value = extraLines.join('\n');
       }
 
-      // 2. Auto-select scheduled Style Chip (1..16)
+      // 2. Auto-select scheduled Style Chip (1..18) & sync [music] audio mode
       selectStyleChipByNumber(sl.style_num);
+      const slotHasMusic = Number(sl.style_num) === 17 || /\[(?:tiktok_)?music\]|\[ใส่เพลง/i.test(String(sl.safe_filename || ''));
+      selectAudioMode(slotHasMusic ? 'music' : 'voice', true);
       updateLiveFilenamePreview();
 
       // 3. Copy safe Drive filename immediately
-      const fname = sl.safe_filename || buildSafeVideoFilename(sl.sku, sl.name);
+      const fname = sl.safe_filename || buildSafeVideoFilename(sl.sku, sl.name, sl.angle_code, slotHasMusic);
       copyToClipboard(fname);
 
       // 4. Load product image (relative ./plan_assets/... or TikTok CDN CORS) into Studio

@@ -581,7 +581,8 @@
             TikTok Monthly Content Planner & Admin
             <span class="badge badge-winner" id="serverStatusBadge">🔄 กำลังเชื่อมต่อเซิร์ฟเวอร์...</span>
           </h1>
-          <p>คำนวณตาราง 7 Omni × 16 แนว จากไฟล์ยอดขายจริง + คัดตัวขายดี/ปัดตก/ดาวรุ่ง + แทรกตัวอย่างฟรี 3 คลิป + พุชขึ้นเว็บให้น้องใน 1 คลิก</p>
+          <p>คำนวณตาราง 7 Omni × 18 แนว จากไฟล์ยอดขายจริง + คัดตัวขายดี/ปัดตก/ดาวรุ่ง + แทรกตัวอย่างฟรี 3 คลิป +
+            พุชขึ้นเว็บให้น้องใน 1 คลิก</p>
         </div>
       </div>
       <div class="header-actions">
@@ -590,7 +591,8 @@
         </a>
         <button type="button" class="btn" onclick="toggleTheme()" id="themeBtn">🌙 โหมดมืด</button>
         <button type="button" class="btn" onclick="exportExcel()" id="btnExportExcel">📥 โหลด Excel (.xlsx)</button>
-        <button type="button" class="btn btn-green" onclick="publishToGitHub()" id="btnPublish">🚀 อัปเดตตารางขึ้นเว็บให้น้อง</button>
+        <button type="button" class="btn btn-green" onclick="publishToGitHub()" id="btnPublish">🚀
+          อัปเดตตารางขึ้นเว็บให้น้อง</button>
       </div>
     </div>
 
@@ -627,9 +629,11 @@
           onchange="handleSalesFiles(this.files)" />
         <label for="salesFileInput" class="dropzone" id="salesDropzone">
           <div style="font-size:32px; margin-bottom:4px;">📊</div>
-          <div style="font-size:16px; font-weight:700;">คลิกเลือกไฟล์ยอดขาย (.xlsx / .csv) หรือลากไฟล์มาวางที่นี่ได้เลยครับ (ใส่ได้หลายไฟล์พร้อมกัน)</div>
+          <div style="font-size:16px; font-weight:700;">คลิกเลือกไฟล์ยอดขาย (.xlsx / .csv)
+            หรือลากไฟล์มาวางที่นี่ได้เลยครับ (ใส่ได้หลายไฟล์พร้อมกัน)</div>
           <div style="font-size:12.8px; color:var(--muted); margin-top:4px;">
-            อ่านเลขรหัสสินค้า 19 หลักแบบ String ไม่ปัดเศษ · ถ้ารายการไหนไม่มีเลขในไฟล์ ระบบจะค้นเทียบฐาน Kalodata 2.98 ล้านชิ้นให้อัตโนมัติ!
+            อ่านเลขรหัสสินค้า 19 หลักแบบ String ไม่ปัดเศษ · ถ้ารายการไหนไม่มีเลขในไฟล์ ระบบจะค้นเทียบฐาน Kalodata 2.98
+            ล้านชิ้นให้อัตโนมัติ!
           </div>
         </label>
 
@@ -691,15 +695,18 @@
       </div>
 
       <!-- Parse Warnings -->
-      <div id="parseWarningsBox" class="alert-box" style="display:none; border-color:var(--accent-2); background:rgba(37,244,238,0.08);"></div>
+      <div id="parseWarningsBox" class="alert-box"
+        style="display:none; border-color:var(--accent-2); background:rgba(37,244,238,0.08);"></div>
 
       <!-- AI Blunt Portfolio Critique Box -->
-      <div id="aiCritiqueBox" class="alert-box" style="display:none; border-color:var(--gold); background:rgba(255,214,0,0.08);"></div>
+      <div id="aiCritiqueBox" class="alert-box"
+        style="display:none; border-color:var(--gold); background:rgba(255,214,0,0.08);"></div>
 
       <!-- Missing SKU Alert Box -->
       <div id="missingSkuPanel" class="alert-box" style="display:none;">
         <div style="font-size:15.5px; font-weight:800; color:var(--warn); margin-bottom:6px;">
-          ⚠️ พบสินค้าที่ระบบหาเลข 19 หลักอัตโนมัติไม่เจอ (<span id="missingSkuCount">0</span> รายการ) — รบกวนวางลิงก์สินค้า TikTok หรือรหัส 19 หลักเพิ่มตรงนี้ครับ
+          ⚠️ พบสินค้าที่ระบบหาเลข 19 หลักอัตโนมัติไม่เจอ (<span id="missingSkuCount">0</span> รายการ) —
+          รบกวนวางลิงก์สินค้า TikTok หรือรหัส 19 หลักเพิ่มตรงนี้ครับ
         </div>
         <p style="font-size:12.8px; color:var(--muted); margin-bottom:10px;">
           พอคุณวางครั้งเดียว ระบบจะจดจำเข้า "คลังจำช่อง" ให้ตลอดไป เดือนหน้าไม่ต้องหาซ้ำอีกแล้วครับ
@@ -712,11 +719,13 @@
         <!-- Group 1: Winners -->
         <div class="card">
           <div class="card-title">
-            <span>🏆 กลุ่มที่ 1: สินค้าขายดีประจำช่อง (⭐ ติดดาวไปต่อ — <span id="winnersCountLabel">0</span> รายการ)</span>
+            <span>🏆 กลุ่มที่ 1: สินค้าขายดีประจำช่อง (⭐ ติดดาวไปต่อ — <span id="winnersCountLabel">0</span>
+              รายการ)</span>
             <div style="display:flex; gap:8px; align-items:center;">
-              <input type="text" id="addCustomWinnerInput" placeholder="➕ วางลิงก์/รหัส 19 หลักเพื่อเพิ่มสินค้าประจำช่อง..."
-                style="width:300px;" />
-              <button type="button" class="btn btn-sm btn-green" onclick="addProductManually('winners', 'addCustomWinnerInput')">+ เพิ่มตัวขายดี</button>
+              <input type="text" id="addCustomWinnerInput"
+                placeholder="➕ วางลิงก์/รหัส 19 หลักเพื่อเพิ่มสินค้าประจำช่อง..." style="width:300px;" />
+              <button type="button" class="btn btn-sm btn-green"
+                onclick="addProductManually('winners', 'addCustomWinnerInput')">+ เพิ่มตัวขายดี</button>
             </div>
           </div>
           <div style="overflow-x:auto;">
@@ -727,11 +736,13 @@
         <!-- Group 2: Starred New Challengers -->
         <div class="card" style="border-color:rgba(245,158,11,0.45);">
           <div class="card-title">
-            <span style="color:var(--gold);">🌟 กลุ่มที่ 2: สินค้าใหม่น่าลองจาก Kalodata (⭐ ติดดาวท้าชิง — <span id="newStarsCountLabel">0</span> รายการ)</span>
+            <span style="color:var(--gold);">🌟 กลุ่มที่ 2: สินค้าใหม่น่าลองจาก Kalodata (⭐ ติดดาวท้าชิง — <span
+                id="newStarsCountLabel">0</span> รายการ)</span>
             <div style="display:flex; gap:8px; align-items:center;">
               <input type="text" id="addCustomNewStarInput" placeholder="➕ วางลิงก์/รหัส 19 หลักที่อยากลองเพิ่ม..."
                 style="width:290px;" />
-              <button type="button" class="btn btn-sm btn-gold" onclick="addProductManually('new_stars', 'addCustomNewStarInput')">+ เพิ่มตัวใหม่เอง</button>
+              <button type="button" class="btn btn-sm btn-gold"
+                onclick="addProductManually('new_stars', 'addCustomNewStarInput')">+ เพิ่มตัวใหม่เอง</button>
             </div>
           </div>
           <div style="overflow-x:auto;">
@@ -742,16 +753,17 @@
         <!-- Group 3: Dropped -->
         <div class="card" style="opacity:0.92;">
           <div class="card-title">
-            <span style="color:var(--muted);">🗑️ กลุ่มที่ 3: สินค้าที่ระบบปัดตกเดือนนี้ (❌ ยอดขายไม่เดิน — <span id="droppedCountLabel">0</span> รายการ)</span>
+            <span style="color:var(--muted);">🗑️ กลุ่มที่ 3: สินค้าที่ระบบปัดตกเดือนนี้ (❌ ยอดขายไม่เดิน — <span
+                id="droppedCountLabel">0</span> รายการ)</span>
           </div>
           <div style="overflow-x:auto;">
             <table class="prod-table" id="droppedTable"></table>
           </div>
         </div>
 
-        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:16px; font-size:17px;"
-          onclick="generateSchedule()">
-          ⚡ คำนวณจัดตารางทั้งเดือนอัตโนมัติ (7 Omni × 16 แนว + ล็อกกฎ OMNI 5 ต้องมีคิวหลัก >= 2 คลิป)
+        <button type="button" class="btn btn-primary"
+          style="width:100%; justify-content:center; padding:16px; font-size:17px;" onclick="generateSchedule()">
+          ⚡ คำนวณจัดตารางทั้งเดือนอัตโนมัติ (7 Omni × 18 แนว + ล็อกกฎ OMNI 5 ต้องมีคิวหลัก >= 2 คลิป)
         </button>
       </div>
     </div>
@@ -765,16 +777,19 @@
         </div>
         <p style="font-size:13.2px; color:var(--muted); margin-bottom:14px;">
           ✅ ระบบจะแทรกลง <b>ช่องหลัก (OMNI 1–4 หรือ OMNI 6–7) เท่านั้น — ห้ามลง OMNI 5</b> เพื่อกันหลุดเดดไลน์ ·
-          และดึงโควตาจากสินค้าตัวท็อปที่มีคิวเยอะอยู่แล้วมาสลับให้ จำนวนคลิปต่อวันของน้องยังคงเดิม (7 คลิป/วัน) ไม่ล้นครับ
+          และดึงโควตาจากสินค้าตัวท็อปที่มีคิวเยอะอยู่แล้วมาสลับให้ จำนวนคลิปต่อวันของน้องยังคงเดิม (7 คลิป/วัน)
+          ไม่ล้นครับ
         </p>
 
         <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; margin-bottom:12px;">
           <div>
             <label class="field-label">🔗 ลิงก์สินค้า TikTok หรือ รหัส 19 หลักของร้านที่ส่งตัวอย่างฟรี (*จำเป็น)</label>
-            <input type="text" id="fsSkuOrLink" placeholder="เช่น https://vt.tiktok.com/... หรือ https://shop.tiktok.com/view/product/173... หรือเลข 19 หลัก" />
+            <input type="text" id="fsSkuOrLink"
+              placeholder="เช่น https://vt.tiktok.com/... หรือ https://shop.tiktok.com/view/product/173... หรือเลข 19 หลัก" />
           </div>
           <div style="display:flex; align-items:flex-end;">
-            <button type="button" class="btn btn-gold" onclick="lookupFreeSampleMeta()">🔍 ดึงชื่อ & รูปอัตโนมัติ</button>
+            <button type="button" class="btn btn-gold" onclick="lookupFreeSampleMeta()">🔍 ดึงชื่อ &
+              รูปอัตโนมัติ</button>
           </div>
         </div>
 
@@ -798,22 +813,28 @@
         </div>
 
         <div style="margin-bottom:12px;">
-          <label class="field-label">📸 รูปสินค้าจริง / รูปแคปหน้าจอจาก TikTok (ลากรูปมาวาง หรือกด Ctrl+V เพื่อแนบรูปขึ้นเว็บให้น้องเห็นได้เลย)</label>
-          <input type="file" id="fsImageFile" accept="image/*" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" onchange="handleFsImageUpload(this.files)" />
+          <label class="field-label">📸 รูปสินค้าจริง / รูปแคปหน้าจอจาก TikTok (ลากรูปมาวาง หรือกด Ctrl+V
+            เพื่อแนบรูปขึ้นเว็บให้น้องเห็นได้เลย)</label>
+          <input type="file" id="fsImageFile" accept="image/*"
+            style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;"
+            onchange="handleFsImageUpload(this.files)" />
           <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
             <label for="fsImageFile" class="btn" style="cursor:pointer;">📷 เลือกรูปสินค้าจากเครื่อง / แคปจอ</label>
-            <img id="fsImagePreview" src="" alt="" style="width:74px; height:74px; object-fit:cover; border-radius:12px; border:1px solid var(--border); display:none;" />
-            <span id="fsImageHint" style="font-size:12.5px; color:var(--muted);">ยังไม่ได้แนบรูปเพิ่ม (หรือใช้รูปที่ดึงได้จากลิงก์/ฐานข้อมูล)</span>
+            <img id="fsImagePreview" src="" alt=""
+              style="width:74px; height:74px; object-fit:cover; border-radius:12px; border:1px solid var(--border); display:none;" />
+            <span id="fsImageHint" style="font-size:12.5px; color:var(--muted);">ยังไม่ได้แนบรูปเพิ่ม
+              (หรือใช้รูปที่ดึงได้จากลิงก์/ฐานข้อมูล)</span>
           </div>
         </div>
 
         <div style="margin-bottom:16px;">
           <label class="field-label">📝 โน้ตบรีฟพิเศษให้น้องคนทำคลิป (ไม่บังคับ)</label>
-          <input type="text" id="fsBriefNote" placeholder="เช่น ห้ามเปลี่ยนร้าน SKU นี้เด็ดขาด ต้องถ่ายเห็นแพ็กเกจสินค้าจริง ชวนกดตะกร้าเหลือง" />
+          <input type="text" id="fsBriefNote"
+            placeholder="เช่น ห้ามเปลี่ยนร้าน SKU นี้เด็ดขาด ต้องถ่ายเห็นแพ็กเกจสินค้าจริง ชวนกดตะกร้าเหลือง" />
         </div>
 
-        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:16px;"
-          onclick="injectFreeSample()">
+        <button type="button" class="btn btn-primary"
+          style="width:100%; justify-content:center; padding:14px; font-size:16px;" onclick="injectFreeSample()">
           🎁 แทรกคิวตัวอย่างฟรี 3 คลิปลงตารางทันที!
         </button>
 
@@ -828,7 +849,8 @@
           <span id="scheduleTitleHeader">📅 ตารางสั่งทำคลิปประจำเดือน</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" onclick="exportExcel()">📥 โหลด Excel (.xlsx)</button>
-            <button type="button" class="btn btn-sm btn-green" onclick="publishToGitHub()">🚀 อัปเดตขึ้นเว็บให้น้อง (GitHub Pages)</button>
+            <button type="button" class="btn btn-sm btn-green" onclick="publishToGitHub()">🚀 อัปเดตขึ้นเว็บให้น้อง
+              (GitHub Pages)</button>
           </div>
         </div>
         <div class="summary-strip" id="scheduleSummaryStrip"></div>
@@ -859,8 +881,10 @@
           <span class="badge" id="weeklyPlanBadge">กำลังตรวจแผนปัจจุบัน...</span>
         </div>
         <p style="font-size:13.2px; color:var(--muted); margin-bottom:12px; line-height:1.7;">
-          ✅ <b>ตัดออก:</b> บอทโพสต์คลิปใหม่ครบตามเกณฑ์ (เกินจำนวนวันที่ตั้ง) แต่คลิปใหม่ขายได้ 0 ชิ้น → เสียบสินค้าใหม่ที่ผ่านเกณฑ์ภาพพิสูจน์แทนทุกคิวที่เหลือ<br>
-          ✅ <b>ขยี้ต่อ:</b> คลิปใหม่ขายออก → ถ้ารู้ว่ามุมไหน (A1/A2/A3) ขาย จะล็อกคิวที่เหลือให้ใช้มุมนั้น 4 ใน 6 คลิป<br>
+          ✅ <b>ตัดออก:</b> บอทโพสต์คลิปใหม่ครบตามเกณฑ์ (เกินจำนวนวันที่ตั้ง) แต่คลิปใหม่ขายได้ 0 ชิ้น →
+          เสียบสินค้าใหม่ที่ผ่านเกณฑ์ภาพพิสูจน์แทนทุกคิวที่เหลือ<br>
+          ✅ <b>ขยี้ต่อ:</b> คลิปใหม่ขายออก → ถ้ารู้ว่ามุมไหน (A1/A2/A3) ขาย จะล็อกคิวที่เหลือให้ใช้มุมนั้น 4 ใน 6
+          คลิป<br>
           ⏳ <b>ปล่อยเทสต์:</b> เพิ่งโพสต์ 1–2 คลิป ยังเร็วไปที่จะตัดสิน · 🎁 สินค้ารีวิวฟรีไม่ถูกตัดเด็ดขาด
         </p>
 
@@ -869,8 +893,10 @@
           onchange="handleWeeklyFiles(this.files)" />
         <label for="weeklyFileInput" class="dropzone" id="weeklyDropzone">
           <div style="font-size:30px; margin-bottom:4px;">🧾</div>
-          <div style="font-size:15.5px; font-weight:700;" id="weeklyFileLabel">คลิกเลือกไฟล์ออเดอร์ล่าสุด (affiliate_orders_*.xlsx) หรือลากมาวางที่นี่</div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">ใช้ไฟล์ที่มีคอลัมน์ "รหัสเนื้อหา" เพื่อแยกยอดขายคลิปใหม่ vs คลิปเก่า และแยกว่ามุมไหนขายออก</div>
+          <div style="font-size:15.5px; font-weight:700;" id="weeklyFileLabel">คลิกเลือกไฟล์ออเดอร์ล่าสุด
+            (affiliate_orders_*.xlsx) หรือลากมาวางที่นี่</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">ใช้ไฟล์ที่มีคอลัมน์ "รหัสเนื้อหา"
+            เพื่อแยกยอดขายคลิปใหม่ vs คลิปเก่า และแยกว่ามุมไหนขายออก</div>
         </label>
 
         <div class="config-grid">
@@ -895,7 +921,8 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:14px; font-size:16px; margin-top:12px;"
+        <button type="button" class="btn btn-primary"
+          style="width:100%; justify-content:center; padding:14px; font-size:16px; margin-top:12px;"
           onclick="runWeeklyReview()">
           🔁 รีวิวยอดขาย + ปรับคิวที่เหลือของเดือนอัตโนมัติ
         </button>
@@ -918,7 +945,7 @@
           <select id="editSlotProductSelect"></select>
         </div>
         <div>
-          <label class="field-label">เลือกแนวคลิป (จาก 16 แนวหลัก)</label>
+          <label class="field-label">เลือกแนวคลิป (จาก 18 แนวหลัก)</label>
           <select id="editSlotStyleSelect"></select>
         </div>
         <div>
@@ -1313,9 +1340,9 @@
                 <div style="font-weight:700;">${gradeBadgeHtml(p.grade)} ${escapeHtml(p.name)}</div>
                 <div style="font-size:12px; margin-top:3px;">
                   ${p.sku
-                    ? `<a href="${escapeHtml(p.link || `https://shop.tiktok.com/view/product/${p.sku}`)}" target="_blank" rel="noopener" class="mono" style="color:var(--accent-2); text-decoration:none;">🛒 ${escapeHtml(p.sku)}</a>`
-                    : `<span style="color:var(--warn); font-weight:700;">⚠️ ยังไม่มีเลข 19 หลัก (กรอกด้านบน)</span>`
-                  }
+          ? `<a href="${escapeHtml(p.link || `https://shop.tiktok.com/view/product/${p.sku}`)}" target="_blank" rel="noopener" class="mono" style="color:var(--accent-2); text-decoration:none;">🛒 ${escapeHtml(p.sku)}</a>`
+          : `<span style="color:var(--warn); font-weight:700;">⚠️ ยังไม่มีเลข 19 หลัก (กรอกด้านบน)</span>`
+        }
                   ${p.cat ? `<span class="badge" style="margin-left:6px;">${escapeHtml(p.cat)}</span>` : ''}
                 </div>
                 ${p.reason ? `<div style="font-size:11.6px; color:var(--muted); margin-top:2px;">${escapeHtml(p.reason)}</div>` : ''}
@@ -1504,7 +1531,7 @@
           return;
         }
       }
-      showToast('⚡ กำลังจัดตารางทั้งเดือน 7 Omni × 16 แนว และเช็กกฎ OMNI 5...', 0);
+      showToast('⚡ กำลังจัดตารางทั้งเดือน 7 Omni × 18 แนว และเช็กกฎ OMNI 5...', 0);
       try {
         const plan = await apiPost('/api/generate-schedule', {
           start_date: document.getElementById('planStartDate').value,
@@ -1689,13 +1716,13 @@
         <tr>
           <td class="date-col">${escapeHtml(day.date_thai)}<br><span style="font-size:10.8px; color:var(--muted); font-weight:400;">${escapeHtml(day.date)}</span></td>
           ${(day.slots || []).map((sl, sIdx) => {
-            const cls = sl.tier === 'free_sample' ? 'tier-free_sample' : `role-${sl.slot_role}`;
-            const tag = sl.tier === 'free_sample'
-              ? `<div style="font-size:10.8px; font-weight:800; color:var(--accent);">${escapeHtml(sl.urgent_badge || '🎁 ตัวอย่างฟรี')}</div>`
-              : (sl.slot_role === 'reply_fallback'
-                ? `<div style="font-size:10.5px; font-weight:700; color:var(--warn);">💬 ตอบเม้นต์แทนได้ · สำรอง</div>`
-                : '');
-            return `
+        const cls = sl.tier === 'free_sample' ? 'tier-free_sample' : `role-${sl.slot_role}`;
+        const tag = sl.tier === 'free_sample'
+          ? `<div style="font-size:10.8px; font-weight:800; color:var(--accent);">${escapeHtml(sl.urgent_badge || '🎁 ตัวอย่างฟรี')}</div>`
+          : (sl.slot_role === 'reply_fallback'
+            ? `<div style="font-size:10.5px; font-weight:700; color:var(--warn);">💬 ตอบเม้นต์แทนได้ · สำรอง</div>`
+            : '');
+        return `
               <td class="${cls}">
                 <div class="cell-card">
                   <div class="cell-top">
@@ -1715,7 +1742,7 @@
                 </div>
               </td>
             `;
-          }).join('')}
+      }).join('')}
         </tr>
       `).join('');
 
@@ -1765,11 +1792,14 @@
     function applyAngleToSlotClient(sl, prod, code) {
       const m = prod?.marketing || {};
       const a = (m.angles || []).find(x => x.code === code);
-      const baseName = String(sl.name || '').replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, '');
-      const baseFile = String(prod?.safe_filename || sl.safe_filename || '').replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, '');
+      const stObj = stylesList.find(s => Number(s.num) === Number(sl.style_num));
+      const musicSuffix = (stObj?.music || Number(sl.style_num) === 17) ? ' [music]' : '';
+      const stripTags = s => String(s || '').replace(/\s*\[(?:tiktok_)?music\]|\s*\[ใส่เพลง(?:ตต|tiktok)?\]/gi, '').replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, '').trim();
+      const baseName = stripTags(sl.name || '');
+      const baseFile = stripTags(prod?.safe_filename || sl.safe_filename || '');
       if (!a) {
         ['angle_code', 'angle_label', 'angle_persona', 'angle_behavior', 'angle_objection', 'angle_hook', 'angle_visual', 'angle_brief'].forEach(k => { sl[k] = ''; });
-        sl.safe_filename = baseFile;
+        sl.safe_filename = `${baseFile || baseName}${musicSuffix}`;
         return;
       }
       sl.angle_code = a.code;
@@ -1783,7 +1813,7 @@
       sl.angle_source = m.source || '';
       sl.visual_proof_score = m.visual_proof_score || 3;
       sl.angle_brief = `🎯 มุม ${a.code} ${a.label || ''} · ลูกค้า: ${a.persona || ''} · ข้อกังวลที่ต้องพิสูจน์: ${a.objection || ''} · เปิดคลิป 2 วิแรก: ${a.visual_proof || ''} · ฮุค: "${a.hook_th || ''}"`;
-      sl.safe_filename = baseFile ? `${baseFile} [${a.code}]` : `${baseName} [${a.code}]`;
+      sl.safe_filename = `${baseFile || baseName} [${a.code}]${musicSuffix}`;
     }
 
     function closeEditSlotModal() {
@@ -1853,13 +1883,13 @@
           <thead><tr><th>รหัส</th><th>สินค้า</th><th>โพสต์ใหม่ (เกินเกณฑ์วัน)</th><th>ออเดอร์คลิปใหม่</th><th>มุมที่ขาย</th><th>${escapeHtml(extraCol || 'เหตุผล')}</th></tr></thead>
           <tbody>
             ${rows.map(r => {
-              const st = r.angle_stats || {};
-              const angleTxt = ['A1', 'A2', 'A3'].filter(c => st[c] && (st[c].posted || st[c].orders))
-                .map(c => `${c}: โพสต์ ${st[c].posted} · ขาย ${st[c].orders}`).join('<br>');
-              const repl = r.replaced_by
-                ? `<div style="color:var(--green); font-size:12px; margin-top:3px;">🔁 คิวที่เหลือ → ${escapeHtml(r.replaced_by.code || '')} ${escapeHtml(r.replaced_by.name || '')}${r.replaced_by.fallback ? ' (ไม่มีตัวใหม่ผ่านเกณฑ์ เลยเติมให้ตัวที่ขายดีแทน)' : ''}</div>`
-                : '';
-              return `<tr>
+        const st = r.angle_stats || {};
+        const angleTxt = ['A1', 'A2', 'A3'].filter(c => st[c] && (st[c].posted || st[c].orders))
+          .map(c => `${c}: โพสต์ ${st[c].posted} · ขาย ${st[c].orders}`).join('<br>');
+        const repl = r.replaced_by
+          ? `<div style="color:var(--green); font-size:12px; margin-top:3px;">🔁 คิวที่เหลือ → ${escapeHtml(r.replaced_by.code || '')} ${escapeHtml(r.replaced_by.name || '')}${r.replaced_by.fallback ? ' (ไม่มีตัวใหม่ผ่านเกณฑ์ เลยเติมให้ตัวที่ขายดีแทน)' : ''}</div>`
+          : '';
+        return `<tr>
                 <td class="mono" style="font-weight:800;">${escapeHtml(r.code || '')}</td>
                 <td><div style="font-weight:700;">${escapeHtml(r.name || '')}</div><div class="mono" style="font-size:11px; color:var(--muted);">${escapeHtml(r.sku || '')}</div></td>
                 <td><b>${r.posted}</b> (${r.matured})</td>
@@ -1867,7 +1897,7 @@
                 <td style="font-size:12px;">${r.best_angle ? angleChipHtml(r.best_angle, '') + '<br>' : ''}${angleTxt || '<span style="color:var(--muted);">ยังแยกมุมไม่ได้</span>'}</td>
                 <td style="font-size:12.5px;">${escapeHtml(r.reason || '')}${repl}</td>
               </tr>`;
-            }).join('')}
+      }).join('')}
           </tbody>
         </table></div>`;
     }

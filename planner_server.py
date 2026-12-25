@@ -45,28 +45,32 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-# Exact 16 styles synchronized 1:1 with index.html #styleChips
+# Exact 18 styles synchronized 1:1 with index.html #styleChips
 STYLES_16: list[dict[str, Any]] = [
-    {"num": 1, "role": "ugc", "chip_match": "1. Real-Use Demo", "short": "แนว 1. Real-Use Demo (ใช้งานจริงให้เห็นผล)", "full": "แนว 1. Real-Use Demo (ใช้งานจริงให้เห็นผลชัด)"},
-    {"num": 2, "role": "ugc", "chip_match": "2. Problem -> Solution", "short": "แนว 2. Problem → Solution (ปัญหา → ตัวช่วย)", "full": "แนว 2. Problem → Solution (ขยี้ปัญหา → จบด้วยตัวช่วย)"},
-    {"num": 3, "role": "ugc", "chip_match": "3. Hands-Only Proof", "short": "แนว 3. Hands-Only Proof (เน้นมือสาธิต)", "full": "แนว 3. Hands-Only Proof (เห็นแต่มือสาธิตสินค้าชัดๆ)"},
-    {"num": 4, "role": "ugc", "chip_match": "4. POV Experience", "short": "แนว 4. POV Experience (มุมมองผู้ใช้จริง)", "full": "แนว 4. POV Experience (มุมมองสายตาคนใช้จริง)"},
-    {"num": 5, "role": "ugc", "chip_match": "5. Curiosity Gap", "short": "แนว 5. Curiosity Gap (ชวนสงสัยแล้วเฉลย)", "full": "แนว 5. Curiosity Gap (ชวนสงสัย ต้องดูจนจบ)"},
-    {"num": 6, "role": "ugc", "chip_match": "6. Mistake & Discovery", "short": "แนว 6. Mistake & Discovery (พลาดแล้วเจอวิธีใหม่)", "full": "แนว 6. Mistake & Discovery (เพิ่งรู้ว่ามีวิธีที่ง่ายกว่านี้)"},
-    {"num": 7, "role": "ugc", "chip_match": "7. Hidden Feature", "short": "แนว 7. Hidden Feature (เจาะดีเทลที่ไม่ค่อยรู้)", "full": "แนว 7. Hidden Feature (เจาะดีเทลลับ/วัสดุคุ้มเกินราคา)"},
-    {"num": 8, "role": "ugc", "chip_match": "8. Before -> After Ease", "short": "แนว 8. Before → After Ease (ก่อนใช้ → หลังใช้ง่ายขึ้น)", "full": "แนว 8. Before → After Ease (ก่อนใช้ vs หลังใช้คล่องขึ้น)"},
-    {"num": 9, "role": "ugc", "chip_match": "9. Expectation vs Reality", "short": "แนว 9. Expectation vs Reality (คาดหวังเทียบใช้จริง)", "full": "แนว 9. Expectation vs Reality (พิสูจน์ของจริงตรงปก)"},
-    {"num": 10, "role": "ugc", "chip_match": "10. Product Hero", "short": "แนว 10. Product Hero / Aesthetic (โชว์สินค้าแต่งบ้าน)", "full": "แนว 10. Product Hero / Aesthetic (มินิมอล แต่งบ้านคาเฟ่)"},
-    {"num": 11, "role": "ugc", "chip_match": "11. Banter", "short": "แนว 11. เพื่อนป้ายยาเพื่อน (เล่าสนุกเป็นกันเอง)", "full": "แนว 11. เพื่อนป้ายยาเพื่อน (เล่าสนุก เป็นกันเอง)"},
-    {"num": 12, "role": "ugc", "chip_match": "12. Social Proof", "short": "แนว 12. Social Proof / ตอบกลับรีวิวจริง", "full": "แนว 12. Social Proof / ตอบกลับรีวิวลูกค้า"},
-    {"num": 13, "role": "hardsell", "chip_match": "13. โกดัง/โรงงาน", "short": "แนว 13. โกดัง/โรงงานปล่อยของเอง (ฮาร์ดเซล)", "full": "แนว 13. โกดัง/โรงงานปล่อยของเอง (ฮาร์ดเซล ราคาหน้าโรงงาน)"},
-    {"num": 14, "role": "hardsell", "chip_match": "14. พ่อค้าแม่ค้าหน้าร้าน", "short": "แนว 14. พ่อค้าแม่ค้าหน้าร้าน/ตลาด (ฮาร์ดเซล)", "full": "แนว 14. พ่อค้าแม่ค้าหน้าร้าน/ตลาดค้าส่ง (ฮาร์ดเซล ขายมันส์)"},
-    {"num": 15, "role": "hardsell", "chip_match": "15. พนักงานขายในห้าง", "short": "แนว 15. พนักงานในห้าง/โชว์รูม (โปรห้างลดหนัก)", "full": "แนว 15. พนักงานขายในห้าง/โชว์รูม (ฮาร์ดเซล โปรห้างลดหนัก)"},
-    {"num": 16, "role": "hardsell", "chip_match": "16. คนงานแพ็กของหน้าคลัง", "short": "แนว 16. คนงานแพ็กของหน้าคลัง (โชว์ของจริงก่อนส่ง)", "full": "แนว 16. คนงานแพ็กของหน้าคลัง (โชว์ของจริงก่อนส่ง + โปรราคาคลัง)"},
+    {"num": 1, "role": "ugc", "music": False, "chip_match": "1. Real-Use Demo", "short": "แนว 1. Real-Use Demo (ใช้งานจริงให้เห็นผล)", "full": "แนว 1. Real-Use Demo (ใช้งานจริงให้เห็นผลชัด)"},
+    {"num": 2, "role": "ugc", "music": False, "chip_match": "2. Problem -> Solution", "short": "แนว 2. Problem → Solution (ปัญหา → ตัวช่วย)", "full": "แนว 2. Problem → Solution (ขยี้ปัญหา → จบด้วยตัวช่วย)"},
+    {"num": 3, "role": "ugc", "music": False, "chip_match": "3. Hands-Only Proof", "short": "แนว 3. Hands-Only Proof (เน้นมือสาธิต)", "full": "แนว 3. Hands-Only Proof (เห็นแต่มือสาธิตสินค้าชัดๆ)"},
+    {"num": 4, "role": "ugc", "music": False, "chip_match": "4. POV Experience", "short": "แนว 4. POV Experience (มุมมองผู้ใช้จริง)", "full": "แนว 4. POV Experience (มุมมองสายตาคนใช้จริง)"},
+    {"num": 5, "role": "ugc", "music": False, "chip_match": "5. Curiosity Gap", "short": "แนว 5. Curiosity Gap (ชวนสงสัยแล้วเฉลย)", "full": "แนว 5. Curiosity Gap (ชวนสงสัย ต้องดูจนจบ)"},
+    {"num": 6, "role": "ugc", "music": False, "chip_match": "6. Mistake & Discovery", "short": "แนว 6. Mistake & Discovery (พลาดแล้วเจอวิธีใหม่)", "full": "แนว 6. Mistake & Discovery (เพิ่งรู้ว่ามีวิธีที่ง่ายกว่านี้)"},
+    {"num": 7, "role": "ugc", "music": False, "chip_match": "7. Hidden Feature", "short": "แนว 7. Hidden Feature (เจาะดีเทลที่ไม่ค่อยรู้)", "full": "แนว 7. Hidden Feature (เจาะดีเทลลับ/วัสดุคุ้มเกินราคา)"},
+    {"num": 8, "role": "ugc", "music": False, "chip_match": "8. Before -> After Ease", "short": "แนว 8. Before → After Ease (ก่อนใช้ → หลังใช้ง่ายขึ้น)", "full": "แนว 8. Before → After Ease (ก่อนใช้ vs หลังใช้คล่องขึ้น)"},
+    {"num": 9, "role": "ugc", "music": False, "chip_match": "9. Expectation vs Reality", "short": "แนว 9. Expectation vs Reality (คาดหวังเทียบใช้จริง)", "full": "แนว 9. Expectation vs Reality (พิสูจน์ของจริงตรงปก)"},
+    {"num": 10, "role": "ugc", "music": False, "chip_match": "10. Product Hero", "short": "แนว 10. Product Hero / Aesthetic (โชว์สินค้าแต่งบ้าน)", "full": "แนว 10. Product Hero / Aesthetic (มินิมอล แต่งบ้านคาเฟ่)"},
+    {"num": 11, "role": "ugc", "music": False, "chip_match": "11. Banter", "short": "แนว 11. เพื่อนป้ายยาเพื่อน (เล่าสนุกเป็นกันเอง)", "full": "แนว 11. เพื่อนป้ายยาเพื่อน (เล่าสนุก เป็นกันเอง)"},
+    {"num": 12, "role": "ugc", "music": False, "chip_match": "12. Social Proof", "short": "แนว 12. Social Proof / ตอบกลับรีวิวจริง", "full": "แนว 12. Social Proof / ตอบกลับรีวิวลูกค้า"},
+    {"num": 13, "role": "hardsell", "music": False, "chip_match": "13. โกดัง/โรงงาน", "short": "แนว 13. โกดัง/โรงงานปล่อยของเอง (ฮาร์ดเซล)", "full": "แนว 13. โกดัง/โรงงานปล่อยของเอง (ฮาร์ดเซล ราคาหน้าโรงงาน)"},
+    {"num": 14, "role": "hardsell", "music": False, "chip_match": "14. พ่อค้าแม่ค้าหน้าร้าน", "short": "แนว 14. พ่อค้าแม่ค้าหน้าร้าน/ตลาด (ฮาร์ดเซล)", "full": "แนว 14. พ่อค้าแม่ค้าหน้าร้าน/ตลาดค้าส่ง (ฮาร์ดเซล ขายมันส์)"},
+    {"num": 15, "role": "hardsell", "music": False, "chip_match": "15. พนักงานขายในห้าง", "short": "แนว 15. พนักงานในห้าง/โชว์รูม (โปรห้างลดหนัก)", "full": "แนว 15. พนักงานขายในห้าง/โชว์รูม (ฮาร์ดเซล โปรห้างลดหนัก)"},
+    {"num": 16, "role": "hardsell", "music": False, "chip_match": "16. คนงานแพ็กของหน้าคลัง", "short": "แนว 16. คนงานแพ็กของหน้าคลัง (โชว์ของจริงก่อนส่ง)", "full": "แนว 16. คนงานแพ็กของหน้าคลัง (โชว์ของจริงก่อนส่ง + โปรราคาคลัง)"},
+    {"num": 17, "role": "ugc", "music": True, "chip_match": "17. POV งานมือริมถนน", "short": "แนว 17. POV งานมือริมถนน/กลางแจ้ง (ไม่พูด+ใส่เพลง)", "full": "แนว 17. POV งานมือริมถนน/กลางแจ้ง (ไม่พูด + ใส่เพลง TikTok [music])"},
+    {"num": 18, "role": "ugc", "music": False, "chip_match": "18. POV สาธิตใช้งานจริงบ้านไทย", "short": "แนว 18. POV สาธิตบ้านไทย 2 สเต็ป (สไตล์ปืนฉีดโฟม)", "full": "แนว 18. POV สาธิตใช้งานจริงบ้านไทย 2 สเต็ป (ภาพนิ่งตรงปก → ขยับใช้งานจริง)"},
 ]
+STYLES_18 = STYLES_16
 STYLE_BY_NUM: dict[int, dict[str, Any]] = {s["num"]: s for s in STYLES_16}
 UGC_STYLE_NUMS = [s["num"] for s in STYLES_16 if s["role"] == "ugc"]
 HARDSELL_STYLE_NUMS = [s["num"] for s in STYLES_16 if s["role"] == "hardsell"]
+SILENT_MUSIC_STYLE_NUMS = [s["num"] for s in STYLES_16 if s.get("music")]
 
 _CATALOG_LOCK = threading.Lock()
 _POOL_CACHE: list[dict[str, Any]] = []
@@ -138,6 +142,7 @@ def name_similarity(a: str, b: str) -> float:
 
 ANGLE_CODES = ("A1", "A2", "A3")
 ANGLE_TAG_RE = re.compile(r"\s*\[(?:มุม\s*)?(A[1-3])\]", re.IGNORECASE)
+MUSIC_TAG_RE = re.compile(r"\s*\[(?:tiktok_)?music\]|\s*\[ใส่เพลง(?:ตต|tiktok)?\]", re.IGNORECASE)
 
 
 def extract_angle_tag(text: Any) -> str:
@@ -146,10 +151,11 @@ def extract_angle_tag(text: Any) -> str:
     return m.group(1).upper() if m else ""
 
 
-def build_safe_video_filename(sku: str, name: str, angle_code: str = "") -> str:
-    """Match index.html buildSafeVideoFilename(): `<19-digit-sku>__<clean_name>[ [A1]]`."""
+def build_safe_video_filename(sku: str, name: str, angle_code: str = "", music_tag: bool = False) -> str:
+    """Match index.html buildSafeVideoFilename(): `<19-digit-sku>__<clean_name>[ [A1]][ [music]]`."""
     clean_sku = extract_clean_sku(sku)
-    clean = normalize_thai_text(ANGLE_TAG_RE.sub(" ", str(name or "")))
+    raw = MUSIC_TAG_RE.sub(" ", ANGLE_TAG_RE.sub(" ", str(name or "")))
+    clean = normalize_thai_text(raw)
     clean = re.sub(r'[<>:"/\\|?*\x00-\x1F]+', " ", clean)
     clean = re.sub(r"\s+", " ", clean).strip()
     if len(clean) > 105:
@@ -158,6 +164,8 @@ def build_safe_video_filename(sku: str, name: str, angle_code: str = "") -> str:
     code = str(angle_code or "").strip().upper()
     if code in ANGLE_CODES:
         clean = f"{clean} [{code}]"
+    if music_tag:
+        clean = f"{clean} [music]"
     return f"{clean_sku}__{clean}" if clean_sku else clean
 
 
@@ -586,7 +594,12 @@ def _detect_column_map(headers: list[str]) -> tuple[dict[str, int], int]:
         ),
         (
             "est_comm",
-            ("ค่าคอมมิชชั่นมาตรฐานโดยประมาณ", "ค่าคอมมิชชั่นโฆษณาร้านค้าโดยประมาณ", "estimated standard commission"),
+            ("ค่าคอมมิชชั่นมาตรฐานโดยประมาณ", "estimated standard commission"),
+            ("อัตรา", "rate", "%", "โฆษณาร้านค้า", "shop ads", "shop ad"),
+        ),
+        (
+            "est_shop_ads_comm",
+            ("ค่าคอมมิชชั่นโฆษณาร้านค้าโดยประมาณ", "estimated shop ads commission", "estimated shop ad commission"),
             ("อัตรา", "rate", "%"),
         ),
         ("price", ("avg price", "price", "ราคาเฉลี่ย", "ราคา"), ("gmv", "รวม", "total")),
@@ -786,7 +799,8 @@ def parse_sales_files(files_payload: list[dict[str, str]]) -> dict[str, Any]:
             net_orders = max(0, sold - refunded)
             fully_refunded = sold > 0 and net_orders == 0
             gmv_eff = 0.0 if fully_refunded else gmv
-            comm_raw = parse_number(get_col("comm")) or parse_number(get_col("est_comm"))
+            est_comm_total = parse_number(get_col("est_comm")) + parse_number(get_col("est_shop_ads_comm"))
+            comm_raw = parse_number(get_col("comm")) or est_comm_total
             comm_eff = 0.0 if fully_refunded else comm_raw
             price = parse_number(get_col("price"))
             shop_name = normalize_thai_text(get_col("shop"))
@@ -1114,14 +1128,14 @@ def _discover_gemini_api_key(explicit_key: str = "") -> str:
     return ""
 
 
-def _build_new_star_candidate_pool(
+def _build_dual_candidate_pools(
     winners: list[dict[str, Any]],
     dropped: list[dict[str, Any]],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Filter Kalodata pool into high-commission impulse video candidates (core vs cross-category)."""
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Filter Kalodata pool into dual tracks: GMV Max Magnet (ad-pull scale) + Blue Ocean (low competition)."""
     pool = ensure_pool_loaded()
     if not pool:
-        return [], []
+        return [], [], [], []
 
     used_skus = {p.get("sku") for p in winners + dropped if p.get("sku")}
     used_names = [norm_token_key(p.get("name", "")) for p in winners + dropped if p.get("name")]
@@ -1129,8 +1143,10 @@ def _build_new_star_candidate_pool(
     winner_cats = {str(w.get("cat") or "").strip() for w in winners if w.get("cat")}
     core_cats = HOME_CORE_CATS | winner_cats
 
-    core_scored: list[tuple[float, dict[str, Any]]] = []
-    cross_scored: list[tuple[float, dict[str, Any]]] = []
+    core_gmv_scored: list[tuple[float, dict[str, Any]]] = []
+    cross_gmv_scored: list[tuple[float, dict[str, Any]]] = []
+    core_blue_scored: list[tuple[float, dict[str, Any]]] = []
+    cross_blue_scored: list[tuple[float, dict[str, Any]]] = []
 
     for p in pool:
         sku = str(p.get("sku") or "")
@@ -1154,18 +1170,22 @@ def _build_new_star_candidate_pool(
         if cat not in core_cats and cat not in CROSS_IMPULSE_CATS:
             continue
 
+        is_core = cat in core_cats
         creators = max(1.0, float(p.get("creators") or 1))
         conv = max(1.0, float(p.get("conv") or 5))
         growth = float(p.get("growth") or 0)
         ai_score = max(40.0, float(p.get("ai") or 65))
-
+        fship = bool(p.get("fship"))
         comm_baht = price * (comm / 100.0)
+        rev_per_creator = v_rev / creators
+
+        # Track 1: Blue Ocean (low creator saturation + strong unit economics)
         blue_ocean = (v_rev / math.pow(creators + 6.0, 1.15)) * (0.65 + conv / 45.0)
         growth_boost = 1.0 + min(max(growth, 0.0), 400.0) / 120.0
         comm_boost = 0.8 + min(comm_baht, 120.0) / 50.0
-        score = blue_ocean * growth_boost * comm_boost * (0.5 + 0.5 * min(1.0, v_share)) * (ai_score / 100.0)
+        blue_score = blue_ocean * growth_boost * comm_boost * (0.5 + 0.5 * min(1.0, v_share)) * (ai_score / 100.0)
 
-        entry = {
+        base_entry = {
             "sku": sku,
             "name": p["name"],
             "image": p.get("image", ""),
@@ -1174,27 +1194,99 @@ def _build_new_star_candidate_pool(
             "comm": comm,
             "comm_baht": round(comm_baht, 1),
             "v_rev": v_rev,
+            "v_share_pct": round(v_share * 100.0, 1),
             "creators": int(p.get("creators") or 0),
+            "rev_per_creator": round(rev_per_creator, 0),
             "conv": conv,
             "growth": growth,
+            "fship": fship,
             "link": p.get("link") or f"https://shop.tiktok.com/view/product/{sku}?region=TH&locale=th-TH",
             "tier": "new_star",
             "starred": True,
-            "segment": "core" if cat in core_cats else "cross",
-            "reason": (
-                f"🌟 ตรงหมวดบ้าน/ของใช้ (คอม {comm:.0f}% ~฿{comm_baht:,.0f}/ชิ้น)"
-                if cat in core_cats
-                else f"🚀 ข้ามหมวดคนซื้อกลุ่มเดียวกัน (คอม {comm:.0f}% ~฿{comm_baht:,.0f}/ชิ้น)"
-            ),
+            "segment": "core" if is_core else "cross",
         }
-        if cat in core_cats:
-            core_scored.append((score, entry))
-        else:
-            cross_scored.append((score, entry))
 
-    core_scored.sort(key=lambda x: x[0], reverse=True)
-    cross_scored.sort(key=lambda x: x[0], reverse=True)
-    return [x[1] for x in core_scored], [x[1] for x in cross_scored]
+        blue_entry = dict(base_entry)
+        blue_entry["pick_mode"] = "blue_ocean"
+        blue_entry["reason"] = (
+            f"💎 บลูโอเชียนหมวดบ้าน (คู่แข่งน้อย {int(creators)} คน, คอม {comm:.0f}% ~฿{comm_baht:,.0f}/ชิ้น)"
+            if is_core
+            else f"🚀 บลูโอเชียนข้ามหมวด (คู่แข่งน้อย {int(creators)} คน, คอม {comm:.0f}% ~฿{comm_baht:,.0f}/ชิ้น)"
+        )
+        if is_core:
+            core_blue_scored.append((blue_score, blue_entry))
+        else:
+            cross_blue_scored.append((blue_score, blue_entry))
+
+        # Track 2: GMV Max Magnet (video-dominant shops actively pulling affiliate ads)
+        if (
+            comm >= 6.0
+            and 35.0 <= price <= 599.0
+            and v_rev >= 250000.0
+            and v_share >= 0.65
+            and creators >= 20
+            and rev_per_creator >= 2500.0
+            and growth >= -15.0
+        ):
+            growth_factor = (
+                1.0 + min(growth, 400.0) / 150.0
+                if growth >= 0
+                else max(0.50, 1.0 + growth / 80.0)
+            )
+            gmv_score = (
+                math.log10(v_rev)
+                * (0.55 + 0.85 * min(1.0, v_share))
+                * math.log10(max(10.0, rev_per_creator))
+                * (0.65 + min(conv, 80.0) / 45.0)
+                * growth_factor
+                * (1.10 if fship else 1.0)
+                * (0.85 + min(comm_baht, 80.0) / 55.0)
+                * (ai_score / 100.0)
+            )
+            gmv_entry = dict(base_entry)
+            gmv_entry["pick_mode"] = "gmv_max_magnet"
+            gmv_entry["reason"] = (
+                f"🎯 ดูดแอด GMV Max (วิดีโอ {v_share*100:.0f}%, ฿{v_rev/1e6:.2f}M/{int(creators)}คน, คอม {comm:.0f}% ~฿{comm_baht:,.0f}/ชิ้น)"
+                if is_core
+                else f"🎯 ดูดแอด GMV Max ข้ามหมวด (วิดีโอ {v_share*100:.0f}%, ฿{v_rev/1e6:.2f}M/{int(creators)}คน, คอม {comm:.0f}% ~฿{comm_baht:,.0f}/ชิ้น)"
+            )
+            if is_core:
+                core_gmv_scored.append((gmv_score, gmv_entry))
+            else:
+                cross_gmv_scored.append((gmv_score, gmv_entry))
+
+    core_gmv_scored.sort(key=lambda x: x[0], reverse=True)
+    cross_gmv_scored.sort(key=lambda x: x[0], reverse=True)
+    core_blue_scored.sort(key=lambda x: x[0], reverse=True)
+    cross_blue_scored.sort(key=lambda x: x[0], reverse=True)
+    return (
+        [x[1] for x in core_gmv_scored],
+        [x[1] for x in cross_gmv_scored],
+        [x[1] for x in core_blue_scored],
+        [x[1] for x in cross_blue_scored],
+    )
+
+
+def _interleave_unique_lists(a: list[dict[str, Any]], b: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for i in range(max(len(a), len(b))):
+        for src in (a, b):
+            if i < len(src):
+                sku = str(src[i].get("sku") or "")
+                if sku and sku not in seen:
+                    seen.add(sku)
+                    out.append(src[i])
+    return out
+
+
+def _build_new_star_candidate_pool(
+    winners: list[dict[str, Any]],
+    dropped: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Filter Kalodata pool into high-commission impulse video candidates (interleaved GMV Max + Blue Ocean)."""
+    core_gmv, cross_gmv, core_blue, cross_blue = _build_dual_candidate_pools(winners, dropped)
+    return _interleave_unique_lists(core_gmv, core_blue), _interleave_unique_lists(cross_gmv, cross_blue)
 
 
 def select_new_stars_from_pool(
@@ -1203,15 +1295,17 @@ def select_new_stars_from_pool(
     desired_count: int = 6,
     strategy: str = "balanced",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Pick diversified, high-commission Blue Ocean products matching core_only / balanced / expand strategy."""
+    """Pick diversified, high-commission 50% GMV Max Magnet + 50% Blue Ocean products matching strategy."""
     if desired_count <= 0:
         return [], []
-    core_list, cross_list = _build_new_star_candidate_pool(winners, dropped)
-    if not core_list and not cross_list:
+    core_gmv, cross_gmv, core_blue, cross_blue = _build_dual_candidate_pools(winners, dropped)
+    if not (core_gmv or cross_gmv or core_blue or cross_blue):
         return [], []
 
     def pick_diverse(source_list: list[dict[str, Any]], count: int, used_prefixes: dict[str, int], cat_counts: dict[str, int], picked_skus: set[str]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
+        if count <= 0:
+            return out
         for item in source_list:
             if len(out) >= count:
                 break
@@ -1241,28 +1335,41 @@ def select_new_stars_from_pool(
         n_cross = max(1, desired_count // 3) if desired_count >= 3 else 0
         n_core = max(0, desired_count - n_cross)
 
-    picked = pick_diverse(core_list, n_core, used_prefixes, cat_counts, picked_skus)
-    picked.extend(pick_diverse(cross_list, n_cross, used_prefixes, cat_counts, picked_skus))
-    if len(picked) < desired_count:
-        picked.extend(pick_diverse(core_list + cross_list, desired_count - len(picked), used_prefixes, cat_counts, picked_skus))
+    n_core_gmv = (n_core + 1) // 2
+    n_core_blue = n_core - n_core_gmv
+    n_cross_gmv = n_cross // 2 if (n_core_gmv > n_core_blue and n_cross % 2 == 1) else (n_cross + 1) // 2
+    n_cross_blue = n_cross - n_cross_gmv
 
-    # Build backup list for swaps and AI selection (keep diversity across core and cross)
+    p_core_gmv = pick_diverse(core_gmv, n_core_gmv, used_prefixes, cat_counts, picked_skus)
+    p_core_blue = pick_diverse(core_blue, n_core_blue, used_prefixes, cat_counts, picked_skus)
+    p_cross_gmv = pick_diverse(cross_gmv, n_cross_gmv, used_prefixes, cat_counts, picked_skus)
+    p_cross_blue = pick_diverse(cross_blue, n_cross_blue, used_prefixes, cat_counts, picked_skus)
+
+    picked = _interleave_unique_lists(p_core_gmv, p_core_blue) + _interleave_unique_lists(p_cross_gmv, p_cross_blue)
+    if len(picked) < desired_count:
+        fallback_pool = _interleave_unique_lists(
+            _interleave_unique_lists(core_gmv, core_blue),
+            _interleave_unique_lists(cross_gmv, cross_blue),
+        )
+        picked.extend(pick_diverse(fallback_pool, desired_count - len(picked), used_prefixes, cat_counts, picked_skus))
+
+    # Build backup list for swaps and AI selection (keep diversity across both modes & segments)
     backups: list[dict[str, Any]] = []
+    backup_seen = set(picked_skus)
     max_backup = 40
-    i_c, i_x = 0, 0
-    while len(backups) < max_backup and (i_c < len(core_list) or i_x < len(cross_list)):
-        if i_c < len(core_list):
-            if core_list[i_c]["sku"] not in picked_skus:
-                backups.append(core_list[i_c])
-            i_c += 1
-        if len(backups) < max_backup and i_c < len(core_list):
-            if core_list[i_c]["sku"] not in picked_skus:
-                backups.append(core_list[i_c])
-            i_c += 1
-        if len(backups) < max_backup and i_x < len(cross_list):
-            if cross_list[i_x]["sku"] not in picked_skus:
-                backups.append(cross_list[i_x])
-            i_x += 1
+    streams = [core_gmv, core_blue, cross_gmv, cross_blue]
+    idxs = [0, 0, 0, 0]
+    while len(backups) < max_backup and any(idxs[k] < len(streams[k]) for k in range(4)):
+        for k in range(4):
+            if len(backups) >= max_backup:
+                break
+            while idxs[k] < len(streams[k]):
+                cand = streams[k][idxs[k]]
+                idxs[k] += 1
+                if cand["sku"] not in backup_seen:
+                    backup_seen.add(cand["sku"])
+                    backups.append(cand)
+                    break
 
     return picked, backups
 
@@ -1477,12 +1584,15 @@ def run_ai_portfolio_advisor(
         {
             "sku": c["sku"],
             "segment": c.get("segment", "core"),
+            "pick_mode": c.get("pick_mode", "blue_ocean"),
             "cat": c.get("cat", ""),
             "price": round(float(c.get("price") or 0), 0),
             "comm_pct": float(c.get("comm") or 0),
             "comm_baht": float(c.get("comm_baht") or 0),
             "v_rev": round(float(c.get("v_rev") or 0), 0),
+            "v_share_pct": float(c.get("v_share_pct") or 0),
             "creators": int(c.get("creators") or 0),
+            "rev_per_creator": float(c.get("rev_per_creator") or 0),
             "conv": float(c.get("conv") or 0),
             "growth": float(c.get("growth") or 0),
             "name": str(c.get("name") or "")[:60],
@@ -1502,6 +1612,7 @@ def run_ai_portfolio_advisor(
         "- ระบบถอดวันโพสต์จริงจาก Snowflake ID แล้วแยก `new_converting_videos` (คลิปใหม่ที่โพสต์ในรอบเดือนนี้แล้วขายออก) ออกจาก `evergreen_old_videos` (คลิปเก่าจากเดือนก่อนๆ ที่ยังกินยาวขายออกอยู่) เพื่อไม่ให้คลิปเก่ามาหลอกสัดส่วนคลิปใหม่ (`converting_new_from_posted`)\n"
         "- ห้ามหลงอวยสินค้าที่ `distinct_orders` แค่ 1–3 ออเดอร์จาก `converting_videos = 1` ว่าเป็นช้างเผือกเด็ดขาด เพราะอาจลงไป 10 คลิปแล้วฟลุคขายได้คลิปเดียว\n"
         "- ช้างเผือกที่แท้จริงต้องมีออเดอร์ซ้ำ (`distinct_orders >= 4`) และค่าคอมรวม/ต่อคลิปเด่นชัด (เช่น พรม 3D 34 ออเดอร์จาก 2 คลิปที่ขายออก)\n"
+        "- สัดส่วนสินค้าใหม่ (`selected_new_stars`): ให้รักษาสมดุล ~50% `pick_mode=\"gmv_max_magnet\"` (สินค้าที่ร้านค้าอัดแอดวิดีโอ/GMV Max ดึงคลิปนายหน้าอยู่แล้ว) และ ~50% `pick_mode=\"blue_ocean\"` (สินค้าคู่แข่งน้อย คอมคุ้ม)\n"
         f"1. ข้อมูลสินค้าของช่องตอนนี้ ({len(compact_channel)} รายการ): {json.dumps(compact_channel, ensure_ascii=False)}\n"
         f"2. รายชื่อสินค้าใหม่ตัวเต็งจาก Kalodata ({len(compact_cands)} รายการ): {json.dumps(compact_cands, ensure_ascii=False)}\n"
         f"3. กลยุทธ์สินค้าใหม่ที่ต้องการ: {strat_desc}\n\n"
@@ -1747,7 +1858,7 @@ def heuristic_product_angles(prod: dict[str, Any]) -> dict[str, Any]:
             "hook_th": a1_hooks[seed % len(a1_hooks)],
             "visual_proof": "เปิดเฟรมแรกด้วยการทดสอบที่หนักที่สุดของสินค้า (เท/กด/ดึง/ใช้งานจริง) ให้เห็นผลภายใน 2 วินาที",
             "trigger_words": ["พิสูจน์สด", "ของจริง", "ตรงปก"],
-            "style_nums": [3, 9, 1],
+            "style_nums": [18, 3, 9],
             "hardsell_style": 16,
         },
         {
@@ -1771,7 +1882,7 @@ def heuristic_product_angles(prod: dict[str, Any]) -> dict[str, Any]:
             "hook_th": a3_hooks[seed % len(a3_hooks)],
             "visual_proof": "เปิดด้วยภาพปัญหาจริงในบ้าน แล้วตัดเห็นผลหลังใช้สินค้าภายในไม่กี่วินาที",
             "trigger_words": ["จบปัญหา", "ใช้ง่าย", "ในบ้าน"],
-            "style_nums": [2, 1, 6],
+            "style_nums": [2, 18, 1],
             "hardsell_style": 14,
         },
     ]
@@ -1863,7 +1974,7 @@ def _build_angle_prompt(compact_products: list[dict[str, Any]]) -> str:
         "   label (ชื่อกลุ่มสั้นๆ), persona (ใครซื้อ ซื้อเพื่ออะไร), buying_behavior (หยุดนิ้วเพราะอะไร เชื่อคนพูดแบบไหน ตัดสินใจซื้อยังไง), "
         "objection (สิ่งที่กลุ่มนี้กลัว), hook_th (ประโยคเปิด 1.5 วิแรก ภาษาพูดไทย ห้ามขึ้นต้นด้วย เบื่อไหม/ใครเคย/สวัสดี/วันนี้มารีวิว), "
         "visual_proof (ช็อตเปิด 2 วิแรกที่ต้องถ่ายให้เห็น), trigger_words (2-4 คำกระตุ้น), "
-        f"style_nums (เลือก 3 แนวจาก 1-12 ที่เข้ากับมุมนี้: {ugc_list}), hardsell_style (1 แนวจาก 13-16: {hard_list})\n"
+        f"style_nums (เลือก 3 แนวจาก 1-12, 17, 18 ที่เข้ากับมุมนี้: {ugc_list}), hardsell_style (1 แนวจาก 13-16: {hard_list})\n"
         "กฎเหล็ก: ห้ามเคลมการแพทย์/อาการปวด/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% และห้ามวางมุมเป็นเรื่องสุขภาพ (เช่น 'ดูแลสุขภาพการนอน') ให้พูดเรื่องสัมผัส/ความสบาย/ความคุ้มแทน, ห้ามพูดราคาเป๊ะหรือคำว่าหลักสิบ "
         "ให้ใช้เพดานราคา (งบไม่ถึงร้อย / สองร้อยมีทอน / สามร้อยมีทอน), ห้ามพูดถึงแอปอื่น\n"
         "กฎฮุค (สำคัญมาก): hook_th ต้องเป็นประโยคบอกเล่า/ท้าทาย/ช็อตราคาที่เห็นภาพทันที ห้ามเป็นคำถามลอยๆ ลงท้าย 'ใช่ไหม' "
@@ -2046,11 +2157,22 @@ def angle_sequence_code(marketing: dict[str, Any] | None, best_angle: str, occ_i
 
 
 def preferred_styles_for(prod: dict[str, Any], code: str, role: str) -> list[int]:
-    a = get_angle(prod.get("marketing"), code)
+    m = prod.get("marketing") or {}
+    a = get_angle(m, code)
     if role == "hardsell":
         hs = a.get("hardsell_style")
         return [hs] if hs in HARDSELL_STYLE_NUMS else []
-    return [n for n in (a.get("style_nums") or []) if n in UGC_STYLE_NUMS]
+    prefs = [n for n in (a.get("style_nums") or []) if n in UGC_STYLE_NUMS]
+    vps = int(m.get("visual_proof_score") or prod.get("visual_proof_score") or 3)
+    # Surface Style 18 (2-step Thai home POV) for A1/A3, and Style 17 (roadside silent [music]) for strong visual proof items
+    if role != "reply_fallback":
+        if code in ("A1", "A3") and 18 not in prefs:
+            prefs = [18] + prefs
+        if vps >= 4 and 17 not in prefs:
+            prefs = prefs + [17]
+    else:
+        prefs = [n for n in prefs if n not in SILENT_MUSIC_STYLE_NUMS]
+    return prefs
 
 
 def angle_slot_fields(prod: dict[str, Any], code: str) -> dict[str, Any]:
@@ -2474,7 +2596,7 @@ def recompute_plan_counts(plan: dict[str, Any]) -> dict[str, Any]:
 
 
 def generate_monthly_schedule(payload: dict[str, Any]) -> dict[str, Any]:
-    """Generate the full 7-Omni x 16-Style monthly schedule respecting the OMNI 5 >= 2 invariant."""
+    """Generate the full 7-Omni x 18-Style monthly schedule respecting the OMNI 5 >= 2 invariant."""
     start_str = str(payload.get("start_date") or "").strip()
     end_str = str(payload.get("end_date") or "").strip()
     if not start_str or not end_str:
@@ -2724,29 +2846,58 @@ def generate_monthly_schedule(payload: dict[str, Any]) -> dict[str, Any]:
             omni5_use_counts[ck] = omni5_use_counts.get(ck, 0) + 1
             last_omni5_key = ck
 
-    # Step D: Assign non-repeating Styles 1..16 (1..12 for UGC/OMNI 5, 13..16 for OMNI 6..7 Hard-Sell)
+    # Step D: Assign non-repeating Styles 1..18 (1..12 & 17..18 for UGC, 1..12 & 18 for OMNI 5 reply_fallback, 13..16 for OMNI 6..7 Hard-Sell)
     used_styles_by_prod: dict[str, dict[int, int]] = {}
     last_style_by_prod: dict[str, int] = {}
 
     def pick_style(
         prod: dict[str, Any],
         role: str,
-        used_styles_today: set[int],
+        used_styles_today: list[int],
         slot_offset: int,
         preferred: list[int] | None = None,
     ) -> dict[str, Any]:
         k = prod_key(prod)
         counts = used_styles_by_prod.setdefault(k, {})
         prev_st = last_style_by_prod.get(k, -1)
-        candidates = list(HARDSELL_STYLE_NUMS if role == "hardsell" else UGC_STYLE_NUMS)
+        m = prod.get("marketing") or {}
+        vps = int(m.get("visual_proof_score") or prod.get("visual_proof_score") or 3)
+        music_today_count = sum(1 for x in used_styles_today if x in SILENT_MUSIC_STYLE_NUMS)
+        used_set = set(used_styles_today)
+
+        if role == "hardsell":
+            candidates = list(HARDSELL_STYLE_NUMS)
+        else:
+            candidates = list(UGC_STYLE_NUMS)
+            # Never assign silent-music Style 17 to reply_fallback (OMNI 5), cap at 2/day, and prefer visual_proof_score >= 4
+            if role == "reply_fallback" or music_today_count >= 2 or vps < 4:
+                candidates = [n for n in candidates if n not in SILENT_MUSIC_STYLE_NUMS]
+
         # Rotate baseline candidate list per slot offset for natural day-to-day variety
         shift = slot_offset % len(candidates)
         candidates = candidates[shift:] + candidates[:shift]
         pref = [p for p in (preferred or []) if p in candidates]
+
+        # Gently reserve 1-2 Style 17 ([music]) slots per day for strong visual-proof UGC items (~20-25% mix)
+        want_music_slot = (
+            role == "ugc"
+            and 17 in candidates
+            and vps >= 4
+            and (
+                (music_today_count == 0 and (slot_offset % 3 == 0))
+                or (music_today_count == 1 and (slot_offset % 5 == 0))
+            )
+        )
+        if want_music_slot and 17 not in pref:
+            pref = [17] + pref
+        elif want_music_slot:
+            pref = [17] + [p for p in pref if p != 17]
+
         ranked = sorted(
             candidates,
             key=lambda st_num: (
-                1 if st_num in used_styles_today else 0,
+                0 if (want_music_slot and st_num == 17) else 1,
+                1 if (st_num in used_set and not (want_music_slot and st_num == 17 and music_today_count < 2)) else 0,
                 1 if st_num == prev_st else 0,
                 0 if st_num in pref else 1,
                 counts.get(st_num, 0),
@@ -2756,13 +2907,13 @@ def generate_monthly_schedule(payload: dict[str, Any]) -> dict[str, Any]:
         chosen_num = ranked[0]
         counts[chosen_num] = counts.get(chosen_num, 0) + 1
         last_style_by_prod[k] = chosen_num
-        used_styles_today.add(chosen_num)
+        used_styles_today.append(chosen_num)
         return STYLE_BY_NUM[chosen_num]
 
     angle_occ: dict[str, int] = {}
     days_out: list[dict[str, Any]] = []
     for d_idx, cur_date in enumerate(dates):
-        used_styles_today: set[int] = set()
+        used_styles_today: list[int] = []
         slots_out: list[dict[str, Any]] = []
         for s_num in range(1, clips_per_day + 1):
             role = slot_roles_pattern[s_num - 1]
@@ -2801,7 +2952,7 @@ def generate_monthly_schedule(payload: dict[str, Any]) -> dict[str, Any]:
                 "deadline": str(prod.get("deadline") or ""),
                 "brief_note": str(prod.get("brief_note") or ""),
                 "link": prod.get("link") or (f"https://shop.tiktok.com/view/product/{sku}?region=TH&locale=th-TH" if sku else ""),
-                "safe_filename": build_safe_video_filename(sku, name, angle_code),
+                "safe_filename": build_safe_video_filename(sku, name, angle_code, music_tag=bool(st.get("music"))),
             }
             slot_obj.update(angle_slot_fields(prod, angle_code))
             slots_out.append(slot_obj)
@@ -2841,7 +2992,7 @@ def generate_monthly_schedule(payload: dict[str, Any]) -> dict[str, Any]:
         })
 
     month_label = str(payload.get("month_label") or f"{_format_thai_date(dates[0])} – {_format_thai_date(dates[-1])}")
-    title = str(payload.get("title") or f"แผนลงคลิป {month_label} | วันละ {clips_per_day} Omni (16 แนว)")
+    title = str(payload.get("title") or f"แผนลงคลิป {month_label} | วันละ {clips_per_day} Omni (18 แนว)")
 
     plan = {
         "ok": True,
@@ -3074,7 +3225,7 @@ def inject_free_sample_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
             "deadline": deadline_date,
             "brief_note": brief_note,
             "link": link_url,
-            "safe_filename": build_safe_video_filename(sku, final_name, ANGLE_CODES[clip_idx % len(ANGLE_CODES)]),
+            "safe_filename": build_safe_video_filename(sku, final_name, ANGLE_CODES[clip_idx % len(ANGLE_CODES)], music_tag=bool(st_obj.get("music"))),
             "reason": f"แทรกคิวตัวอย่างฟรีแทน {replaced_code}",
         })
         target_slot.update(angle_slot_fields(fs_prod, ANGLE_CODES[clip_idx % len(ANGLE_CODES)]))
@@ -3126,7 +3277,12 @@ def inject_free_sample_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
 
 def _pick_style_simple(role: str, preferred: list[int], used_today: set[int]) -> dict[str, Any]:
     """Pick a style for a single re-assigned slot: angle preference first, avoid styles already used that day."""
-    cands = list(HARDSELL_STYLE_NUMS if role == "hardsell" else UGC_STYLE_NUMS)
+    if role == "hardsell":
+        cands = list(HARDSELL_STYLE_NUMS)
+    elif role == "reply_fallback":
+        cands = [n for n in UGC_STYLE_NUMS if n not in SILENT_MUSIC_STYLE_NUMS]
+    else:
+        cands = list(UGC_STYLE_NUMS)
     order = [p for p in preferred if p in cands] + [c for c in cands if c not in preferred]
     for c in order:
         if c not in used_today:
@@ -3155,7 +3311,7 @@ def _apply_product_to_slot(sl: dict[str, Any], prod: dict[str, Any], angle_code:
         "deadline": "",
         "brief_note": "",
         "link": prod.get("link") or (f"https://shop.tiktok.com/view/product/{sku}?region=TH&locale=th-TH" if sku else ""),
-        "safe_filename": build_safe_video_filename(sku, name, angle_code),
+        "safe_filename": build_safe_video_filename(sku, name, angle_code, music_tag=bool(style.get("music"))),
         "reason": reason or sl.get("reason", ""),
     })
     sl.update(angle_slot_fields(prod, angle_code))
@@ -3169,7 +3325,7 @@ def _reangle_slot(sl: dict[str, Any], prod: dict[str, Any], angle_code: str, use
         "style_num": style["num"],
         "style_name": style["short"],
         "style_chip_match": style["chip_match"],
-        "safe_filename": build_safe_video_filename(sl.get("sku", ""), sl.get("name", ""), angle_code),
+        "safe_filename": build_safe_video_filename(sl.get("sku", ""), sl.get("name", ""), angle_code, music_tag=bool(style.get("music"))),
     })
     sl.update(angle_slot_fields(prod, angle_code))
 
@@ -3717,6 +3873,21 @@ class PlannerHTTPHandler(http.server.BaseHTTPRequestHandler):
                 winners = [c for c in (cur.get("catalog") or []) if c.get("tier") == "winner"]
             stars, backups = select_new_stars_from_pool(winners, [], desired_count=12)
             self._send_json({"ok": True, "new_stars": stars, "backups": backups})
+            return
+        if path == "/api/gmv-magnet-top":
+            winners, dropped = [], []
+            if PLAN_FILE.exists():
+                cur = json.loads(PLAN_FILE.read_text(encoding="utf-8"))
+                winners = list(cur.get("catalog") or [])
+                dropped = list(cur.get("dropped_products") or [])
+            core_gmv, cross_gmv, _, _ = _build_dual_candidate_pools(winners, dropped)
+            top_items = core_gmv[:15] + cross_gmv[:5]
+            self._send_json({
+                "ok": True,
+                "core_count": len(core_gmv),
+                "cross_count": len(cross_gmv),
+                "items": top_items,
+            })
             return
 
         # Serve local files safely within BASE_DIR
