@@ -1043,6 +1043,189 @@
       border: 1px solid var(--border);
       background: var(--card);
     }
+
+    /* Web AI Video QA Gate + Google Drive Auto-Uploader */
+    .qa-card {
+      border-color: rgba(37, 244, 238, 0.55);
+      background: linear-gradient(180deg, rgba(37, 244, 238, 0.04), var(--card));
+    }
+
+    .qa-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .qa-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qa-video-wrap {
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 9 / 16;
+      max-height: 410px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .qa-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+
+    .qa-filmstrip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .qa-filmstrip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .qa-frame-thumb {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      position: relative;
+      aspect-ratio: 9 / 16;
+    }
+
+    .qa-frame-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qa-frame-ts {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .qa-checks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 640px) {
+      .qa-checks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qa-check-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--card-2);
+      font-size: 13px;
+    }
+
+    .qa-check-item.pass {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .qa-check-item.fail {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .qa-verdict-box {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--card-2);
+    }
+
+    .qa-verdict-box.pass {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .qa-verdict-box.fail {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .qa-context-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .qa-context-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .qa-meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+
+    .btn-qa-main {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+      transition: 0.2s;
+    }
+
+    .btn-qa-main:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-qa-main:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 
@@ -1077,6 +1260,11 @@
           <option value="gemini-3.1-pro-preview">🧠 Gemini 3.1 Pro Preview (ต้องผูก Billing — คีย์ฟรีโควตา = 0)</option>
           <option value="gemini-4-argon">🧠 Gemini 4 Argon (ต้องผูก Billing — คีย์ฟรีโควตา = 0)</option>
         </select>
+        <button class="btn-key" onclick="scrollToQaGate()"
+          style="border-color: rgba(37,244,238,0.55); color: var(--accent-2);"
+          title="อัปคลิป .mp4 มาให้ AI ตรวจสินค้าเพี้ยน/พรมซ้อนกันก่อนอัปขึ้น Google Drive อัตโนมัติ">
+          🔍 ตรวจคลิป & ส่ง Drive
+        </button>
         <button class="btn-key" onclick="openPlannerAdmin()" id="btnOpenPlannerAdmin"
           title="สำหรับเจ้าของช่อง: จัดตารางรายเดือนจากไฟล์ยอดขาย หรือแทรกสินค้ารีวิวฟรี">
           📅 จัดตาราง / ตัวอย่างฟรี
@@ -1116,20 +1304,35 @@
       </ul>
     </div>
 
-    <!-- API Key Drawer -->
+    <!-- API Key & Google Drive Auto-Upload Drawer -->
     <div class="key-panel" id="keyPanel">
-      <div class="section-label">🔑 ตั้งค่า Google Gemini API Key (บันทึกไว้ในเบราว์เซอร์เครื่องนี้ครั้งเดียว)</div>
+      <div class="section-label">🔑 ตั้งค่า Google Gemini API Key & Google Drive Auto-Upload (บันทึกในเบราว์เซอร์เครื่องนี้ครั้งเดียว)</div>
       <p style="font-size: 13px; color: var(--muted);">
-        ระบบจะเก็บคีย์ไว้ในเครื่องของคุณเท่านั้น หรือกดคัดลอกลิงก์ผูกคีย์อัตโนมัติ (<code>#key=...</code>)
-        เพื่อส่งให้มือถือหรือทีมงานคลิกครั้งเดียวใช้งานได้ทันที
+        ระบบเก็บคีย์และลิงก์อัปโหลดไว้เฉพาะในเครื่องนี้ (ไม่หลุดขึ้น GitHub) — กดคัดลอกลิงก์ผูกค่าทั้งหมด (<code>#key=...&drive=...&secret=...</code>)
+        เพื่อส่งให้น้องเปิดครั้งเดียวบน iPad แล้วตรวจคลิป + ส่งขึ้น Google Drive ได้ทันที
       </p>
       <div class="key-row">
         <input type="password" id="apiKeyInput" placeholder="วาง Gemini API Key ที่นี่ (เช่น AIza... หรือ AQ...)" />
         <button class="btn-copy" type="button" id="btnToggleKeyVis" onclick="toggleKeyVisibility()" title="แสดง/ซ่อนคีย์">👁️</button>
         <button class="btn-copy" onclick="saveApiKey()"
-          style="background: var(--green); border-color: var(--green); color: #fff;">💾 บันทึกคีย์</button>
+          style="background: var(--green); border-color: var(--green); color: #fff;">💾 บันทึกทั้งหมด</button>
         <button class="btn-copy" onclick="copyMagicLink()">🔗
-          คัดลอกลิงก์ผูกคีย์อัตโนมัติสำหรับส่งให้มือถือ/เครื่องอื่น</button>
+          คัดลอกลิงก์ผูกคีย์ + Drive ส่งให้น้อง</button>
+      </div>
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);">
+        <div style="font-size: 13.5px; font-weight: 700; color: var(--accent-2); margin-bottom: 4px;">
+          ☁️ เชื่อมต่อ Google Drive อัตโนมัติ (Google Apps Script Web App — สำหรับอัปโหลดคลิปที่ตรวจผ่าน QA)
+        </div>
+        <div class="key-row">
+          <input type="text" id="driveWebAppUrlInput"
+            placeholder="วาง Web App URL (https://script.google.com/macros/s/.../exec)" />
+          <input type="password" id="driveSecretInput" style="max-width: 260px;"
+            placeholder="Upload Secret (agy_qa_...)" />
+          <button class="btn-copy" type="button" onclick="saveDriveSettings()"
+            style="border-color: var(--accent-2); color: var(--accent-2);">💾 บันทึกค่า Drive</button>
+          <button class="btn-copy" type="button" onclick="testDriveConnection()">🔌 ทดสอบเชื่อมต่อ Drive</button>
+        </div>
+        <div id="driveConnStatus" style="font-size: 12.2px; color: var(--muted); margin-top: 6px;"></div>
       </div>
     </div>
 
@@ -1566,10 +1769,16 @@
                 ✅ ล้างอักขระต้องห้ามของ Windows ออกให้แล้ว · รองรับทั้งการแปลง <code>4K_</code> และบอทปักตะกร้าอัตโนมัติ
               </div>
             </div>
-            <button class="btn-copy" onclick="copyTextById('videoFilenameBox', this)"
-              style="background: var(--green); border-color: var(--green); color: #fff; font-weight: 700;">
-              📋 คัดลอกชื่อไฟล์คลิป (.mp4)
-            </button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-copy" onclick="copyTextById('videoFilenameBox', this)"
+                style="background: var(--green); border-color: var(--green); color: #fff; font-weight: 700;">
+                📋 คัดลอกชื่อไฟล์คลิป (.mp4)
+              </button>
+              <button class="btn-copy" onclick="scrollToQaGate()"
+                style="border-color: var(--accent-2); color: var(--accent-2); font-weight: 700;">
+                🔍 ไปด่านตรวจคลิป & ส่ง Drive
+              </button>
+            </div>
           </div>
           <div id="videoFilenameBox" class="mono"
             style="font-size: 15px; font-weight: 700; color: var(--text); word-break: break-all; line-height: 1.55; background: var(--card); padding: 10px 14px; border-radius: 9px; border: 1px solid var(--border);">
@@ -1737,11 +1946,95 @@
         <pre id="pinnedRaw" style="display:none;"></pre>
       </div>
     </div>
+
+    <!-- 8. Standalone Web AI Video QA Gate & Direct Google Drive Auto-Uploader -->
+    <div class="card qa-card" id="qaGateSection">
+      <div class="out-header">
+        <div>
+          <div class="out-title" style="color: var(--accent-2);">
+            🔍 ด่านตรวจคลิป AI & ส่งงานขึ้น Google Drive อัตโนมัติ (กันสินค้าเพี้ยน / พรมซ้อนกันหลุดขึ้นช่อง)
+          </div>
+          <p style="font-size: 13px; color: var(--muted); margin-top: 3px;">
+            โยนคลิป <code>.mp4</code> ที่เจนเสร็จแล้วมาตรวจเทียบกับรูปสินค้าจริงก่อนส่ง — <b>❌ ไม่ผ่าน:</b> ชี้จุดเพี้ยน + เจนพรอมต์แก้ใหม่ให้ 1 คลิก | <b>✅ ผ่าน:</b> ส่งเข้าโฟลเดอร์ <code>TikTok_QA_Passed</code> บน Google Drive พร้อมชื่อไฟล์ SKU ให้อัตโนมัติ
+          </p>
+        </div>
+        <span class="badge-skill" id="qaDriveReadyBadge" style="background: rgba(148,163,184,0.14); color: var(--muted); border-color: var(--border);">
+          ☁️ ยังไม่ผูก Drive (กดตั้งค่าด้านบน)
+        </span>
+      </div>
+
+      <!-- Product Context & Final Filename Bar -->
+      <div class="qa-context-bar" id="qaContextBar">
+        <img id="qaRefThumb" class="qa-context-thumb" alt="ref" style="display:none;" />
+        <div id="qaRefPlaceholder" class="qa-context-thumb" style="display:flex;align-items:center;justify-content:center;font-size:22px;">🖼️</div>
+        <div style="flex:1; min-width:220px;">
+          <div id="qaRefTitle" style="font-size:13.5px; font-weight:700; color:var(--text);">
+            ยังไม่ได้โหลดรูปสินค้าอ้างอิง (กด "⚡ โหลดเข้า Studio" จากตารางงาน หรือโยนคลิปที่ตั้งชื่อ SKU แล้วเว็บจะจับคู่ให้เอง)
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+            <span style="font-size:12px; color:var(--muted); white-space:nowrap;">ชื่อไฟล์ส่ง Drive:</span>
+            <input type="text" id="qaTargetFilenameInput" class="mono"
+              style="flex:1; min-width:200px; padding:6px 10px; font-size:12.5px;"
+              placeholder="1729558371735079080__ชื่อสินค้าเต็ม [A1].mp4" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Dropzone -->
+      <input type="file" id="qaVideoInput" accept="video/mp4,video/quicktime,video/*"
+        style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;"
+        onchange="if (this.files && this.files[0]) handleQaVideoFile(this.files[0])" />
+      <label for="qaVideoInput" class="dropzone" id="qaDropzone" style="display:block; margin-bottom:12px; padding:22px 18px; border-color: rgba(37,244,238,0.45);">
+        <div class="dropzone-icon" style="font-size:30px;">🎬</div>
+        <h3 id="qaDropzoneTitle">แตะเลือกไฟล์คลิป .mp4 หรือลากมาวางที่นี่เพื่อตรวจคุณภาพก่อนส่ง</h3>
+        <p>รองรับไฟล์จาก iPad / คอม (ตรวจตรงปก + พรมซ้อน/ของงอกซ้ำ + มือ/ปาก + ลายน้ำ + คำต้องห้าม) · ถ้าไม่ผ่านจะบล็อกไม่ให้อัป Drive</p>
+      </label>
+
+      <!-- Loaded Video Preview + Controls -->
+      <div id="qaLoadedPanel" style="display:none;">
+        <div class="qa-layout">
+          <div>
+            <div class="qa-video-wrap">
+              <video id="qaPreviewVideo" controls muted playsinline></video>
+            </div>
+            <div class="qa-meta-pills" id="qaVideoMetaPills"></div>
+          </div>
+          <div>
+            <div style="font-size:13.5px; font-weight:700; margin-bottom:4px;">🎞️ เฟรมตัวอย่างที่ระบบดึงจากคลิปจริง (6 จุดตั้งแต่ต้นจนจบ)</div>
+            <div class="qa-filmstrip" id="qaFilmstripGrid"></div>
+
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px; margin-bottom:10px; font-size:13px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none;">
+                <input type="checkbox" id="qaAutoUploadCheckbox" onchange="saveQaAutoUploadPref(this.checked)" />
+                <span>⚡ อัปโหลดเข้า Google Drive อัตโนมัติทันทีเมื่อตรวจ <b>ผ่าน (PASS)</b></span>
+              </label>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-qa-main" id="btnRunVideoQa" onclick="runVideoQaCheck()">
+                🔍 เริ่มตรวจคลิปเทียบกับรูปสินค้าจริง (Gemini AI QA)
+              </button>
+            </div>
+
+            <div class="status-box" id="qaStatusBox" style="margin-top:12px;">
+              <div class="spinner"></div>
+              <span id="qaStatusText">กำลังให้ AI ดูคลิปจริงและเทียบกับรูปสินค้า...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QA Verdict Report -->
+      <div id="qaVerdictContainer" style="display:none;"></div>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'AGY_TIKTOK_STUDIO_GEMINI_KEY';
     const THEME_KEY = 'AGY_TIKTOK_STUDIO_THEME';
+    const DRIVE_URL_KEY = 'AGY_TIKTOK_STUDIO_DRIVE_URL';
+    const DRIVE_SECRET_KEY = 'AGY_TIKTOK_STUDIO_DRIVE_SECRET';
+    const QA_AUTOUPLOAD_KEY = 'AGY_TIKTOK_STUDIO_QA_AUTOUPLOAD';
     // Auto: strongest Free-Tier-active model first (gemini-4-hydrogen with Thinking mode -> 3.6 -> 3.0 -> 2.5 -> Lite).
     // Models that return 429 (daily quota exhausted) or 404 are remembered in quotaExhaustedModels so subsequent generations skip them in 0ms.
     const DEFAULT_MODELS = [
@@ -1889,14 +2182,102 @@
       if (btn) btn.textContent = show ? '🙈' : '👁️';
     }
 
-    // 1. Check URL Hash for #key=...
+    function sanitizeDriveUrl(raw) {
+      const s = String(raw || '').trim().replace(/[^\x21-\x7E]/g, '');
+      const m = s.match(/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/);
+      return m ? m[0] : (s.startsWith('https://') ? s : '');
+    }
+
+    function sanitizeSecret(raw) {
+      return String(raw || '').trim().replace(/[^\x21-\x7E]/g, '');
+    }
+
+    function getDriveUrl() {
+      return sanitizeDriveUrl(localStorage.getItem(DRIVE_URL_KEY) || '');
+    }
+
+    function getDriveSecret() {
+      return sanitizeSecret(localStorage.getItem(DRIVE_SECRET_KEY) || '');
+    }
+
+    function saveDriveSettings(silent = false) {
+      const urlVal = sanitizeDriveUrl(document.getElementById('driveWebAppUrlInput')?.value || '');
+      const secVal = sanitizeSecret(document.getElementById('driveSecretInput')?.value || '');
+      if (urlVal) localStorage.setItem(DRIVE_URL_KEY, urlVal);
+      else localStorage.removeItem(DRIVE_URL_KEY);
+      if (secVal) localStorage.setItem(DRIVE_SECRET_KEY, secVal);
+      else localStorage.removeItem(DRIVE_SECRET_KEY);
+      updateKeyStatusUI();
+      if (!silent) {
+        const st = document.getElementById('driveConnStatus');
+        if (st) {
+          st.style.color = (urlVal && secVal) ? 'var(--green)' : 'var(--gold)';
+          st.textContent = (urlVal && secVal)
+            ? '✅ บันทึกค่า Google Drive เรียบร้อย — กด "🔌 ทดสอบเชื่อมต่อ Drive" เพื่อเช็กได้เลย'
+            : '⚠️ กรุณาใส่ทั้ง Web App URL และ Upload Secret ให้ครบครับ';
+        }
+      }
+      return Boolean(urlVal && secVal);
+    }
+
+    async function testDriveConnection() {
+      saveDriveSettings(true);
+      const url = getDriveUrl();
+      const st = document.getElementById('driveConnStatus');
+      if (!url) {
+        if (st) {
+          st.style.color = '#ef4444';
+          st.textContent = '❌ ยังไม่ได้วาง Web App URL (ขึ้นต้นด้วย https://script.google.com/macros/s/.../exec)';
+        }
+        return;
+      }
+      if (st) {
+        st.style.color = 'var(--muted)';
+        st.textContent = '⏳ กำลังทดสอบเชื่อมต่อ Google Apps Script...';
+      }
+      try {
+        const resp = await fetch(url, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok) {
+          if (st) {
+            st.style.color = 'var(--green)';
+            st.textContent = `✅ เชื่อมต่อสำเร็จ! พร้อมส่งคลิปเข้าโฟลเดอร์ ${data.targetFolder || 'TikTok_QA_Passed'}/${data.dateFolder || ''}`;
+          }
+        } else {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+      } catch (err) {
+        if (st) {
+          st.style.color = '#ef4444';
+          st.textContent = `❌ เชื่อมต่อไม่สำเร็จ: ${err.message} (เช็กว่าตอน Deploy เลือก Who has access = Anyone และก๊อปลิงก์ลงท้าย /exec)`;
+        }
+      }
+    }
+
+    // 1. Check URL Hash for #key=...&drive=...&secret=...
     (function initKey() {
       const hash = window.location.hash || '';
-      if (hash.startsWith('#key=')) {
-        const k = sanitizeApiKey(decodeURIComponent(hash.replace('#key=', '')));
-        if (k) {
-          localStorage.setItem(STORAGE_KEY, k);
-          history.replaceState(null, '', window.location.pathname + window.location.search);
+      if (hash && hash.length > 1) {
+        const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+        if (raw.includes('key=') || raw.includes('drive=') || raw.includes('secret=')) {
+          try {
+            const params = new URLSearchParams(raw);
+            const k = sanitizeApiKey(params.get('key') || '');
+            const dUrl = sanitizeDriveUrl(params.get('drive') || '');
+            const dSec = sanitizeSecret(params.get('secret') || '');
+            if (k) localStorage.setItem(STORAGE_KEY, k);
+            if (dUrl) localStorage.setItem(DRIVE_URL_KEY, dUrl);
+            if (dSec) localStorage.setItem(DRIVE_SECRET_KEY, dSec);
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (_) {
+            if (hash.startsWith('#key=')) {
+              const k = sanitizeApiKey(decodeURIComponent(hash.replace('#key=', '')));
+              if (k) {
+                localStorage.setItem(STORAGE_KEY, k);
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+              }
+            }
+          }
         }
       }
       updateKeyStatusUI();
@@ -1908,17 +2289,39 @@
 
     function updateKeyStatusUI() {
       const k = getApiKey();
+      const dUrl = getDriveUrl();
+      const dSec = getDriveSecret();
       const dot = document.getElementById('keyDot');
       const txt = document.getElementById('keyStatusText');
       const input = document.getElementById('apiKeyInput');
+      const driveUrlEl = document.getElementById('driveWebAppUrlInput');
+      const driveSecEl = document.getElementById('driveSecretInput');
+      const qaBadge = document.getElementById('qaDriveReadyBadge');
+
+      if (driveUrlEl && !driveUrlEl.value && dUrl) driveUrlEl.value = dUrl;
+      if (driveSecEl && !driveSecEl.value && dSec) driveSecEl.value = dSec;
+
       if (k) {
         dot.classList.add('ready');
-        txt.textContent = 'API Key พร้อมใช้งาน';
+        txt.textContent = (dUrl && dSec) ? 'API Key & Drive พร้อม' : 'API Key พร้อมใช้งาน';
         input.value = k;
       } else {
         dot.classList.remove('ready');
         txt.textContent = 'ตั้งค่า API Key (คลิก)';
         document.getElementById('keyPanel').classList.add('open');
+      }
+      if (qaBadge) {
+        if (dUrl && dSec) {
+          qaBadge.textContent = '✅ เชื่อมต่อ Google Drive แล้ว (TikTok_QA_Passed)';
+          qaBadge.style.color = 'var(--green)';
+          qaBadge.style.background = 'rgba(16,185,129,0.14)';
+          qaBadge.style.borderColor = 'rgba(16,185,129,0.45)';
+        } else {
+          qaBadge.textContent = '⚠️ ยังไม่ผูก Drive (ตรวจคลิปได้ทันที · กดตั้งค่าเพื่อเปิดอัปอัตโนมัติ)';
+          qaBadge.style.color = 'var(--gold)';
+          qaBadge.style.background = 'rgba(255,214,0,0.12)';
+          qaBadge.style.borderColor = 'rgba(255,214,0,0.4)';
+        }
       }
     }
 
@@ -1933,6 +2336,7 @@
         return;
       }
       localStorage.setItem(STORAGE_KEY, val);
+      saveDriveSettings(true);
       quotaExhaustedModels.clear();
       updateKeyStatusUI();
       document.getElementById('keyPanel').classList.remove('open');
@@ -1945,11 +2349,22 @@
         return;
       }
       localStorage.setItem(STORAGE_KEY, val);
+      saveDriveSettings(true);
       quotaExhaustedModels.clear();
       updateKeyStatusUI();
-      const url = window.location.origin + window.location.pathname + '#key=' + encodeURIComponent(val);
+      const params = new URLSearchParams();
+      params.set('key', val);
+      const dUrl = getDriveUrl();
+      const dSec = getDriveSecret();
+      if (dUrl) params.set('drive', dUrl);
+      if (dSec) params.set('secret', dSec);
+      const url = window.location.origin + window.location.pathname + '#' + params.toString();
       copyToClipboard(url);
-      alert('คัดลอกลิงก์พร้อมผูก API Key อัตโนมัติแล้ว!\nส่งลิงก์นี้ไปเปิดในมือถือหรือคอมเครื่องอื่นได้เลย ระบบจะจำคีย์ให้ทันทีครับ');
+      alert(
+        (dUrl && dSec)
+          ? 'คัดลอกลิงก์ผูก API Key + Google Drive อัตโนมัติครบแล้ว!\nส่งลิงก์นี้ให้น้องกดเปิดครั้งเดียวบน iPad หรือคอม ระบบจะจำทั้งคีย์และโฟลเดอร์อัปโหลดให้ทันทีครับ'
+          : 'คัดลอกลิงก์ผูก API Key อัตโนมัติแล้ว!\n(หากต้องการผูกอัปโหลด Drive ด้วย ให้วาง URL + Secret ด้านล่างแล้วกดคัดลอกลิงก์ใหม่อีกครั้ง)'
+      );
     }
 
     // 2. Image Upload / Drag & Drop / Paste (Fixed & Hardened)
@@ -3234,9 +3649,11 @@
 
     // Marketing angle carried from the monthly plan slot (A1/A2/A3) — tags the Drive filename for sales attribution
     var activePlanAngle = null;
+    var activePlanSlotRef = null;
 
     function clearActivePlanAngle() {
       activePlanAngle = null;
+      activePlanSlotRef = null;
       const box = document.getElementById('planAngleBanner');
       if (box) box.style.display = 'none';
     }
@@ -3299,6 +3716,8 @@
       if (vfBox && ocrBox && ocrBox.textContent.trim()) {
         vfBox.textContent = buildSafeVideoFilename(cleanSku, ocrBox.textContent.trim(), activePlanAngle?.code);
       }
+
+      if (typeof syncQaContextUI === 'function') syncQaContextUI();
     }
 
     function formatCompactBaht(num) {
@@ -3637,6 +4056,7 @@
       if (!sl) return;
 
       selectedKalodataProduct = { sku: sl.sku, name: sl.name, image: sl.image };
+      activePlanSlotRef = { date: dateStr, slotNum: Number(slotNum) };
       activePlanAngle = sl.angle_code ? {
         code: sl.angle_code,
         label: sl.angle_label || '',
@@ -3779,6 +4199,9 @@
           <div style="margin-top:auto; display:flex; flex-direction:column; gap:5px;">
             <button type="button" class="btn-kalo-use" onclick="usePlanSlotInStudio('${escapeHtml(day.date)}', ${Number(sl.slot_num)}, this)">
               ⚡ โหลดเข้า Studio (รูป + SKU + แนว)
+            </button>
+            <button type="button" class="btn-kalo-copy" style="border-color:rgba(37,244,238,0.5); color:var(--accent-2);" onclick="openPlanSlotQa('${escapeHtml(day.date)}', ${Number(sl.slot_num)}, this)">
+              🔍 ตรวจคลิป & ส่ง Drive
             </button>
             <button type="button" class="btn-kalo-copy" onclick="copyPlanSlotFilename('${escapeHtml(day.date)}', ${Number(sl.slot_num)}, this)">
               📋 ก๊อปชื่อไฟล์ส่ง Drive
@@ -3950,6 +4373,667 @@
       }
     }
 
+    // ============== Web AI Video QA Gate + Auto Prompt Repair + Drive Auto-Uploader ==============
+    let qaVideoFile = null;
+    let qaVideoObjectUrl = '';
+    let qaVideoMeta = { width: 0, height: 0, duration: 0, size: 0 };
+    let qaExtractedFrames = []; // [{ ts, mimeType, base64, dataUrl }]
+    let lastQaResult = null;
+    let qaUploadedDriveInfo = null;
+
+    function scrollToQaGate() {
+      syncQaContextUI();
+      document.getElementById('qaGateSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function openPlanSlotQa(dateStr, slotNum, btn) {
+      await usePlanSlotInStudio(dateStr, slotNum, btn);
+      syncQaContextUI();
+      document.getElementById('qaGateSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function saveQaAutoUploadPref(checked) {
+      try { localStorage.setItem(QA_AUTOUPLOAD_KEY, checked ? '1' : '0'); } catch (_) { }
+    }
+
+    function initQaGateUI() {
+      const cb = document.getElementById('qaAutoUploadCheckbox');
+      if (cb) {
+        try { cb.checked = localStorage.getItem(QA_AUTOUPLOAD_KEY) === '1'; } catch (_) { }
+      }
+      const dz = document.getElementById('qaDropzone');
+      if (dz) {
+        ['dragenter', 'dragover'].forEach(evt => dz.addEventListener(evt, (e) => {
+          e.preventDefault(); e.stopPropagation(); dz.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(evt => dz.addEventListener(evt, (e) => {
+          e.preventDefault(); e.stopPropagation(); dz.classList.remove('dragover');
+        }));
+        dz.addEventListener('drop', (e) => {
+          const f = e.dataTransfer?.files?.[0];
+          if (f) handleQaVideoFile(f);
+        });
+      }
+      syncQaContextUI();
+    }
+
+    function syncQaContextUI() {
+      const thumb = document.getElementById('qaRefThumb');
+      const ph = document.getElementById('qaRefPlaceholder');
+      const title = document.getElementById('qaRefTitle');
+      const fnameInput = document.getElementById('qaTargetFilenameInput');
+      const refImg = uploadedImages[0]?.dataUrl || '';
+      if (thumb && ph) {
+        if (refImg) {
+          thumb.src = refImg;
+          thumb.style.display = 'block';
+          ph.style.display = 'none';
+        } else {
+          thumb.style.display = 'none';
+          ph.style.display = 'flex';
+        }
+      }
+      const sku = extractCleanSku(document.getElementById('productSkuInput')?.value || selectedKalodataProduct?.sku || '');
+      const rawName = (document.getElementById('ocrProductNameBox')?.textContent || '').trim()
+        || selectedKalodataProduct?.name
+        || (document.getElementById('productInfo')?.value || '').split('\n')[0].replace(/^ชื่อสินค้าเต็ม:\s*/i, '').trim();
+      if (title) {
+        if (refImg || sku || rawName) {
+          const angleBadge = activePlanAngle?.code ? ` · 🎯 มุม ${activePlanAngle.code}` : '';
+          const musicBadge = selectedAudioMode === 'music' ? ' · 🎵 [music]' : '';
+          title.innerHTML = `${refImg ? '✅' : '⚠️ ยังไม่มีรูปสินค้า!'} ${escapeHtml((rawName || sku || 'สินค้า').slice(0, 75))}${sku ? ` <span class="mono" style="color:var(--accent-2);font-size:12px;">(${escapeHtml(sku)})</span>` : ''}${escapeHtml(angleBadge + musicBadge)}`;
+        } else {
+          title.textContent = 'ยังไม่ได้โหลดรูปสินค้าอ้างอิง (กด "⚡ โหลดเข้า Studio" จากตารางงาน หรือโยนคลิปที่ตั้งชื่อ SKU แล้วเว็บจะจับคู่ให้เอง)';
+        }
+      }
+      if (fnameInput && (sku || rawName)) {
+        const built = buildSafeVideoFilename(sku, rawName || 'คลิปสินค้า_TikTok', activePlanAngle?.code);
+        fnameInput.value = built.toLowerCase().endsWith('.mp4') ? built : `${built}.mp4`;
+      }
+    }
+
+    async function tryAutoMatchProductFromFilename(fileName) {
+      const sku = extractCleanSku(fileName);
+      if (!sku) return false;
+      const fromPlan = (monthlyPlanData?.catalog || []).find(p => String(p.sku) === sku);
+      const fromKalo = kalodataBySku[sku];
+      const match = fromPlan || fromKalo;
+      if (!match) {
+        const skuEl = document.getElementById('productSkuInput');
+        if (skuEl && !skuEl.value) skuEl.value = sku;
+        updateLiveFilenamePreview();
+        return false;
+      }
+      selectedKalodataProduct = { sku: match.sku, name: match.name, image: match.image };
+      const skuEl = document.getElementById('productSkuInput');
+      if (skuEl) skuEl.value = match.sku || sku;
+      const infoEl = document.getElementById('productInfo');
+      if (infoEl && !infoEl.value.trim()) infoEl.value = `ชื่อสินค้าเต็ม: ${match.name}`;
+      const angleFromFile = String(fileName || '').match(/\[(?:มุม\s*)?(A[1-3])\]/i);
+      if (angleFromFile && !activePlanAngle) {
+        activePlanAngle = { code: angleFromFile[1].toUpperCase(), label: '', persona: '', behavior: '', objection: '', hook: '', visual: '' };
+      }
+      if (/\[(?:tiktok_)?music\]|\[ใส่เพลง/i.test(String(fileName || ''))) {
+        selectAudioMode('music', true);
+      }
+      if (match.image && uploadedImages.length === 0) {
+        try {
+          const resolved = (match.image.startsWith('./') || match.image.startsWith('plan_assets/'))
+            ? new URL(match.image, window.location.href).href
+            : match.image;
+          const resp = await fetch(resolved, { mode: 'cors' });
+          if (resp.ok) {
+            const blob = await resp.blob();
+            const imgObj = await normalizeImageForGemini(blob);
+            if (imgObj?.base64) {
+              uploadedImages = [imgObj];
+              renderPreviews();
+            }
+          }
+        } catch (err) {
+          console.warn('QA auto-match image fetch failed:', err);
+        }
+      }
+      updateLiveFilenamePreview();
+      return true;
+    }
+
+    function readBlobAsDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('อ่านไฟล์วิดีโอไม่สำเร็จ'));
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function extractVideoFramesAndMeta(videoEl, count = 6) {
+      return new Promise((resolve, reject) => {
+        let settled = false;
+        const finishErr = (msg) => { if (!settled) { settled = true; reject(new Error(msg)); } };
+        const timer = setTimeout(() => finishErr('โหลดข้อมูลวิดีโอนานเกินไป กรุณาลองเลือกไฟล์ .mp4 ใหม่อีกครั้ง'), 20000);
+
+        const onReady = async () => {
+          try {
+            const w = videoEl.videoWidth || 0;
+            const h = videoEl.videoHeight || 0;
+            const dur = Number.isFinite(videoEl.duration) ? videoEl.duration : 0;
+            const frames = [];
+            if (w > 0 && h > 0 && dur > 0) {
+              const targetW = w >= h ? 640 : 480;
+              const targetH = Math.max(160, Math.round((targetW * h) / w));
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+              for (let i = 0; i < count; i++) {
+                const ts = Math.min(Math.max(0.05, dur - 0.12), ((i + 0.35) / count) * dur);
+                await new Promise((resSeek) => {
+                  const sTimer = setTimeout(resSeek, 2200);
+                  const onSeeked = () => { clearTimeout(sTimer); videoEl.removeEventListener('seeked', onSeeked); resSeek(); };
+                  videoEl.addEventListener('seeked', onSeeked);
+                  try { videoEl.currentTime = ts; } catch (_) { clearTimeout(sTimer); resSeek(); }
+                });
+                ctx.drawImage(videoEl, 0, 0, targetW, targetH);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                frames.push({ ts: Number(ts.toFixed(1)), mimeType: 'image/jpeg', base64: dataUrl.split(',')[1] || '', dataUrl });
+              }
+              try { videoEl.currentTime = 0.05; } catch (_) { }
+            }
+            clearTimeout(timer);
+            if (!settled) { settled = true; resolve({ width: w, height: h, duration: dur, frames }); }
+          } catch (e) {
+            clearTimeout(timer);
+            finishErr(e.message);
+          }
+        };
+
+        if (videoEl.readyState >= 1) onReady();
+        else {
+          videoEl.addEventListener('loadedmetadata', onReady, { once: true });
+          videoEl.addEventListener('error', () => { clearTimeout(timer); finishErr('ไม่สามารถเปิดไฟล์วิดีโอนี้ได้'); }, { once: true });
+        }
+      });
+    }
+
+    async function handleQaVideoFile(file) {
+      if (!file) return;
+      qaVideoFile = file;
+      lastQaResult = null;
+      qaUploadedDriveInfo = null;
+      qaExtractedFrames = [];
+      const verdictBox = document.getElementById('qaVerdictContainer');
+      if (verdictBox) { verdictBox.style.display = 'none'; verdictBox.innerHTML = ''; }
+
+      const titleEl = document.getElementById('qaDropzoneTitle');
+      if (titleEl) titleEl.textContent = `✅ เลือกคลิปแล้ว: ${file.name} (${(file.size / 1048576).toFixed(2)} MB) — กดเปลี่ยนไฟล์ได้`;
+
+      // If no reference image yet, try matching SKU from the dropped filename
+      if (uploadedImages.length === 0) {
+        await tryAutoMatchProductFromFilename(file.name);
+      }
+      // Keep target filename if context bar already has SKU; otherwise inherit dropped file name
+      const fnInput = document.getElementById('qaTargetFilenameInput');
+      if (fnInput && !fnInput.value.trim()) {
+        fnInput.value = file.name.toLowerCase().endsWith('.mp4') ? file.name : `${file.name}.mp4`;
+      }
+
+      if (qaVideoObjectUrl) { try { URL.revokeObjectURL(qaVideoObjectUrl); } catch (_) { } }
+      qaVideoObjectUrl = URL.createObjectURL(file);
+
+      const loadedPanel = document.getElementById('qaLoadedPanel');
+      if (loadedPanel) loadedPanel.style.display = 'block';
+      const videoEl = document.getElementById('qaPreviewVideo');
+      const grid = document.getElementById('qaFilmstripGrid');
+      const pills = document.getElementById('qaVideoMetaPills');
+      if (grid) grid.innerHTML = `<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);">⏳ กำลังสกัดเฟรมตัวอย่าง 6 จุดจากคลิป...</div>`;
+      videoEl.src = qaVideoObjectUrl;
+      videoEl.load();
+
+      try {
+        const meta = await extractVideoFramesAndMeta(videoEl, 6);
+        qaVideoMeta = { width: meta.width, height: meta.height, duration: meta.duration, size: file.size };
+        qaExtractedFrames = meta.frames;
+        const isVertical = meta.height >= meta.width;
+        if (pills) {
+          pills.innerHTML = `
+            <span class="plan-tag" style="color:${isVertical ? 'var(--green)' : '#ef4444'};">${meta.width}×${meta.height} ${isVertical ? '(9:16 ผ่าน)' : '(แนวนอน!)'}</span>
+            <span class="plan-tag" style="color:${meta.duration >= 3 ? 'var(--green)' : '#ef4444'};">⏱️ ${meta.duration.toFixed(1)} วิ</span>
+            <span class="plan-tag">💾 ${(file.size / 1048576).toFixed(2)} MB</span>
+          `;
+        }
+        if (grid) {
+          grid.innerHTML = meta.frames.map(f => `
+            <div class="qa-frame-thumb">
+              <img src="${f.dataUrl}" alt="${f.ts}s" />
+              <span class="qa-frame-ts">${f.ts}s</span>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        if (grid) grid.innerHTML = `<div style="grid-column:1/-1;font-size:12.5px;color:#ef4444;">⚠️ ${escapeHtml(err.message)}</div>`;
+      }
+      syncQaContextUI();
+    }
+
+    async function runVideoQaCheck() {
+      if (!qaVideoFile) {
+        alert('กรุณาเลือกไฟล์คลิป .mp4 ก่อนกดตรวจครับ');
+        return;
+      }
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        document.getElementById('keyPanel').classList.add('open');
+        alert('กรุณาใส่ Gemini API Key ด้านบนก่อนเริ่มตรวจคลิปครับ');
+        return;
+      }
+      if (uploadedImages.length === 0) {
+        alert('ยังไม่มี "รูปสินค้าจริง" สำหรับเปรียบเทียบครับ!\n\n👉 กรุณากด "⚡ โหลดเข้า Studio" จากตารางงาน หรืออัปโหลดรูปสินค้าจริงในข้อ 1 ก่อน (เพื่อตรวจจับอาการสินค้าเพี้ยน/พรมซ้อนกันได้แม่นยำ)');
+        return;
+      }
+
+      const verdictBox = document.getElementById('qaVerdictContainer');
+      const statusBox = document.getElementById('qaStatusBox');
+      const statusText = document.getElementById('qaStatusText');
+      const btn = document.getElementById('btnRunVideoQa');
+      if (verdictBox) { verdictBox.style.display = 'none'; verdictBox.innerHTML = ''; }
+      btn.disabled = true;
+
+      // Instant client-side hard checks (orientation & duration)
+      if (qaVideoMeta.width > 0 && qaVideoMeta.height > 0 && qaVideoMeta.width > qaVideoMeta.height) {
+        btn.disabled = false;
+        renderQaVerdict({
+          verdict: 'FAIL',
+          score: 20,
+          summary_th: `คลิปเป็นแนวนอน (${qaVideoMeta.width}×${qaVideoMeta.height}) — ต้องเป็นแนวตั้ง 9:16 เท่านั้น`,
+          checks: {
+            single_product_no_stacking: { pass: true, note: 'ยังไม่ได้ตรวจลึก (ติดขนาดแนวภาพ)' },
+            product_accuracy: { pass: true, note: '-' },
+            hands_and_physics: { pass: true, note: '-' },
+            audio_and_policy: { pass: false, note: 'อัตราส่วนผิด (ต้องเป็น 9:16 แนวตั้ง)' }
+          },
+          defects: [{ timestamp: 'ทั้งคลิป', issue: 'คลิปเป็นแนวนอน ต้องตั้งค่าเป็น 9:16 แนวตั้งก่อนเจนใหม่' }],
+          fix_advice_th: 'เปลี่ยนตั้งค่า Aspect Ratio ใน Gemini Omni / Flow เป็น 9:16 (แนวตั้ง) แล้วเจนใหม่อีกครั้ง',
+          repaired_keyframe_prompt: document.getElementById('keyframePromptBox')?.textContent || '',
+          repaired_video_prompt: document.getElementById('klingPromptBox')?.textContent || ''
+        }, 'client-precheck');
+        return;
+      }
+      if (qaVideoMeta.duration > 0 && qaVideoMeta.duration < 3.0) {
+        btn.disabled = false;
+        renderQaVerdict({
+          verdict: 'FAIL',
+          score: 25,
+          summary_th: `คลิปสั้นเกินไป (${qaVideoMeta.duration.toFixed(1)} วิ) — ควรยาวอย่างน้อย 5–10 วินาที`,
+          checks: {
+            single_product_no_stacking: { pass: true, note: '-' },
+            product_accuracy: { pass: true, note: '-' },
+            hands_and_physics: { pass: true, note: '-' },
+            audio_and_policy: { pass: false, note: 'ความยาวคลิปน้อยกว่า 3 วินาที' }
+          },
+          defects: [{ timestamp: 'ทั้งคลิป', issue: 'ความยาวสั้นเกินไปสำหรับการขายสินค้าบน TikTok' }],
+          fix_advice_th: 'เจนคลิปใหม่อย่างน้อย 6–8 วิ (โหมด [music]) หรือ 10 วิ (โหมดมีบทพูด)',
+          repaired_keyframe_prompt: document.getElementById('keyframePromptBox')?.textContent || '',
+          repaired_video_prompt: document.getElementById('klingPromptBox')?.textContent || ''
+        }, 'client-precheck');
+        return;
+      }
+
+      statusBox.classList.add('show');
+      const isMusicMode = selectedAudioMode === 'music' || /\[(?:tiktok_)?music\]|\[ใส่เพลง/i.test(document.getElementById('qaTargetFilenameInput')?.value || '');
+      const prodName = (document.getElementById('ocrProductNameBox')?.textContent || '').trim() || selectedKalodataProduct?.name || document.getElementById('productInfo')?.value.trim() || 'สินค้าในภาพ';
+      const origKfPrompt = (document.getElementById('keyframePromptBox')?.textContent || '').trim();
+      const origVidPrompt = (document.getElementById('klingPromptBox')?.textContent || '').trim();
+      const origScript = (document.getElementById('scriptBox')?.textContent || '').trim();
+
+      const useInlineVideo = qaVideoFile.size <= 13 * 1024 * 1024;
+      let videoBase64 = '';
+      if (useInlineVideo) {
+        statusText.textContent = '⏳ กำลังเตรียมไฟล์คลิปส่งให้ Gemini AI ดูทุกเฟรม...';
+        try {
+          const dataUrl = await readBlobAsDataUrl(qaVideoFile);
+          videoBase64 = (dataUrl.split(',')[1] || '');
+        } catch (_) {
+          videoBase64 = '';
+        }
+      }
+
+      const qaSystemPrompt = `คุณคือ "TikTok Shop AI Video QA Inspector" ที่เข้มงวดและตรงไปตรงมา ห้ามปล่อยคลิปพังหลุดขึ้นช่องเด็ดขาด!
+หน้าที่ของคุณคือเปรียบเทียบ "รูปสินค้าจริงต้นแบบ (Reference Product Photo)" กับ "คลิปวิดีโอ AI ที่สร้างเสร็จ (หรือชุด 6 เฟรมตัวอย่าง)" แล้วตัดสิน PASS หรือ FAIL
+ตรวจ 4 ด่านอย่างเข้มงวด:
+1) single_product_no_stacking (สำคัญสุด! แก้เคสพรมซ้อนกัน): มีสินค้าซ้อนกันมั่ว/งอกซ้ำหลายชิ้นโดยไม่ควรมีหรือไม่? (เช่น ขายพรม 1 ผืน แต่ในคลิปมีพรม 2–3 ผืนวางซ้อนทับกันเละเทะ หรือขวดงอกเพิ่ม/หายไป/แยกตัว) -> ถ้าพบให้ FAIL ทันที!
+2) product_accuracy: รูปทรง สี ลวดลาย สัดส่วน โลโก้ และพื้นผิวของสินค้าในคลิปตรงกับรูปสินค้าจริงหรือไม่? มีอาการละลาย บิดเบี้ยว กลายพันธุ์เป็นสินค้าอื่นหรือไม่? -> ถ้าเพี้ยนชัดให้ FAIL!
+3) hands_and_physics: มือและนิ้วเป็นธรรมชาติไหม (ไม่มี 6-7 นิ้ว/ข้อมือบิด/ทะลุสินค้า)? ฟิสิกส์การวาง/การใช้งานสมจริงไหม? กรณีมีหน้าคนในโหมดมีเสียงพูด ห้ามเป็นหน้ายิ้มปิดปากนิ่งค้างตอนเสียงบรรยายดัง
+4) audio_and_policy: ไม่มีลายน้ำช่องอื่น/โลโก้แอปอื่น/ตัวหนังสือ AI เพี้ยนมั่วบนจอ ไม่มีคำเคลมต้องห้าม TikTok (ปวดหลัง, ภูมิแพ้, ฆ่าเชื้อ, 100%, 99.9%, ราคาหลักสิบ, ตะกร้าส้ม/Shopee) ${isMusicMode ? 'และเพราะคลิปนี้อยู่ในโหมด [music] ไม่พูด จึงต้องไม่มีบทพูดมั่วๆ หรือเสียงคนพูดเพี้ยน' : 'และบทพูดไทยชัดเจนไม่ตัดคำกลางคันหรือพูดภาษาต่างดาว'}
+
+ตอบกลับเป็น JSON เท่านั้น:
+{
+  "verdict": "PASS หรือ FAIL",
+  "score": 0-100,
+  "summary_th": "สรุปผลการตรวจตรงไปตรงมา 1-2 ประโยค",
+  "checks": {
+    "single_product_no_stacking": {"pass": true/false, "note": "อธิบายสั้นๆ"},
+    "product_accuracy": {"pass": true/false, "note": "อธิบายสั้นๆ"},
+    "hands_and_physics": {"pass": true/false, "note": "อธิบายสั้นๆ"},
+    "audio_and_policy": {"pass": true/false, "note": "อธิบายสั้นๆ"}
+  },
+  "defects": [{"timestamp": "เช่น 0:02-0:05", "issue": "จุดบกพร่องที่พบจริงภาษาไทย"}],
+  "fix_advice_th": "คำแนะนำการแก้สั้นๆ 1-2 ข้อสำหรับคนทำคลิป",
+  "repaired_keyframe_prompt": "ถ้า FAIL ให้เขียน Prompt สร้างภาพนิ่ง Start Frame 9:16 ภาษาอังกฤษฉบับแก้ใหม่ (ล็อก STRICTLY ONE single product, exact shape/color/pattern from reference photo, ordinary Thai everyday home/setting, no stacked/duplicate items, clean hands with five fingers, no text/logos)",
+  "repaired_video_prompt": "ถ้า FAIL ให้เขียน Gemini Omni Video Prompt ภาษาอังกฤษฉบับแก้ใหม่ (Single continuous shot, NO scene cuts, explicitly lock strictly ONE single coherent product matching the start frame with ZERO stacking/duplication/morphing, calm controlled single action, ${isMusicMode ? 'NO voiceover, NO dialogue, NO face visible, subtle foley only' : 'accurate Thai lip-sync or hands-only below-chin framing with clean Thai voiceover'}, no text, no background music)"
+}`;
+
+      const buildParts = (includeVideoBlob) => {
+        const parts = [];
+        uploadedImages.slice(0, 2).forEach((img, idx) => {
+          parts.push({ text: `[REFERENCE PRODUCT PHOTO #${idx + 1} — สินค้าจริงที่ต้องตรงปก 100%]` });
+          parts.push({ inline_data: { mime_type: img.mimeType, data: img.base64 } });
+        });
+        if (includeVideoBlob && videoBase64) {
+          parts.push({ text: `[GENERATED VIDEO TO INSPECT (${qaVideoFile.name})]` });
+          parts.push({ inline_data: { mime_type: qaVideoFile.type && qaVideoFile.type.startsWith('video/') ? qaVideoFile.type : 'video/mp4', data: videoBase64 } });
+        } else {
+          parts.push({ text: `[EXTRACTED 6 KEYFRAMES FROM GENERATED VIDEO (${qaVideoFile.name}, duration=${qaVideoMeta.duration.toFixed(1)}s)]` });
+          qaExtractedFrames.forEach((fr) => {
+            parts.push({ text: `Frame @ ${fr.ts}s:` });
+            parts.push({ inline_data: { mime_type: 'image/jpeg', data: fr.base64 } });
+          });
+        }
+        parts.push({
+          text: `ชื่อสินค้า: ${prodName}\nโหมดเสียง: ${isMusicMode ? '[music] ไม่พูด (เน้นภาพมือ POV + เพลงเชิงพาณิชย์ TikTok)' : 'มีบทพูดไทย + Foley'}\n` +
+            (origScript ? `บทพูดอ้างอิงเดิม: ${origScript.slice(0, 350)}\n` : '') +
+            (origKfPrompt ? `Prompt ภาพเฟรมแรกเดิม: ${origKfPrompt.slice(0, 700)}\n` : '') +
+            (origVidPrompt ? `Prompt วิดีโอเดิม: ${origVidPrompt.slice(0, 900)}\n` : '') +
+            `\nกรุณาตรวจคลิปอย่างเข้มงวด! ถ้าพบสินค้าซ้อนกัน/งอกซ้ำ/ลายผิดจากรูปจริง แม้เพียงช่วงสั้นๆ ให้ตัดสิน FAIL และเขียน repaired_keyframe_prompt + repaired_video_prompt ที่แก้จุดพลาดนั้นโดยตรงครับ`
+        });
+        return parts;
+      };
+
+      // Prefer models with reliable multimodal video support
+      const preferredQa = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+      const queue = [...new Set([...preferredQa, ...getModelQueue()])].filter(m => !quotaExhaustedModels.has(m));
+      const finalQueue = queue.length ? queue : preferredQa;
+
+      let parsedResult = null;
+      let usedModel = '';
+      let lastErr = null;
+      for (const modelName of finalQueue) {
+        const tryModes = videoBase64 ? [true, false] : [false];
+        for (const sendVideo of tryModes) {
+          const ac = new AbortController();
+          const timer = setTimeout(() => ac.abort(), 90000);
+          try {
+            statusText.textContent = sendVideo
+              ? `🤖 กำลังให้ ${modelName} ดูคลิปจริงเทียบกับรูปสินค้า (${(qaVideoFile.size / 1048576).toFixed(1)} MB)...`
+              : `🤖 กำลังให้ ${modelName} ตรวจ 6 เฟรมหลักเทียบกับรูปสินค้า...`;
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const resp = await fetch(url, {
+              method: 'POST',
+              signal: ac.signal,
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                system_instruction: { parts: [{ text: qaSystemPrompt }] },
+                contents: [{ role: 'user', parts: buildParts(sendVideo) }],
+                generationConfig: { temperature: 0.25, responseMimeType: 'application/json' }
+              })
+            });
+            clearTimeout(timer);
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              const em = data.error?.message || `HTTP ${resp.status}`;
+              if (/prepayment credits are depleted|billing|API key not valid/i.test(em)) {
+                throw new Error(`FATAL:${em}`);
+              }
+              if (resp.status === 400 && sendVideo && qaExtractedFrames.length > 0) {
+                console.warn(`${modelName} rejected inline video, retrying with 6 frames:`, em);
+                continue;
+              }
+              if (resp.status === 429 || resp.status === 404) quotaExhaustedModels.add(modelName);
+              throw new Error(em);
+            }
+            const rawText = (data.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+            if (!rawText) throw new Error('โมเดลไม่ส่งผลตรวจกลับมา');
+            parsedResult = parseGeminiJson(rawText);
+            usedModel = `${modelName}${sendVideo ? ' (ดูคลิปเต็ม)' : ' (ตรวจ 6 เฟรม)'}`;
+            break;
+          } catch (err) {
+            clearTimeout(timer);
+            if (String(err.message || '').startsWith('FATAL:')) {
+              statusBox.classList.remove('show');
+              btn.disabled = false;
+              alert(`API Key มีปัญหาครับ:\n\n${err.message.replace('FATAL:', '')}`);
+              return;
+            }
+            lastErr = err;
+            console.warn(`QA model ${modelName} (video=${sendVideo}) failed:`, err.message);
+          }
+        }
+        if (parsedResult) break;
+      }
+
+      statusBox.classList.remove('show');
+      btn.disabled = false;
+      if (!parsedResult) {
+        alert(`ตรวจคลิปไม่สำเร็จทุกโมเดลครับ กรุณารอสักครู่แล้วกดตรวจใหม่\n\nรายละเอียด: ${lastErr ? lastErr.message : 'Unknown error'}`);
+        return;
+      }
+
+      // Deterministic safety enforcement: stacking or severe product mismatch or low score ALWAYS fails
+      const ch = parsedResult.checks || {};
+      const numScore = Number(parsedResult.score || 0);
+      if (ch.single_product_no_stacking?.pass === false || ch.product_accuracy?.pass === false || numScore < 72) {
+        parsedResult.verdict = 'FAIL';
+      } else {
+        parsedResult.verdict = String(parsedResult.verdict || '').toUpperCase() === 'PASS' ? 'PASS' : 'FAIL';
+      }
+
+      lastQaResult = parsedResult;
+      renderQaVerdict(parsedResult, usedModel);
+
+      // Auto-upload immediately on PASS if checkbox enabled and Drive is configured
+      const autoUp = document.getElementById('qaAutoUploadCheckbox')?.checked;
+      if (parsedResult.verdict === 'PASS' && autoUp && getDriveUrl() && getDriveSecret()) {
+        await uploadQaPassedVideoToDrive();
+      }
+    }
+
+    function renderQaVerdict(res, usedModel) {
+      const box = document.getElementById('qaVerdictContainer');
+      if (!box) return;
+      const isPass = res.verdict === 'PASS';
+      const ch = res.checks || {};
+      const checkCard = (label, obj) => {
+        const ok = obj?.pass !== false;
+        return `<div class="qa-check-item ${ok ? 'pass' : 'fail'}">
+          <div style="font-weight:700; margin-bottom:2px;">${ok ? '✅' : '❌'} ${escapeHtml(label)}</div>
+          <div style="font-size:12.2px; color:var(--muted);">${escapeHtml(obj?.note || (ok ? 'ปกติ' : 'ไม่ผ่าน'))}</div>
+        </div>`;
+      };
+      const defectsHtml = Array.isArray(res.defects) && res.defects.length
+        ? `<div style="margin:10px 0; padding:10px 12px; border-radius:10px; background:rgba(0,0,0,0.22); font-size:13px;">
+            <b>📍 จุดบกพร่องที่พบ:</b>
+            <ul style="margin:6px 0 0 18px;">
+              ${res.defects.map(d => `<li><b>${escapeHtml(d.timestamp || '-')}:</b> ${escapeHtml(d.issue || '')}</li>`).join('')}
+            </ul>
+          </div>`
+        : '';
+
+      const repairedKf = String(res.repaired_keyframe_prompt || '').trim();
+      const repairedVid = String(res.repaired_video_prompt || '').trim();
+      const driveReady = Boolean(getDriveUrl() && getDriveSecret());
+
+      box.className = `qa-verdict-box ${isPass ? 'pass' : 'fail'}`;
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:18px; font-weight:800; color:${isPass ? 'var(--green)' : '#ef4444'};">
+            ${isPass ? '✅ ตรวจผ่าน (PASS) — พร้อมส่งเข้า Google Drive!' : '❌ ไม่ผ่านตรวจ (FAIL) — บล็อกการส่งเข้า Drive แล้ว'}
+          </div>
+          <span class="plan-tag" style="font-size:12.5px;">คะแนน ${Number(res.score || 0)}/100 · ${escapeHtml(usedModel || '')}</span>
+        </div>
+        <p style="font-size:14px; margin-top:6px;">${escapeHtml(res.summary_th || '')}</p>
+        <div class="qa-checks-grid">
+          ${checkCard('1. สินค้าเดี่ยว ไม่ซ้อนกัน/ไม่งอกเพิ่ม', ch.single_product_no_stacking)}
+          ${checkCard('2. ตรงปก ไม่ละลาย/ไม่เพี้ยน', ch.product_accuracy)}
+          ${checkCard('3. มือ/ฟิสิกส์/ปากตรงเสียง', ch.hands_and_physics)}
+          ${checkCard('4. เสียง/ลายน้ำ/กฎ TikTok Shop', ch.audio_and_policy)}
+        </div>
+        ${defectsHtml}
+        ${res.fix_advice_th ? `<div style="font-size:13.2px; margin-bottom:12px;"><b>💡 วิธีแก้:</b> ${escapeHtml(res.fix_advice_th)}</div>` : ''}
+
+        ${isPass ? `
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+            <button type="button" class="btn-qa-main" id="btnUploadDrive" onclick="uploadQaPassedVideoToDrive()"
+              style="flex:1; min-width:240px; background:linear-gradient(135deg,#10b981,#059669);" ${driveReady ? '' : 'disabled'}>
+              ☁️ อัปโหลดคลิปขึ้น Google Drive อัตโนมัติ (TikTok_QA_Passed)
+            </button>
+            <button type="button" class="btn-copy" onclick="downloadRenamedQaVideo()" style="padding:12px 14px;">
+              💾 ดาวน์โหลดไฟล์ชื่อ SKU พร้อมส่ง
+            </button>
+          </div>
+          ${driveReady ? '' : `<div style="font-size:12.2px; color:var(--gold); margin-top:8px;">⚠️ ยังไม่ได้ตั้งค่า Google Apps Script URL — กดปุ่ม <b>"ตั้งค่า API Key"</b> มุมขวาบนเพื่อวาง URL + Secret (หรือกดปุ่มดาวน์โหลดชื่อ SKU ไปวางเองชั่วคราว)</div>`}
+          <div id="qaUploadStatus" style="margin-top:10px; font-size:13.5px;"></div>
+        ` : `
+          <div style="margin-top:12px; padding-top:12px; border-top:1px dashed rgba(239,68,68,0.5);">
+            <div style="font-size:14px; font-weight:800; color:var(--gold); margin-bottom:8px;">
+              🔧 พรอมต์แก้ใหม่เฉพาะจุดที่เพี้ยน (กันสินค้าซ้อนกัน/กลายพันธุ์ — เจนใหม่แบบ 2 สเต็ป!)
+            </div>
+            ${(repairedKf || repairedVid) ? `
+              <button type="button" class="btn-qa-main" onclick="applyRepairedPrompts(this)"
+                style="margin-bottom:10px; background:linear-gradient(135deg,#f59e0b,#ef4444);">
+                ⚡ นำพรอมต์แก้ใหม่ไปทับในข้อ 3 & 3.1 + คัดลอก Prompt เฟรมแรกทันที
+              </button>
+            ` : ''}
+            ${repairedKf ? `
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <b style="font-size:12.8px;">3.1 ภาพนิ่งเฟรมแรกฉบับแก้ (ตรวจภาพนิ่งให้ตรงปกก่อนค่อยสั่งขยับ):</b>
+                  <button type="button" class="btn-copy" onclick="copyDirectText(lastQaResult?.repaired_keyframe_prompt || '', this)">📋 คัดลอก 3.1</button>
+                </div>
+                <div class="code-box mono" style="max-height:140px;overflow:auto;font-size:12px;">${escapeHtml(repairedKf)}</div>
+              </div>` : ''}
+            ${repairedVid ? `
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <b style="font-size:12.8px;">3. วิดีโอ Gemini Omni ฉบับแก้ (ล็อกสินค้าชิ้นเดียว ห้ามซ้อน):</b>
+                  <button type="button" class="btn-copy" onclick="copyDirectText(lastQaResult?.repaired_video_prompt || '', this)">📋 คัดลอกข้อ 3</button>
+                </div>
+                <div class="code-box mono" style="max-height:140px;overflow:auto;font-size:12px;">${escapeHtml(repairedVid)}</div>
+              </div>` : ''}
+          </div>
+        `}
+      `;
+    }
+
+    function applyRepairedPrompts(btn) {
+      if (!lastQaResult) return;
+      const kf = String(lastQaResult.repaired_keyframe_prompt || '').trim();
+      const vid = String(lastQaResult.repaired_video_prompt || '').trim();
+      const kfBox = document.getElementById('keyframePromptBox');
+      const vidBox = document.getElementById('klingPromptBox');
+      if (kf && kfBox) kfBox.textContent = kf;
+      if (vid && vidBox) vidBox.textContent = vid;
+      const out = document.getElementById('outputArea');
+      if (out) out.classList.add('show');
+      if (kf) copyToClipboard(kf);
+      else if (vid) copyToClipboard(vid);
+      if (btn) flashCopied(btn);
+      const banner = document.getElementById('twoStepPovBanner');
+      if (banner) banner.style.display = 'block';
+    }
+
+    function downloadRenamedQaVideo() {
+      if (!qaVideoFile) return;
+      const fn = (document.getElementById('qaTargetFilenameInput')?.value || qaVideoFile.name).trim();
+      const finalName = fn.toLowerCase().endsWith('.mp4') ? fn : `${fn}.mp4`;
+      const a = document.createElement('a');
+      a.href = qaVideoObjectUrl || URL.createObjectURL(qaVideoFile);
+      a.download = finalName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function uploadQaPassedVideoToDrive() {
+      if (!qaVideoFile) return;
+      if (!lastQaResult || lastQaResult.verdict !== 'PASS') {
+        alert('ต้องตรวจคลิปให้ขึ้นสถานะ ✅ ผ่าน (PASS) ก่อนจึงจะอัปโหลดขึ้น Google Drive ได้ครับ');
+        return;
+      }
+      const driveUrl = getDriveUrl();
+      const driveSecret = getDriveSecret();
+      if (!driveUrl || !driveSecret) {
+        document.getElementById('keyPanel').classList.add('open');
+        alert('กรุณาตั้งค่า Google Drive Web App URL และ Upload Secret ก่อนครับ');
+        return;
+      }
+      if (qaVideoFile.size > 32 * 1024 * 1024) {
+        alert(`ไฟล์ขนาด ${(qaVideoFile.size / 1048576).toFixed(1)} MB ใหญ่เกินลิมิตอัปโหลดผ่านเว็บ (32 MB) — กรุณากด "💾 ดาวน์โหลดไฟล์ชื่อ SKU พร้อมส่ง" แล้ววางในโฟลเดอร์ TikTok_QA_Passed เองครับ`);
+        return;
+      }
+
+      const btn = document.getElementById('btnUploadDrive');
+      const st = document.getElementById('qaUploadStatus');
+      if (btn) { btn.disabled = true; btn.innerHTML = '⏳ กำลังอัปโหลดเข้า Google Drive...'; }
+      if (st) { st.style.color = 'var(--accent-2)'; st.textContent = '⏳ กำลังเข้ารหัสและส่งคลิปเข้าโฟลเดอร์ TikTok_QA_Passed... (ปกติใช้ 5–20 วิ)'; }
+
+      try {
+        const dataUrl = await readBlobAsDataUrl(qaVideoFile);
+        const b64 = dataUrl.split(',')[1] || '';
+        const wantedName = (document.getElementById('qaTargetFilenameInput')?.value || qaVideoFile.name).trim();
+        const sku = extractCleanSku(document.getElementById('productSkuInput')?.value || wantedName);
+
+        const payload = {
+          secret: driveSecret,
+          qaVerdict: 'PASS',
+          qaScore: Number(lastQaResult.score || 0),
+          filename: wantedName.toLowerCase().endsWith('.mp4') ? wantedName : `${wantedName}.mp4`,
+          sku: sku,
+          angle: activePlanAngle?.code || '',
+          summary: String(lastQaResult.summary_th || ''),
+          base64Data: b64
+        };
+
+        const resp = await fetch(driveUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await resp.json().catch(() => ({}));
+        if (!resp.ok || !json.ok) {
+          throw new Error(json.error || `HTTP ${resp.status}`);
+        }
+        qaUploadedDriveInfo = json;
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '✅ อัปโหลดเข้า Google Drive สำเร็จแล้ว!';
+        }
+        if (st) {
+          st.style.color = 'var(--green)';
+          st.innerHTML = `✅ ส่งงานเรียบร้อย! เก็บไว้ที่ <b>Videos To Process / ${escapeHtml(json.folderPath || 'TikTok_QA_Passed')} / ${escapeHtml(json.fileName || wantedName)}</b>` +
+            (json.webViewLink ? ` · <a href="${escapeHtml(json.webViewLink)}" target="_blank" rel="noopener" style="color:var(--accent-2);font-weight:700;">เปิดดูไฟล์บน Drive ↗</a>` : '');
+        }
+        // Auto-tick the monthly plan slot as done
+        if (activePlanSlotRef && monthlyPlanData?.plan_id) {
+          const dk = `${activePlanSlotRef.date}__${activePlanSlotRef.slotNum}`;
+          planDoneMap[dk] = true;
+          try { localStorage.setItem(getPlanDoneStorageKey(monthlyPlanData.plan_id), JSON.stringify(planDoneMap)); } catch (_) { }
+          renderMonthlyPlanContent();
+        }
+      } catch (err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '☁️ ลองอัปโหลดขึ้น Google Drive อีกครั้ง';
+        }
+        if (st) {
+          st.style.color = '#ef4444';
+          st.textContent = `❌ อัปโหลดไม่สำเร็จ: ${err.message} (คุณยังกด "💾 ดาวน์โหลดไฟล์ชื่อ SKU พร้อมส่ง" สำรองได้ครับ)`;
+        }
+      }
+    }
+
+    initQaGateUI();
     initKalodataAnalyzer();
     initMonthlyPlanBoard();
   </script>
