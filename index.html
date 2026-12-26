@@ -2255,32 +2255,51 @@
     }
 
     // 1. Check URL Hash for #key=...&drive=...&secret=...
+    function isInAppBrowser() {
+      return /\bLine\b|FBAN|FBAV|Instagram/i.test(navigator.userAgent || '');
+    }
+
+    function applyMagicParamsFromString(rawInput) {
+      const s = String(rawInput || '').trim();
+      if (!s) return false;
+      const hashIdx = s.indexOf('#');
+      const queryPart = hashIdx >= 0 ? s.slice(hashIdx + 1) : s.replace(/^\?/, '');
+      if (!/(?:^|&)(?:key|drive|secret)=/i.test(queryPart)) return false;
+      try {
+        const params = new URLSearchParams(queryPart);
+        const k = sanitizeApiKey(params.get('key') || '');
+        const dUrl = sanitizeDriveUrl(params.get('drive') || '');
+        const dSec = sanitizeSecret(params.get('secret') || '');
+        let savedAny = false;
+        if (k) { localStorage.setItem(STORAGE_KEY, k); savedAny = true; }
+        if (dUrl) { localStorage.setItem(DRIVE_URL_KEY, dUrl); savedAny = true; }
+        if (dSec) { localStorage.setItem(DRIVE_SECRET_KEY, dSec); savedAny = true; }
+        return savedAny;
+      } catch (_) {
+        return false;
+      }
+    }
+
     (function initKey() {
       const hash = window.location.hash || '';
+      const inApp = isInAppBrowser();
       if (hash && hash.length > 1) {
-        const raw = hash.startsWith('#') ? hash.slice(1) : hash;
-        if (raw.includes('key=') || raw.includes('drive=') || raw.includes('secret=')) {
-          try {
-            const params = new URLSearchParams(raw);
-            const k = sanitizeApiKey(params.get('key') || '');
-            const dUrl = sanitizeDriveUrl(params.get('drive') || '');
-            const dSec = sanitizeSecret(params.get('secret') || '');
-            if (k) localStorage.setItem(STORAGE_KEY, k);
-            if (dUrl) localStorage.setItem(DRIVE_URL_KEY, dUrl);
-            if (dSec) localStorage.setItem(DRIVE_SECRET_KEY, dSec);
+        const applied = applyMagicParamsFromString(hash);
+        if (applied) {
+          // Keep #hash intact inside LINE / FB / IG in-app browsers so "Open in Safari" carries all settings over!
+          if (!inApp) {
             history.replaceState(null, '', window.location.pathname + window.location.search);
-          } catch (_) {
-            if (hash.startsWith('#key=')) {
-              const k = sanitizeApiKey(decodeURIComponent(hash.replace('#key=', '')));
-              if (k) {
-                localStorage.setItem(STORAGE_KEY, k);
-                history.replaceState(null, '', window.location.pathname + window.location.search);
-              }
-            }
           }
         }
       }
       updateKeyStatusUI();
+      if (inApp) {
+        const st = document.getElementById('driveConnStatus');
+        if (st) {
+          st.style.color = 'var(--gold)';
+          st.textContent = '💡 คุณเปิดผ่านเบราว์เซอร์ใน LINE — หากจะย้ายไปใช้ใน Safari กรุณากด "คัดลอกลิงก์" จาก LINE ไปวางใน Safari หรือกดเปิดใน Safari จากลิงก์เดิม (ลิงก์จะยังพกคีย์ไปด้วยครับ)';
+        }
+      }
     })();
 
     function getApiKey() {
@@ -2330,9 +2349,26 @@
     }
 
     function saveApiKey() {
-      const val = sanitizeApiKey(document.getElementById('apiKeyInput').value);
+      const rawVal = String(document.getElementById('apiKeyInput').value || '').trim();
+      // If user pasted a full Magic Link (#key=...&drive=...&secret=...) into the API Key box, unpack all 3 fields automatically!
+      if (applyMagicParamsFromString(rawVal)) {
+        const driveUrlEl = document.getElementById('driveWebAppUrlInput');
+        const driveSecEl = document.getElementById('driveSecretInput');
+        if (driveUrlEl) driveUrlEl.value = getDriveUrl();
+        if (driveSecEl) driveSecEl.value = getDriveSecret();
+        quotaExhaustedModels.clear();
+        updateKeyStatusUI();
+        const st = document.getElementById('driveConnStatus');
+        if (st && getDriveUrl() && getDriveSecret()) {
+          st.style.color = 'var(--green)';
+          st.textContent = '✅ แยกค่าจากลิงก์และบันทึก API Key + Google Drive ครบทั้ง 3 ช่องเรียบร้อยแล้ว!';
+        }
+        if (getApiKey()) document.getElementById('keyPanel').classList.remove('open');
+        return;
+      }
+      const val = sanitizeApiKey(rawVal);
       if (!val || val.length < 20) {
-        alert('กรุณาวางเฉพาะรหัส Gemini API Key ที่ขึ้นต้นด้วย AIza... หรือ AQ... ให้ครบก่อนกดบันทึกครับ');
+        alert('กรุณาวางเฉพาะรหัส Gemini API Key ที่ขึ้นต้นด้วย AIza... หรือ AQ... (หรือวางลิงก์ Magic Link เต็มๆ ได้เลยครับ)');
         return;
       }
       localStorage.setItem(STORAGE_KEY, val);
