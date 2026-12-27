@@ -2779,7 +2779,7 @@
      * **กรณีใช้เสียงบรรยายนอกจอ (แนวที่ 3, 4, 7, 10 หรือช็อตโชว์มือท้าพิสูจน์):** ต้องคุมมุมกล้องให้เห็น **เฉพาะมือและตัวสินค้า / ระดับต่ำกว่าคางลงมา (hands-only / POV framing, face out of frame)** เท่านั้น ห้ามปล่อยให้เห็นใบหน้าที่ปิดปากเงียบค้างในจอเด็ดขาด!
 5. ใน Storyboard และในคลิป ห้ามมีข้อความลอยบนจอเด็ดขาด (No On-Screen Text) และต้องฝังบทพูดภาษาไทย 10 วินาทีไว้ใน "kling_master_prompt" เสมอพร้อมคำสั่งอินเนอร์เสียงภาษาอังกฤษที่เร้าใจ/จริงใจ (ห้ามใช้คำว่า speaking warmly เด็ดขาด)
 6. กฎการเขียน Prompt ภาพนิ่งสำหรับคุม AI วิดีโอ (เป็นภาษาอังกฤษทั้งหมด):
-   - "keyframe_image_prompt" = Prompt สร้างภาพเฟรมแรก (Start Frame) 1 ภาพ แนวตั้ง 9:16 ภาพถ่ายสมจริง ต้องตรงกับ "Start" ของช็อตแรกใน storyboard และตรงกับฉาก คน แสง ใน kling_master_prompt ทุกอย่าง ระบุให้ใช้รูปสินค้าที่แนบเป็นต้นแบบเป๊ะ (รูปทรง สี ลาย สัดส่วน ขนาด) ระบุฉาก ตัวละคร (เพศ วัย การแต่งกาย ท่าทางเริ่มต้นที่มือจับสินค้าเป็นธรรมชาติ) มุมกล้อง+เลนส์ แสงตามวัสดุ เว้นพื้นที่บน 12% ล่าง 20% และปิดท้ายด้วย Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers
+   - "keyframe_image_prompt" = Prompt สร้างภาพเฟรมแรก (Start Frame) 1 ภาพ แนวตั้ง 9:16 ภาพถ่ายสมจริง ต้องตรงกับ "Start" ของช็อตแรกใน storyboard และตรงกับฉาก คน แสง ใน kling_master_prompt ทุกอย่าง ระบุให้ใช้รูปสินค้าที่แนบเป็นต้นแบบเป๊ะ (รูปทรง สี ลาย สัดส่วน ขนาด) ระบุฉาก ตัวละคร (เพศ วัย การแต่งกาย ท่าทางเริ่มต้นที่มือจับสินค้าเป็นธรรมชาติ natural hands with five fingers) มุมกล้อง+เลนส์ แสงตามวัสดุ เว้นพื้นที่บน 12% ล่าง 20% และปิดท้ายด้วย Negatives: text, captions, logos, watermarks, extra products, deformed hands, extra fingers, distorted product (ห้ามใส่คำว่า natural hands with five fingers ไว้หลัง Negatives!)
    - "end_frame_image_prompt" = Prompt สร้างภาพเฟรมสุดท้าย (End Frame) 1 ภาพ แนวตั้ง 9:16 ภาพถ่ายสมจริง ตรงกับ "End State" ของช็อตสุดท้าย (ท่าจบที่หยุดนิ่ง เห็นสินค้าเต็มตา) ต้องใช้คน ฉาก แสง และสินค้าเดียวกับเฟรมแรกทุกอย่าง (ระบุให้ชัดว่า same person, same outfit, same location, same lighting as the start frame) ปิดท้ายด้วย Negatives เดียวกับเฟรมแรก
    - "storyboard_grid_prompt" = Prompt สร้างภาพสตอรี่บอร์ด 1 แผ่น มี 5 ช่อง (แถวบน 3 ช่อง แถวล่าง 2 ช่อง แต่ละช่องเป็นภาพแนวตั้ง 9:16 คั่นด้วยเส้นขาวบาง) ภาพสมจริงสไตล์เดียวกันทุกช่อง สินค้า ตัวละคร ฉาก แสง ต้องต่อเนื่องเหมือนกันทุกช่อง บรรยายทีละช่อง Panel 1–5 ตรงกับ storyboard 5 ช็อต (ใช้ภาพ End State หรือจังหวะเด่นของแต่ละช็อต) และห้ามมีตัวหนังสือ ตัวเลข หรือคำบรรยายใดๆ ในภาพ
 7. เครื่องมือสร้างคลิปปลายทางคือ "Gemini Omni" ของ Google ดังนั้น "kling_master_prompt" (ชื่อฟิลด์เดิม) ต้องเขียนสำหรับ Gemini Omni:
@@ -2845,8 +2845,8 @@
     }
   ],
   "kling_master_prompt": "[Format]: Photorealistic vertical 9:16 TikTok product video, 10 seconds. Single continuous shot, no scene cuts.\\n\\n[Product Lock]: The product in the attached photo: exact product description (shape, colors, pattern, proportions, size)...\\n\\n[Blocking: Start -> Action -> End State & Lip-Sync Rule]: Starts with ... -> performs natural real-life action ... -> ends in a stable final hold for 0.5s with ... (If presenter face is visible on camera, they actively speak to camera with accurate Thai lip-sync and lively expressions; if voiceover is off-camera, frame strictly hands-and-product / below-chin POV with NO silent face visible).\\n\\n[Living Background & Natural Life Detail]: Authentic ambient life matching the scenario (e.g., warehouse workers carrying cartons and pushing pallet jacks softly out-of-focus in the background / a playful cat or small ball rolling gently beside the mat proving non-slip grip / waking up and stretching naturally in morning sunlight on the plush topper) — kept natural in the background or supporting layer without obstructing or distorting the hero product.\\n\\n[Scene & Material Lighting (DirectorSKILL)]: ... (specify Shallow Raking Light / Travelling Softbox Highlight / Edge Rim Light matching the product surface)...\\n\\n[Spatial & Aspect]: Vertical 9:16 frame, safe margins top 12% and bottom 20% clear...\\n\\n[Camera & Lens (video-shotcraft)]: 35mm / 100mm macro lens, one dominant camera move, zero handheld shake...\\n\\n[Audio & Real-Sound Foley (earshot)]: Authentic physical material foley + subtle natural ambient sound (no background music) + [Dynamic style-matched Thai voice acting direction with high inner energy, lively pitch inflection, and urgent enthusiasm — NEVER calm or monotone] (10s): \\"ใส่บทพูดภาษาไทยตรงกับ voiceover_10s ทุกคำที่นี่\\"\\n\\n[Instance-Level Negatives (DirectorSKILL)]: No text, no on-screen text, no captions, no subtitles, no Thai letters on screen, no logos, no watermarks, no background music, no silent person smiling with a closed motionless mouth while voiceover plays, no frozen ventriloquist face, no lighting rig reflected, no deformed hands, no extra fingers, no object morphing, no distorted product.",
-  "keyframe_image_prompt": "Photorealistic vertical 9:16 start-frame photo for a TikTok product video. Use the attached product photo(s) as the exact product reference (same shape, colors, pattern, proportions, size)... Scene & Living Background: ... (include the natural background life/scenario such as warehouse workers in soft background bokeh, a cute cat/ball near the mat, or morning wake-up stretch on the topper) ... Person & starting pose: ... Camera: ... lens ... Lighting: ... (material-specific) ... Keep top 12% and bottom 20% free of key elements. Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
-  "end_frame_image_prompt": "Photorealistic vertical 9:16 end-frame photo, the final held moment of the same video. Same person, same outfit, same location, same living background ambience, same lighting and the exact same product as the start frame... Moment: (End State of the last shot) ... Camera: ... Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
+  "keyframe_image_prompt": "Photorealistic vertical 9:16 start-frame photo for a TikTok product video. Use the attached product photo(s) as the exact product reference (same shape, colors, pattern, proportions, size)... Scene & Living Background: ... (include the natural background life/scenario such as warehouse workers in soft background bokeh, a cute cat/ball near the mat, or morning wake-up stretch on the topper) ... Person & starting pose: ... (natural hands with five fingers) ... Camera: ... lens ... Lighting: ... (material-specific) ... Keep top 12% and bottom 20% free of key elements. Negatives: text, captions, logos, watermarks, extra products, deformed hands, extra fingers, distorted product.",
+  "end_frame_image_prompt": "Photorealistic vertical 9:16 end-frame photo, the final held moment of the same video. Same person, same outfit, same location, same living background ambience, same lighting and the exact same product as the start frame... Moment: (End State of the last shot, natural hands with five fingers) ... Camera: ... Negatives: text, captions, logos, watermarks, extra products, deformed hands, extra fingers, distorted product.",
   "storyboard_grid_prompt": "Single storyboard sheet, 5 photorealistic panels: top row 3 panels, bottom row 2 panels, each panel vertical 9:16, thin white gutters. Same product (exactly as the attached photos), same person, same location, same living background elements and lighting in every panel. Panel 1: ... Panel 2: ... Panel 3: ... Panel 4: ... Panel 5: ... No text, no numbers, no captions, no logos anywhere in the image.",
   "cover_headlines": [
     "ข้อความปกแบบที่ 1 (3-7 คำ ชวนสงสัย/หยุดนิ้ว เซฟราคา)",
@@ -2930,14 +2930,21 @@
           ? 'แนวความต้องการ: ให้วิเคราะห์สินค้าแล้วเลือก 1 แนวจาก 18 แนวหลักที่หยุดนิ้วและเหมาะกับสินค้านี้มากที่สุดโดยอัตโนมัติ (แนว 1–16 มีบทพูด, แนว 17 ริมถนนไม่พูด+ใส่เพลง, แนว 18 บ้านไทย 2 สเต็ป)'
           : `แนวความต้องการ: ${selectedChipStyle}`);
 
-      const isPovThaiHome = /(?:^|\b)(?:17|18)\.\s|POV งานมือริมถนน|POV สาธิตใช้งานจริงบ้านไทย/i.test(`${customStyle} ${selectedChipStyle}`);
+      const styleCtx = `${customStyle} ${selectedChipStyle}`;
+      const isStyle17Roadside = /(?:^|\b)17\.\s|POV งานมือริมถนน/i.test(styleCtx);
+      const isStyle18ThaiHome = /(?:^|\b)18\.\s|POV สาธิตใช้งานจริงบ้านไทย/i.test(styleCtx);
       const isMusicSilentMode = selectedAudioMode === 'music';
-      const povThaiHomeRule = isPovThaiHome
-        ? `\n🏡 กฎพิเศษแนว 17/18 (2-Step Ultra-Photorealistic Thai POV):
-- ฉากหลังต้องเป็น "บ้านคนไทยธรรมดา หรือริมถนนไทยจริง" (เช่น บ้านปูน บ้านไม้ หน้าบ้านมีราวตากผ้า ลานซักล้าง ครัวบ้านๆ หรือริมถนนไทย/ลานจอดรถมีต้นไม้และแสงแดดธรรมชาติ) ห้ามใช้ฉากสตูดิโอหรือบ้านหรูเกินจริงเด็ดขาด!
-- ต้องเน้น "มือกำลังใช้งานสินค้าจริง" ไม่ใช่แค่ถือสินค้าโชว์เฉยๆ (ถ้าเป็นสกินแคร์/ครีม/เซรั่ม ให้ทดลองบนหลังมือหรือท้องแขน เลี่ยงการโชว์หน้าคน)
-- เขียน keyframe_image_prompt (ข้อ 3.1) ให้ละเอียดเป็นพิเศษสำหรับนำไปเจนภาพนิ่ง 9:16 ตรวจสินค้าตรงปกก่อน 100% (ล็อกทรง สี โลโก้ สัดส่วน มือ 5 นิ้วเป็นธรรมชาติ) แล้วให้ kling_master_prompt อ้างอิงเริ่มจากภาพนิ่งเฟรมแรกนั้นและสั่งขยับแค่การกระทำเดียว`
-        : '';
+      const povThaiHomeRule = isStyle17Roadside
+        ? `\n🛣️ กฎพิเศษแนว 17 (Roadside / Outdoor Hands-Only 2-Step POV):
+- ฉากหลังต้องเป็น "ริมถนนไทย ลานจอดรถ หรือหน้าบ้านกลางแจ้งจริง" (แสงแดดธรรมชาติ มีรถ ต้นไม้ หรือทางเท้าละลายฉากหลัง — ห้ามฉากสตูดิโอ ครัว ห้องน้ำ หรือบ้านหรู!)
+- แสดงเฉพาะมือกับตัวสินค้า (hands-only / POV framing, natural hands with five fingers, NO face visible) ห้ามวางของซ้อนทับมั่วเกินจำนวนในเซ็ต
+- เขียน keyframe_image_prompt (ข้อ 3.1) เป็นภาษาอังกฤษล้วนสำหรับเจนภาพนิ่ง 9:16 ตรวจสินค้าตรงปกก่อน (ZERO Thai dialogue inside 3.1!) และใส่ "deformed hands, extra fingers" ใน Negatives (ห้ามใส่ natural hands ใน Negatives)`
+        : (isStyle18ThaiHome
+          ? `\n🏡 กฎพิเศษแนว 18 (Thai Everyday Home Real-Use Demo 2-Step POV):
+- ฉากหลังต้องเป็น "บ้านคนไทยธรรมดา" (บ้านปูน บ้านไม้ หน้าบ้านมีราวตากผ้า ลานซักล้าง ครัวหรือห้องน้ำบ้านๆ — ห้ามฉากสตูดิโอหรือบ้านหรูเกินจริงเด็ดขาด!)
+- เน้น "มือกำลังลงมือใช้งานสินค้าจริง" ไม่ใช่แค่ถือโชว์เฉยๆ (natural hands with five fingers; ถ้าเป็นสกินแคร์ให้เทสต์บนหลังมือ/ท้องแขน เลี่ยงหน้าคน)
+- เขียน keyframe_image_prompt (ข้อ 3.1) เป็นภาษาอังกฤษล้วนสำหรับเจนภาพนิ่ง 9:16 ตรวจสินค้าตรงปกก่อน (ZERO Thai dialogue inside 3.1!) และใส่ "deformed hands, extra fingers" ใน Negatives (ห้ามใส่ natural hands ใน Negatives)`
+          : '');
       const audioModeRule = isMusicSilentMode
         ? `\n🎵 โหมดเสียง [music] (ไม่พูด + ใส่เพลงในแอป TikTok — สำคัญมาก):
 - คลิปนี้ต้องเป็นคลิปสั้น 6–8 วินาที แนวตั้ง 9:16 แบบ **เห็นแต่มือและตัวสินค้า (hands-only / POV framing, NO face visible)** วนลูปง่าย
@@ -3131,7 +3138,7 @@
         }
         kp += `\n\n[Camera Framing & Silent Audio Lock (TikTok Music Mode)]: Keep framing strictly on hands and the product (POV / below-chin only, NO person's face visible). NO voiceover, NO dialogue, NO speaking, NO background music (subtle natural physical foley only — music will be added from TikTok Commercial Sounds upon upload).`;
         if (!/no on-screen text/i.test(kp)) {
-          kp += `\n\n[Strict Visual Rule]: Generate NO text, no on-screen text, no captions, no subtitles, no logos, no watermarks, no animation overlays, no extra products, natural hands with five fingers.`;
+          kp += `\n\n[Strict Visual Rule]: Natural hands with five fingers. Generate NO text, no on-screen text, no captions, no subtitles, no logos, no watermarks, no animation overlays, no extra products, no deformed hands, no extra fingers.`;
         }
         return kp.trim();
       }
@@ -3196,11 +3203,11 @@
       return [
         'Photorealistic vertical 9:16 start-frame photo for a TikTok product video.',
         'Use the attached product photo(s) as the exact product reference: identical shape, colors, pattern, proportions and size. Do not redesign the product.',
-        'Moment: the opening pose of the video, the product clearly visible and in focus, hands (if any) holding it naturally.',
+        'Moment: the opening pose of the video, the product clearly visible and in focus, natural hands with five fingers holding it if any.',
         `Camera: ${cam}.`,
         `Lighting: ${light}.`,
         'Composition: keep the top 12% and bottom 20% of the frame free of key elements.',
-        'Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers, no distorted product.'
+        'Negatives: text, captions, logos, watermarks, extra products, deformed hands, extra fingers, distorted product.'
       ].join('\n');
     }
 
@@ -3226,11 +3233,11 @@
       return [
         'Photorealistic vertical 9:16 end-frame photo, the final held moment of the same TikTok product video.',
         'Same person, same outfit, same location, same lighting and the exact same product as the start frame. Do not redesign the product.',
-        'Moment: the final hero pose, the product fully visible, centered and in sharp focus, everything still and settled.',
+        'Moment: the final hero pose, the product fully visible, centered and in sharp focus, everything still and settled, natural hands with five fingers if any.',
         `Camera: ${cam}.`,
         `Lighting: ${light}.`,
         'Composition: keep the top 12% and bottom 20% of the frame free of key elements.',
-        'Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers, no distorted product.'
+        'Negatives: text, captions, logos, watermarks, extra products, deformed hands, extra fingers, distorted product.'
       ].join('\n');
     }
 
@@ -4734,13 +4741,26 @@
         }
       }
 
-      const qaSystemPrompt = `คุณคือ "TikTok Shop AI Video QA Inspector" ที่เข้มงวดและตรงไปตรงมา ห้ามปล่อยคลิปพังหลุดขึ้นช่องเด็ดขาด!
+      const qaSystemPrompt = `คุณคือ "TikTok Shop AI Video QA Inspector" ที่แม่นยำ ตรงไปตรงมา และเข้าใจบริบทการขายจริงบน TikTok Shop ประเทศไทย!
 หน้าที่ของคุณคือเปรียบเทียบ "รูปสินค้าจริงต้นแบบ (Reference Product Photo)" กับ "คลิปวิดีโอ AI ที่สร้างเสร็จ (หรือชุด 6 เฟรมตัวอย่าง)" แล้วตัดสิน PASS หรือ FAIL
-ตรวจ 4 ด่านอย่างเข้มงวด:
-1) single_product_no_stacking (สำคัญสุด! แก้เคสพรมซ้อนกัน): มีสินค้าซ้อนกันมั่ว/งอกซ้ำหลายชิ้นโดยไม่ควรมีหรือไม่? (เช่น ขายพรม 1 ผืน แต่ในคลิปมีพรม 2–3 ผืนวางซ้อนทับกันเละเทะ หรือขวดงอกเพิ่ม/หายไป/แยกตัว) -> ถ้าพบให้ FAIL ทันที!
-2) product_accuracy: รูปทรง สี ลวดลาย สัดส่วน โลโก้ และพื้นผิวของสินค้าในคลิปตรงกับรูปสินค้าจริงหรือไม่? มีอาการละลาย บิดเบี้ยว กลายพันธุ์เป็นสินค้าอื่นหรือไม่? -> ถ้าเพี้ยนชัดให้ FAIL!
-3) hands_and_physics: มือและนิ้วเป็นธรรมชาติไหม (ไม่มี 6-7 นิ้ว/ข้อมือบิด/ทะลุสินค้า)? ฟิสิกส์การวาง/การใช้งานสมจริงไหม? กรณีมีหน้าคนในโหมดมีเสียงพูด ห้ามเป็นหน้ายิ้มปิดปากนิ่งค้างตอนเสียงบรรยายดัง
-4) audio_and_policy: ไม่มีลายน้ำช่องอื่น/โลโก้แอปอื่น/ตัวหนังสือ AI เพี้ยนมั่วบนจอ ไม่มีคำเคลมต้องห้าม TikTok (ปวดหลัง, ภูมิแพ้, ฆ่าเชื้อ, 100%, 99.9%, ราคาหลักสิบ, ตะกร้าส้ม/Shopee) ${isMusicMode ? 'และเพราะคลิปนี้อยู่ในโหมด [music] ไม่พูด จึงต้องไม่มีบทพูดมั่วๆ หรือเสียงคนพูดเพี้ยน' : 'และบทพูดไทยชัดเจนไม่ตัดคำกลางคันหรือพูดภาษาต่างดาว'}
+ตรวจ 4 ด่านอย่างยุติธรรม:
+1) single_product_no_stacking (จำนวนชิ้นถูกต้อง ไม่ซ้อนทะลุ/งอกมั่ว): ให้อ่านชื่อสินค้าและบริบทก่อนว่าเป็นสินค้าเดี่ยวหรือเซ็ตหลายชิ้น (เช่น "โปร 3 ชิ้น", "เซ็ต 2 ชิ้น", "ชุดผ้าปู 6 ชิ้น", "1 ชุด 10 ชิ้น"):
+   - ถ้าเป็นสินค้าเซ็ต/โปรหลายชิ้น -> **อนุญาตให้แสดงหลายชิ้นในกล่อง/จัดเรียง/ปูครบชุดได้อย่างเป็นธรรมชาติ!**
+   - จะ FAIL ด่านนี้ **เฉพาะเมื่อ** AI สร้างสินค้าซ้อนทะลุกันผิดฟิสิกส์ (clipping/melting/stacking glitch), งอกซ้ำมั่วกลางอากาศ, หรือเป็นสินค้าเดี่ยว (เช่น พรมเช็ดเท้า 1 ผืน) แต่งอกซ้อนกัน 2–3 ผืนเละเทะ!
+2) product_accuracy (รูปทรง/วัสดุตรงชนิด & ลายนิ่งตลอดคลิป):
+   - สินค้าในร้าน TikTok Shop มักมีหลายสี/หลายลายในตะกร้าเดียวกันโดยไม่ได้เขียนไว้ในชื่อสินค้า ดังนั้น **อนุญาตให้คลิปใช้สีหรือลวดลายต่างจากรูปหน้าปกได้!** ห้ามตีตกเพียงเพราะสีหรือลายไม่เหมือนปกแรก!
+   - ให้ตรวจว่า: (ก) **ชนิดสินค้า รูปทรง สัดส่วน และวัสดุ** ตรงกับรูปสินค้าจริง (เช่น พรมเช็ดเท้าก็คือพรมเช็ดเท้า ชุดผ้าปูก็คือชุดผ้าปู) และ (ข) **สี/ลาย/ทรงในคลิปต้องนิ่งคมชัดสม่ำเสมอตั้งแต่ต้นจนจบ** ไม่ละลาย ไม่บิดเบี้ยว ไม่เปลี่ยนลายกลางคลิป
+3) hands_and_physics (มือ/ฟิสิกส์/ปากตรงเสียง): มือและนิ้วเป็นธรรมชาติไหม (ไม่มี 6-7 นิ้ว/ข้อมือบิด/ทะลุสินค้า)? ฟิสิกส์การวาง/การใช้งานสมจริงไหม? กรณีมีหน้าคนในโหมดมีเสียงพูด ห้ามเป็นหน้ายิ้มปิดปากนิ่งค้างตอนเสียงบรรยายดัง
+4) audio_and_policy (เสียง/ลายน้ำ/กฎ TikTok Shop TH):
+   - **รายการคำขายที่อนุญาต 100% (WHITELIST — ห้ามตีตกเด็ดขาด!!):**
+     * การชี้พิกัดตะกร้า: "ตะกร้าเหลือง", "ตะกร้าเหลืองซ้ายล่าง", "กดตะกร้าเหลืองเลย", "กดตะกร้าหน้าคลิป", "พิกัดหน้าคลิป" (เพราะบน TikTok Shop การพูดคำว่าตะกร้าเหลืองเป็นเรื่องปกติและจำเป็น!)
+     * เพดานราคาปลอดภัย: "งบไม่ถึงร้อย", "แบงก์ร้อยมีทอน", "แบงก์แดงมีทอน", "สองร้อยมีทอน", "สามร้อยมีทอน", "สี่ร้อยมีทอน", "ห้าร้อยมีทอน", "เจ็ดร้อยมีทอน" (คำว่า "...ร้อยมีทอน" หรือ "งบไม่ถึง..." ทุกจำนวนถือว่าผ่านกฎ 100%!)
+     * คำโปรโมชั่นทั่วไป: "จัดโปรอยู่", "โปรลดแรง", "โปร 3 ชิ้น", "ราคาหน้าโรงงาน", "ลด 50%", "ลด 70%", "ลด 75%"
+   - **ตีตกด่านนี้เฉพาะเมื่อพบข้อผิดพลาดจริงเหล่านี้เท่านั้น:**
+     * คำเคลมทางการแพทย์/อาการปวด/ฆ่าเชื้อ: "ปวดหลัง", "แก้ปวด", "ภูมิแพ้", "ฆ่าเชื้อ", "รักษาโรค", "หายขาด", "99.9%", "100%"
+     * คำคู่แข่ง/ดึงออกนอกแอป: "Shopee", "Lazada", "ตะกร้าส้ม", "แอปส้ม", "แอดไลน์", "LINE"
+     * คำราคาหลอก: "ราคาหลักสิบ", "แจกฟรี", "1 บาท"
+     * ลายน้ำช่องอื่น / ตัวหนังสือ AI เพี้ยนมั่วลอยกลางจอ / เสียงพูดขาดคำกลางประโยคหรือภาษาต่างดาว ${isMusicMode ? '/ มีบทพูดมั่วๆ ในโหมด [music]' : ''}
 
 ตอบกลับเป็น JSON เท่านั้น:
 {
@@ -4755,8 +4775,8 @@
   },
   "defects": [{"timestamp": "เช่น 0:02-0:05", "issue": "จุดบกพร่องที่พบจริงภาษาไทย"}],
   "fix_advice_th": "คำแนะนำการแก้สั้นๆ 1-2 ข้อสำหรับคนทำคลิป",
-  "repaired_keyframe_prompt": "ถ้า FAIL ให้เขียน Prompt สร้างภาพนิ่ง Start Frame 9:16 ภาษาอังกฤษฉบับแก้ใหม่ (ล็อก STRICTLY ONE single product, exact shape/color/pattern from reference photo, ordinary Thai everyday home/setting, no stacked/duplicate items, clean hands with five fingers, no text/logos)",
-  "repaired_video_prompt": "ถ้า FAIL ให้เขียน Gemini Omni Video Prompt ภาษาอังกฤษฉบับแก้ใหม่ (Single continuous shot, NO scene cuts, explicitly lock strictly ONE single coherent product matching the start frame with ZERO stacking/duplication/morphing, calm controlled single action, ${isMusicMode ? 'NO voiceover, NO dialogue, NO face visible, subtle foley only' : 'accurate Thai lip-sync or hands-only below-chin framing with clean Thai voiceover'}, no text, no background music)"
+  "repaired_keyframe_prompt": "ถ้า FAIL ให้เขียน Prompt สร้างภาพนิ่ง Start Frame 9:16 ภาษาอังกฤษล้วนเท่านั้น (ห้ามใส่บทพูดภาษาไทย, ห้ามใส่ Thai voice acting หรือ (10s) เด็ดขาด!): ระบุชนิด/ทรง/สี/จำนวนชิ้นที่ถูกต้อง (ถ้าเป็นเซ็ตระบุชุดนั้นให้ชัด), ordinary Thai setting, natural hands with five fingers, และปิดท้ายด้วย Negatives: text, captions, logos, watermarks, deformed hands, extra fingers, overlapping glitches, distorted product (ห้ามใส่ natural hands ไว้ใน Negatives!)",
+  "repaired_video_prompt": "ถ้า FAIL ให้เขียน Gemini Omni Video Prompt ภาษาอังกฤษฉบับแก้ใหม่ (Single continuous shot, NO scene cuts, coherent product matching the start frame with ZERO clipping/morphing/pattern-shifting, calm controlled single action, ${isMusicMode ? 'NO voiceover, NO dialogue, NO face visible, subtle foley only' : 'accurate Thai lip-sync or hands-only below-chin framing with clean natural Thai voiceover — ห้ามใช้คำว่า ของมันต้องมี หรือ ต้องมี!'}, no text, no background music)"
 }`;
 
       const buildParts = (includeVideoBlob) => {
@@ -4776,11 +4796,11 @@
           });
         }
         parts.push({
-          text: `ชื่อสินค้า: ${prodName}\nโหมดเสียง: ${isMusicMode ? '[music] ไม่พูด (เน้นภาพมือ POV + เพลงเชิงพาณิชย์ TikTok)' : 'มีบทพูดไทย + Foley'}\n` +
+            text: `ชื่อสินค้า: ${prodName}\nโหมดเสียง: ${isMusicMode ? '[music] ไม่พูด (เน้นภาพมือ POV + เพลงเชิงพาณิชย์ TikTok)' : 'มีบทพูดไทย + Foley'}\n` +
             (origScript ? `บทพูดอ้างอิงเดิม: ${origScript.slice(0, 350)}\n` : '') +
             (origKfPrompt ? `Prompt ภาพเฟรมแรกเดิม: ${origKfPrompt.slice(0, 700)}\n` : '') +
             (origVidPrompt ? `Prompt วิดีโอเดิม: ${origVidPrompt.slice(0, 900)}\n` : '') +
-            `\nกรุณาตรวจคลิปอย่างเข้มงวด! ถ้าพบสินค้าซ้อนกัน/งอกซ้ำ/ลายผิดจากรูปจริง แม้เพียงช่วงสั้นๆ ให้ตัดสิน FAIL และเขียน repaired_keyframe_prompt + repaired_video_prompt ที่แก้จุดพลาดนั้นโดยตรงครับ`
+            `\nกรุณาตรวจอย่างยุติธรรมตามเกณฑ์ 4 ด่าน (ย้ำ: ตะกร้าเหลือง / ...ร้อยมีทอน / จัดโปร ถือว่าผ่านกฎ! และสินค้าหลายสี/หลายลายสามารถใช้สี/ลายอื่นจากปกได้ถ้าทรง/วัสดุตรงและลายนิ่งตลอดคลิป! และสินค้าแบบเซ็ตหลายชิ้นแสดงครบชุดได้!)`
         });
         return parts;
       };
@@ -4854,7 +4874,28 @@
         return;
       }
 
-      // Deterministic safety enforcement: stacking or severe product mismatch or low score ALWAYS fails
+      // Sanitize repaired prompts so static image prompt never leaks Thai dialogue or puts positive phrases inside Negatives
+      if (parsedResult.repaired_keyframe_prompt) {
+        let rkf = String(parsedResult.repaired_keyframe_prompt)
+          .replace(/Thai voice acting[\s\S]*$/i, '')
+          .replace(/\[Voiceover[\s\S]*$/i, '')
+          .replace(/,?\s*natural hands with five fingers/gi, '')
+          .replace(/[\u0E00-\u0E7F]+/g, ' ')
+          .replace(/\s{2,}/g, ' ')
+          .replace(/\s+([,.;:])/g, '$1')
+          .trim();
+        if (rkf && !/deformed hands/i.test(rkf)) {
+          rkf += ' Natural hands with five fingers.';
+        }
+        parsedResult.repaired_keyframe_prompt = rkf;
+      }
+      if (parsedResult.repaired_video_prompt) {
+        parsedResult.repaired_video_prompt = sanitizeTikTokText(
+          String(parsedResult.repaired_video_prompt).replace(/ของมันต้องมี|ต้องมี!/g, 'น่าใช้มาก!')
+        );
+      }
+
+      // Deterministic safety enforcement: clipping/duplication glitch or wrong product shape/mutation or low score ALWAYS fails
       const ch = parsedResult.checks || {};
       const numScore = Number(parsedResult.score || 0);
       if (ch.single_product_no_stacking?.pass === false || ch.product_accuracy?.pass === false || numScore < 72) {
@@ -4909,8 +4950,8 @@
         </div>
         <p style="font-size:14px; margin-top:6px;">${escapeHtml(res.summary_th || '')}</p>
         <div class="qa-checks-grid">
-          ${checkCard('1. สินค้าเดี่ยว ไม่ซ้อนกัน/ไม่งอกเพิ่ม', ch.single_product_no_stacking)}
-          ${checkCard('2. ตรงปก ไม่ละลาย/ไม่เพี้ยน', ch.product_accuracy)}
+          ${checkCard('1. จำนวนชิ้นถูกต้อง ไม่ซ้อนทะลุ/งอกมั่ว', ch.single_product_no_stacking)}
+          ${checkCard('2. รูปทรง/วัสดุตรงชนิด & ลายนิ่งตลอดคลิป', ch.product_accuracy)}
           ${checkCard('3. มือ/ฟิสิกส์/ปากตรงเสียง', ch.hands_and_physics)}
           ${checkCard('4. เสียง/ลายน้ำ/กฎ TikTok Shop', ch.audio_and_policy)}
         </div>
