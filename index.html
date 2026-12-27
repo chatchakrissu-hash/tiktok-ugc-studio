@@ -508,6 +508,116 @@
       color: var(--green);
     }
 
+    /* Separated Foolproof Step Copy Cards (Image 3.1 vs Video 3) */
+    .step-copy-warn {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 13.2px;
+      font-weight: 700;
+      color: #fca5a5;
+      line-height: 1.55;
+    }
+
+    body.light-mode .step-copy-warn {
+      color: #b91c1c;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .step-copy-card {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border: 2px solid var(--border);
+      background: var(--card-2);
+    }
+
+    .step-copy-card.step-image {
+      border-color: rgba(14, 165, 233, 0.7);
+      background: rgba(14, 165, 233, 0.08);
+    }
+
+    .step-copy-card.step-video {
+      border-color: rgba(16, 185, 129, 0.7);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step-badge-image {
+      background: #0284c7;
+      color: #fff;
+    }
+
+    .step-badge-video {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-copy-big {
+      width: 100%;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      color: #fff;
+      transition: 0.15s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-copy-big:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-copy-big-image {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+    }
+
+    .btn-copy-big-video {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .btn-copy-big.copied {
+      background: linear-gradient(135deg, #047857, #065f46) !important;
+      color: #fff !important;
+    }
+
+    details.alt-mode-details {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: var(--card-2);
+      margin-top: 12px;
+    }
+
+    details.alt-mode-details > summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    details.alt-mode-details[open] > summary {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
     /* Tables */
     .data-table {
       width: 100%;
@@ -1828,79 +1938,95 @@
         <pre id="storyboardRaw" style="display:none;"></pre>
       </div>
 
-      <!-- 3. Gemini Omni Video Prompt -->
+      <!-- 3. Separated Step-1 (Image 3.1) & Step-2 (Video 3) Copy Area -->
       <div class="card">
         <div id="twoStepPovBanner"
           style="display:none; background:rgba(37,244,238,0.09); border:1px solid rgba(37,244,238,0.55); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:13.2px; line-height:1.65;">
           <b>🎯 สูตร 2 สเต็ปกันสินค้าเพี้ยน (สำหรับแนว 17 / 18):</b><br>
-          1) เลื่อนลงไปก๊อป <b>ข้อ 3.1 (Prompt เฟรมแรก)</b> + แนบรูปสินค้าจริง → เจนภาพนิ่ง 9:16 <b>ตรวจด้วยตาว่าสินค้า/โลโก้/ทรงตรงปก 100%</b> ก่อน (ถ้าเพี้ยนเจนใหม่ตรงนี้ได้เลย ไม่เปลืองโควตาวิดีโอ)<br>
-          2) เมื่อได้ภาพนิ่งที่เป๊ะแล้ว ค่อยกดปุ่ม <b>"🖼️ โหมดเฟรม: แนบภาพเฟรมแรก (ข้อ 3.1)"</b> ด้านล่างแล้วนำภาพนั้นไปสั่งขยับเบาๆ แค่การกระทำเดียว!
+          1) กดปุ่ม <b>สีฟ้า (ขั้นที่ 1 · 3.1)</b> + แนบรูปสินค้าจริง → เจนภาพนิ่ง 9:16 <b>ตรวจด้วยตาว่าสินค้า/โลโก้/ทรงตรงปก 100%</b> ก่อน (ถ้าเพี้ยนเจนใหม่ตรงนี้ได้เลย ไม่เปลืองโควตาวิดีโอ)<br>
+          2) เมื่อได้ภาพนิ่งที่เป๊ะแล้ว ค่อยกดปุ่ม <b>สีเขียว (ขั้นที่ 2 · ข้อ 3)</b> แล้วนำภาพนิ่งนั้นไปแนบในโหมดวิดีโอ → เฟรม!
           <span id="twoStepMusicNote" style="display:none; color:var(--accent-2); font-weight:700;"><br>🎵 โหมด [music] เปิดอยู่: คลิปนี้ไม่มีบทพูด (6–8 วิ) — ชื่อไฟล์จะมี [music] ต่อท้ายเพื่อให้บอทใส่เพลงเชิงพาณิชย์จากรายการโปรด TikTok อัตโนมัติ!</span>
         </div>
+
         <div class="out-header">
-          <div class="out-title">3. 🤖 Gemini Omni Video Prompt (ล็อกทรงสินค้า + กำกับมุมกล้อง/แสงวัสดุ DirectorSKILL +
-            บทพูดไทย + เสียง Foley)</div>
+          <div class="out-title">3. 🤖 สร้างภาพนิ่ง &amp; วิดีโอใน Google Flow (แยกปุ่มคัดลอกทีละขั้น ห้ามวางรวมกัน!)</div>
         </div>
-        <div class="btn-group" style="margin-bottom: 10px;">
-          <button class="btn-copy" style="border-color: var(--green); background: rgba(16, 185, 129, 0.14);"
-            onclick="copyVideoPromptWithFrames('ingredientsStoryboard', this)">🧩 โหมดองค์ประกอบ: แนบรูปสินค้า +
-            ภาพสตอรี่บอร์ด (ข้อ 3.3) — แนะนำสำหรับโหมดองค์ประกอบ</button>
-          <button class="btn-copy" style="border-color: var(--accent-2);"
-            onclick="copyVideoPromptWithFrames('ingredientsProductOnly', this)">🧩 โหมดองค์ประกอบ:
-            แนบเฉพาะรูปสินค้าจริง</button>
-          <button class="btn-copy" onclick="copyVideoPromptWithFrames('start', this)">🖼️ โหมดเฟรม: แนบภาพเฟรมแรก (ข้อ
-            3.1)</button>
-          <button class="btn-copy" onclick="copyVideoPromptWithFrames('startEnd', this)">🏁 โหมดเฟรม: แนบเฟรมแรก +
-            เฟรมสุดท้าย (ข้อ 3.1 + 3.2)</button>
-        </div>
-        <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">👉 กดเลือกปุ่มตามโหมดใน Omni 1.1 Flash
-          ที่คุณใช้: ถ้าใช้ <b>"โหมดองค์ประกอบ"</b> แนะนำกดปุ่มแรกแล้วแนบ <b>รูปสินค้าจริง + ภาพสตอรี่บอร์ดจากข้อ
-            3.3</b> คู่กันได้เลย!</p>
-        <div class="code-box mono" id="klingPromptBox"></div>
-      </div>
 
-      <!-- 3.1 / 3.2 / 3.3 Frame + Storyboard Image Prompts -->
-      <div class="card">
-        <div class="out-header">
-          <div class="out-title" style="color: var(--accent-2);">3.3 🎞️ Prompt สร้างภาพสตอรี่บอร์ด 5 ช่อง
-            (สำหรับแนบคู่กับรูปสินค้าใน "โหมดองค์ประกอบ" ของ Omni 1.1)</div>
-          <button class="btn-copy" onclick="copyTextById('storyboardImagePromptBox', this)">📋 คัดลอก Prompt
-            สตอรี่บอร์ด (ไร้ตัวหนังสือ)</button>
+        <div class="step-copy-warn">
+          ⛔ ห้ามคัดลอก 2 กล่องนี้ไปวางรวมกันในช่องเดียว! — ทำทีละขั้น: กดปุ่มสีฟ้าไปเจน &quot;รูปภาพ&quot; ก่อน ➡️ ได้รูปตรงปกแล้วค่อยกดปุ่มสีเขียวไปเจน &quot;วิดีโอ&quot;
         </div>
-        <div
-          style="background: var(--card-2); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 13.5px; line-height: 1.7;">
-          <b>✅ วิธีใช้ใน "โหมดองค์ประกอบ" (Omni 1.1 Flash · 10 วินาที · 9:16):</b><br>
-          1) ก๊อป Prompt 3.3 นี้ไปสร้างภาพสตอรี่บอร์ดในโหมด <b>รูปภาพ</b> (พร้อมแนบรูปสินค้าจริง) — Prompt
-          นี้ล็อกไว้ให้แล้วว่า <b>"ห้ามมีป้ายตัวหนังสือคาดบนภาพ (No Text / No Labels)"</b> เพื่อไม่ให้ AI
-          เผลอก๊อปปี้ป้ายตัวหนังสือติดเข้าไปในคลิปวิดีโอ<br>
-          2) เปิดโหมด <b>วิดีโอ → องค์ประกอบ → 9:16 → 10 วินาที</b> แล้วแนบภาพ 2 ใบคู่กัน: <b>(1) รูปสินค้าจริง + (2)
-            ภาพสตอรี่บอร์ดที่ได้จากข้อ 3.3</b><br>
-          3) กลับมากดปุ่มสีเขียว <b>"🧩 โหมดองค์ประกอบ: แนบรูปสินค้า + ภาพสตอรี่บอร์ด (ข้อ 3.3)"</b> ในข้อ 3
-          ด้านบนไปวางสร้างคลิปได้เลย (ระบบจะใส่คำสั่งกำกับให้ AI ใช้สตอรี่บอร์ดเป็นไกด์ลำดับท่าทาง
-          โดยแสดงผลเป็นคลิปเต็มจอ 9:16 ไม่แบ่งช่องตาราง)
-        </div>
-        <div class="code-box mono" id="storyboardImagePromptBox"></div>
 
-        <div style="margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 16px;">
-          <div class="out-header">
-            <div class="out-title">3.1 🖼️ Prompt สร้างภาพเฟรมแรก (Start Frame) — สำหรับคนใช้ "โหมดเฟรม"</div>
-            <button class="btn-copy" onclick="copyTextById('keyframePromptBox', this)">📋 คัดลอก Prompt เฟรมแรก</button>
+        <!-- STEP 1: Still Image (3.1) -->
+        <div class="step-copy-card step-image">
+          <span class="step-badge step-badge-image">ขั้นที่ 1 · โหมด &quot;รูปภาพ&quot; (9:16)</span>
+          <div style="font-size:16px; font-weight:800; color:var(--text); margin-bottom:4px;">
+            🖼️ สร้างภาพนิ่งเฟรมแรก (3.1 — ห้ามมีบทพูด)
           </div>
-          <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">💡 ใช้เมื่อสลับไปใช้โหมด <b>"เฟรม"</b>
-            ใน Omni (ห้ามเอาภาพสตอรี่บอร์ด 5 ช่องไปใส่ในโหมดเฟรม เพราะโหมดเฟรมจะบังคับให้วินาทีแรกของคลิปแบ่งเป็นตาราง 5
-            ช่อง)</p>
-          <div class="code-box mono" id="keyframePromptBox"></div>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
+            แนบรูปสินค้าจริงใน Google Flow โหมด <b>[รูปภาพ] 9:16</b> แล้วกดปุ่มสีฟ้าด้านล่างไปวาง (ตรวจให้สินค้าตรงปกก่อนค่อยไปขั้นที่ 2)
+          </p>
+          <button type="button" class="btn-copy-big btn-copy-big-image" onclick="copyTextById('keyframePromptBox', this)">
+            📋 กดคัดลอก Prompt ภาพนิ่ง (ขั้นที่ 1 · ข้อ 3.1)
+          </button>
+          <div class="code-box mono" id="keyframePromptBox" style="max-height:170px; overflow:auto; margin-top:10px; font-size:12.5px;"></div>
         </div>
 
-        <div style="margin-top: 18px; border-top: 1px dashed var(--border); padding-top: 16px;">
-          <div class="out-header">
-            <div class="out-title" style="color: var(--green);">3.2 🏁 Prompt สร้างภาพเฟรมสุดท้าย (End Frame) —
-              ใช้คู่กับเฟรมแรกใน "โหมดเฟรม"</div>
-            <button class="btn-copy" onclick="copyTextById('endFramePromptBox', this)">📋 คัดลอก Prompt
-              เฟรมสุดท้าย</button>
+        <!-- STEP 2: Video (3) -->
+        <div class="step-copy-card step-video">
+          <span class="step-badge step-badge-video">ขั้นที่ 2 · โหมด &quot;วิดีโอ&quot; (9:16)</span>
+          <div style="font-size:16px; font-weight:800; color:var(--text); margin-bottom:4px;">
+            🎬 สร้างวิดีโอ Gemini Omni (ข้อ 3 — รวมบทพูด/เสียงครบแล้ว)
           </div>
-          <div class="code-box mono" id="endFramePromptBox"></div>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:10px; line-height:1.5;">
+            นำภาพนิ่งจากขั้นที่ 1 ไปแนบในโหมด <b>[วิดีโอ → เฟรม] 9:16</b> แล้วกดปุ่มสีเขียวด้านล่างไปวางได้เลย
+          </p>
+          <button type="button" class="btn-copy-big btn-copy-big-video" onclick="copyVideoPromptWithFrames('start', this)">
+            📋 กดคัดลอก Prompt วิดีโอ (ขั้นที่ 2 · ใช้คู่ภาพเฟรมแรก 3.1)
+          </button>
+          <div class="btn-group" style="margin-top:10px;">
+            <button type="button" class="btn-copy" style="border-color: var(--accent-2);"
+              onclick="copyVideoPromptWithFrames('ingredientsProductOnly', this)">🧩 โหมดองค์ประกอบ: แนบเฉพาะรูปสินค้าจริง</button>
+            <button type="button" class="btn-copy" style="border-color: var(--green);"
+              onclick="copyVideoPromptWithFrames('ingredientsStoryboard', this)">🧩 โหมดองค์ประกอบ: รูปสินค้า + สตอรี่บอร์ด 3.3</button>
+            <button type="button" class="btn-copy"
+              onclick="copyTextById('klingPromptBox', this)">📋 คัดลอกเฉพาะข้อความดิบข้อ 3</button>
+          </div>
+          <div class="code-box mono" id="klingPromptBox" style="max-height:220px; overflow:auto; margin-top:10px; font-size:12.5px;"></div>
         </div>
+
+        <!-- Optional alternate modes (collapsed by default) -->
+        <details class="alt-mode-details">
+          <summary>⚙️ ตัวเลือกเสริม (คลิกเปิดเฉพาะเมื่อใช้โหมดสตอรี่บอร์ด 3.3 หรือเฟรมสุดท้าย 3.2)</summary>
+
+          <div style="padding-top:4px;">
+            <div class="out-header">
+              <div class="out-title" style="font-size:15px; color: var(--accent-2);">3.3 🎞️ Prompt สร้างภาพสตอรี่บอร์ด 5 ช่อง
+                (สำหรับแนบคู่กับรูปสินค้าใน &quot;โหมดองค์ประกอบ&quot; ของ Omni 1.1)</div>
+              <button type="button" class="btn-copy" onclick="copyTextById('storyboardImagePromptBox', this)">📋 คัดลอก Prompt
+                สตอรี่บอร์ด (ไร้ตัวหนังสือ)</button>
+            </div>
+            <div
+              style="background: var(--card); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.65;">
+              1) ก๊อป Prompt 3.3 นี้ไปสร้างภาพสตอรี่บอร์ดในโหมด <b>รูปภาพ</b> (แนบรูปสินค้าจริง) — ล็อกไร้ตัวหนังสือไว้แล้ว<br>
+              2) เปิดโหมด <b>วิดีโอ → องค์ประกอบ → 9:16 → 10 วินาที</b> แนบ <b>รูปสินค้าจริง + ภาพสตอรี่บอร์ด 3.3</b><br>
+              3) กดปุ่ม <b>&quot;🧩 โหมดองค์ประกอบ: รูปสินค้า + สตอรี่บอร์ด 3.3&quot;</b> ด้านบนไปวาง
+            </div>
+            <div class="code-box mono" id="storyboardImagePromptBox" style="max-height:170px; overflow:auto; font-size:12.5px;"></div>
+          </div>
+
+          <div style="margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 14px;">
+            <div class="out-header">
+              <div class="out-title" style="font-size:15px; color: var(--green);">3.2 🏁 Prompt สร้างภาพเฟรมสุดท้าย (End Frame) —
+                ใช้คู่กับเฟรมแรกใน &quot;โหมดเฟรม&quot;</div>
+              <div class="btn-group">
+                <button type="button" class="btn-copy" onclick="copyTextById('endFramePromptBox', this)">📋 คัดลอก Prompt
+                  เฟรมสุดท้าย</button>
+                <button type="button" class="btn-copy" style="border-color: var(--green);" onclick="copyVideoPromptWithFrames('startEnd', this)">🏁 คัดลอกโหมดเฟรมแรก + เฟรมสุดท้าย</button>
+              </div>
+            </div>
+            <div class="code-box mono" id="endFramePromptBox" style="max-height:160px; overflow:auto; font-size:12.5px;"></div>
+          </div>
+        </details>
       </div>
 
       <!-- 4. Cover Text 5 Variations -->
@@ -3198,6 +3324,23 @@ ${itemCountLockNote}
       return (cleaned.match(/[A-Za-z]{3,}/g) || []).length >= 3 ? cleaned : '';
     }
 
+    function sanitizeStillImagePrompt(str) {
+      // Still-image prompts (3.1 / 3.2 / 3.3) must NEVER contain voiceover directions or Thai spoken dialogue
+      let s = String(str || '').trim();
+      if (!s) return '';
+      s = s
+        .replace(/\[\s*Voiceover[^\]]*\][\s\S]*$/i, '')
+        .replace(/(?:Expressive|Natural|High-energy|Animated|Crisp|Upbeat)?[\s,]*(?:Thai\s+(?:female|male)?\s*(?:voice\s*acting|creator\s*voice(?:over)?|voiceover|dialogue)[\s\S]*)$/i, '')
+        .replace(/\(\s*\d+\s*s\s*\)\s*:\s*["“][\s\S]*$/i, '')
+        .replace(/[\u0E00-\u0E7F]+/g, ' ')
+        .replace(/[\[\]"“”]+(?=\s*$)/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/\s+([,.;:])/g, '$1')
+        .replace(/[,;:\s]+$/g, '')
+        .trim();
+      return (s.match(/[A-Za-z]{3,}/g) || []).length >= 3 ? s : '';
+    }
+
     function buildKeyframePromptFallback(d) {
       const first = (d.storyboard || [])[0] || {};
       const cam = stripThaiForImagePrompt(first.camera_lens) || 'MS, 35mm lens, eye level';
@@ -3350,10 +3493,10 @@ ${itemCountLockNote}
       const finalKlingPrompt = ensureVoiceAndNoTextInKlingPrompt(d.kling_master_prompt, cleanScript, styleContext, selectedAudioMode === 'music');
       document.getElementById('klingPromptBox').textContent = finalKlingPrompt;
 
-      // 3.1 Start Frame + 3.2 End Frame + 3.3 Storyboard grid image prompts (AI output, or built from the storyboard)
-      const keyframePrompt = String(d.keyframe_image_prompt || '').trim() || buildKeyframePromptFallback(d);
-      const endFramePrompt = String(d.end_frame_image_prompt || '').trim() || buildEndFramePromptFallback(d);
-      const storyboardImgPrompt = String(d.storyboard_grid_prompt || '').trim() || buildStoryboardGridPromptFallback(d);
+      // 3.1 Start Frame + 3.2 End Frame + 3.3 Storyboard grid image prompts (sanitized to strip any stray voiceover/Thai dialogue)
+      const keyframePrompt = sanitizeStillImagePrompt(d.keyframe_image_prompt) || buildKeyframePromptFallback(d);
+      const endFramePrompt = sanitizeStillImagePrompt(d.end_frame_image_prompt) || buildEndFramePromptFallback(d);
+      const storyboardImgPrompt = sanitizeStillImagePrompt(d.storyboard_grid_prompt) || buildStoryboardGridPromptFallback(d);
       document.getElementById('keyframePromptBox').textContent = keyframePrompt;
       document.getElementById('endFramePromptBox').textContent = endFramePrompt;
       document.getElementById('storyboardImagePromptBox').textContent = storyboardImgPrompt;
@@ -4922,7 +5065,7 @@ ${itemCountLockNote}
           </div>`
         : '';
 
-      const repairedKf = String(res.repaired_keyframe_prompt || '').trim();
+      const repairedKf = sanitizeStillImagePrompt(res.repaired_keyframe_prompt || '');
       const repairedVid = String(res.repaired_video_prompt || '').trim();
       const driveReady = Boolean(getDriveUrl() && getDriveSecret());
 
@@ -4970,31 +5113,43 @@ ${itemCountLockNote}
             </div>
           ` : ''}
           <div style="margin-top:12px; padding-top:12px; border-top:1px dashed rgba(239,68,68,0.5);">
-            <div style="font-size:14px; font-weight:800; color:var(--gold); margin-bottom:8px;">
-              🔧 พรอมต์แก้ใหม่เฉพาะจุดที่เพี้ยน (กันสินค้าซ้อนกัน/กลายพันธุ์ — เจนใหม่แบบ 2 สเต็ป!)
+            <div style="font-size:14.5px; font-weight:800; color:var(--gold); margin-bottom:8px;">
+              🔧 พรอมต์แก้ใหม่เฉพาะจุดที่เพี้ยน (ทำทีละขั้นแบบ 2 สเต็ป!)
             </div>
             ${(repairedKf || repairedVid) ? `
-              <button type="button" class="btn-qa-main" onclick="applyRepairedPrompts(this)"
-                style="margin-bottom:10px; background:linear-gradient(135deg,#f59e0b,#ef4444);">
-                ⚡ นำพรอมต์แก้ใหม่ไปทับในข้อ 3 & 3.1 + คัดลอก Prompt เฟรมแรกทันที
-              </button>
+              <div class="step-copy-warn">
+                ⛔ เจนแก้ใหม่ทีละขั้น — ห้ามคัดลอก 2 กล่องนี้ไปวางรวมกัน!
+              </div>
             ` : ''}
             ${repairedKf ? `
-              <div style="margin-bottom:10px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                  <b style="font-size:12.8px;">3.1 ภาพนิ่งเฟรมแรกฉบับแก้ (ตรวจภาพนิ่งให้ตรงปกก่อนค่อยสั่งขยับ):</b>
-                  <button type="button" class="btn-copy" onclick="copyDirectText(lastQaResult?.repaired_keyframe_prompt || '', this)">📋 คัดลอก 3.1</button>
-                </div>
-                <div class="code-box mono" style="max-height:140px;overflow:auto;font-size:12px;">${escapeHtml(repairedKf)}</div>
+              <div class="step-copy-card step-image">
+                <span class="step-badge step-badge-image">ขั้นที่ 1 (ฉบับแก้) · โหมด &quot;รูปภาพ&quot; (9:16)</span>
+                <div style="font-size:14.5px; font-weight:800; margin-bottom:4px;">🖼️ เจน &quot;ภาพนิ่งเฟรมแรก&quot; ใหม่ (3.1 · ไม่มีบทพูด)</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">แนบรูปสินค้าจริงในโหมดรูปภาพแล้วกดปุ่มสีฟ้าไปวาง ตรวจให้สินค้าตรงปกก่อนค่อยไปขั้นที่ 2</div>
+                <button type="button" class="btn-copy-big btn-copy-big-image" onclick="copyDirectText(sanitizeStillImagePrompt(lastQaResult?.repaired_keyframe_prompt || ''), this)">
+                  📋 กดคัดลอก Prompt ภาพนิ่งฉบับแก้ (ขั้นที่ 1)
+                </button>
+                <div class="code-box mono" style="max-height:140px; overflow:auto; font-size:12px; margin-top:8px;">${escapeHtml(repairedKf)}</div>
               </div>` : ''}
             ${repairedVid ? `
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                  <b style="font-size:12.8px;">3. วิดีโอ Gemini Omni ฉบับแก้ (ล็อกสินค้าชิ้นเดียว ห้ามซ้อน):</b>
-                  <button type="button" class="btn-copy" onclick="copyDirectText(lastQaResult?.repaired_video_prompt || '', this)">📋 คัดลอกข้อ 3</button>
+              <div class="step-copy-card step-video">
+                <span class="step-badge step-badge-video">ขั้นที่ 2 (ฉบับแก้) · โหมด &quot;วิดีโอ&quot; (9:16)</span>
+                <div style="font-size:14.5px; font-weight:800; margin-bottom:4px;">🎬 เจน &quot;วิดีโอ&quot; ใหม่ (ข้อ 3 · แนบภาพจากขั้นที่ 1)</div>
+                <div style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">นำภาพนิ่งที่ผ่านจากขั้นที่ 1 มาแนบในโหมดวิดีโอ → เฟรม แล้วกดปุ่มสีเขียวไปวางได้เลย</div>
+                <button type="button" class="btn-copy-big btn-copy-big-video" onclick="copyQaRepairedVideoWithStartFrame(this)">
+                  📋 กดคัดลอก Prompt วิดีโอฉบับแก้ (ขั้นที่ 2 · คู่ภาพขั้นที่ 1)
+                </button>
+                <div class="btn-group" style="margin-top:8px;">
+                  <button type="button" class="btn-copy" onclick="copyDirectText(lastQaResult?.repaired_video_prompt || '', this)">📋 คัดลอกดิบข้อ 3</button>
                 </div>
-                <div class="code-box mono" style="max-height:140px;overflow:auto;font-size:12px;">${escapeHtml(repairedVid)}</div>
+                <div class="code-box mono" style="max-height:140px; overflow:auto; font-size:12px; margin-top:8px;">${escapeHtml(repairedVid)}</div>
               </div>` : ''}
+            ${(repairedKf || repairedVid) ? `
+              <button type="button" class="btn-copy" onclick="applyRepairedPrompts(this)"
+                style="width:100%; justify-content:center; padding:10px 14px; border-color:var(--gold); color:var(--gold); font-weight:700;">
+                🔄 นำพรอมต์ฉบับแก้ลงไปแทนในข้อ 3 ด้านล่างด้วย
+              </button>
+            ` : ''}
           </div>
         `}
       `;
@@ -5015,9 +5170,19 @@ ${itemCountLockNote}
       }
     }
 
+    function copyQaRepairedVideoWithStartFrame(btn) {
+      const vid = String(lastQaResult?.repaired_video_prompt || '').trim();
+      if (!vid) return;
+      const text = /^\s*\[(?:Start Frame|First & Last Frame)\]/i.test(vid)
+        ? vid
+        : `${START_FRAME_LINE}\n\n${vid}`;
+      copyToClipboard(text);
+      flashCopied(btn);
+    }
+
     function applyRepairedPrompts(btn) {
       if (!lastQaResult) return;
-      const kf = String(lastQaResult.repaired_keyframe_prompt || '').trim();
+      const kf = sanitizeStillImagePrompt(lastQaResult.repaired_keyframe_prompt || '');
       const vid = String(lastQaResult.repaired_video_prompt || '').trim();
       const kfBox = document.getElementById('keyframePromptBox');
       const vidBox = document.getElementById('klingPromptBox');
@@ -5025,8 +5190,6 @@ ${itemCountLockNote}
       if (vid && vidBox) vidBox.textContent = vid;
       const out = document.getElementById('outputArea');
       if (out) out.classList.add('show');
-      if (kf) copyToClipboard(kf);
-      else if (vid) copyToClipboard(vid);
       if (btn) flashCopied(btn);
       const banner = document.getElementById('twoStepPovBanner');
       if (banner) banner.style.display = 'block';
