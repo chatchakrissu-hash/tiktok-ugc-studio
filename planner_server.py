@@ -2562,7 +2562,7 @@ def recompute_plan_counts(plan: dict[str, Any]) -> dict[str, Any]:
     # Check strict OMNI 5 invariant & build product stats
     for day in days:
         for sl in day.get("slots") or []:
-            if sl.get("slot_role") == "reply_fallback":
+            if sl.get("slot_role") == "reply_fallback" and not sl.get("reply_comment"):
                 sku = str(sl.get("sku") or "")
                 m_cnt = main_counts.get(sku, 0)
                 if m_cnt < 2:
@@ -2585,6 +2585,7 @@ def recompute_plan_counts(plan: dict[str, Any]) -> dict[str, Any]:
         "winners_count": sum(1 for p in catalog if p.get("tier") == "winner"),
         "new_stars_count": sum(1 for p in catalog if p.get("tier") == "new_star"),
         "free_samples_count": sum(1 for p in catalog if p.get("tier") == "free_sample"),
+        "reply_comments_count": sum(1 for day in days for sl in (day.get("slots") or []) if sl.get("reply_comment")),
         "dropped_count": len(plan.get("dropped_products") or []),
         "omni5_invariant_ok": len(omni5_violations) == 0,
         "omni5_violations": omni5_violations,
@@ -3275,6 +3276,242 @@ def inject_free_sample_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
     return plan
 
 
+REPLY_TASKS_REGISTRY_FILE = Path(r"C:\Users\SFS-RTFV\Desktop\reply_tasks_registry.json")
+
+
+def _sanitize_reply_tag_part(val: Any, max_len: int = 32) -> str:
+    s = normalize_thai_text(str(val or ""))
+    s = re.sub(r'[\[\]~<>:"/\\|?*\x00-\x1F]+', " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s[:max_len].strip()
+
+
+def build_reply_video_filename(sku: str, name: str, reply_obj: dict[str, Any]) -> str:
+    """Build `<sku>__ตอบเม้น_<short_name> [R=<commenter>~<question>~<cover_hint>~<date>]` (Windows-safe)."""
+    clean_sku = extract_clean_sku(sku)
+    raw = re.sub(r"^\s*ตอบเม้น[_\-\s]*", "", str(name or ""), flags=re.IGNORECASE)
+    raw = re.sub(r"\s*\[R=[^\]]*\]", " ", raw, flags=re.IGNORECASE)
+    raw = MUSIC_TAG_RE.sub(" ", ANGLE_TAG_RE.sub(" ", raw))
+    clean_name = normalize_thai_text(raw)
+    clean_name = re.sub(r'[<>:"/\\|?*\x00-\x1F]+', " ", clean_name)
+    clean_name = re.sub(r"\s+", " ", clean_name).strip()[:70].strip() or "สินค้า_TikTok"
+    c_user = _sanitize_reply_tag_part(reply_obj.get("commenter") or "ลูกค้า", 20)
+    c_q = _sanitize_reply_tag_part(reply_obj.get("question") or "", 38)
+    c_cov = _sanitize_reply_tag_part(reply_obj.get("source_cover_hint") or "", 24)
+    c_date = _sanitize_reply_tag_part(reply_obj.get("comment_date") or "", 14)
+    tag = f"[R={c_user}~{c_q}~{c_cov}~{c_date}]"
+    return f"{clean_sku}__ตอบเม้น_{clean_name} {tag}" if clean_sku else f"ตอบเม้น_{clean_name} {tag}"
+
+
+def _sync_reply_tasks_registry(entries: list[dict[str, Any]]) -> None:
+    if not entries:
+        return
+    try:
+        existing: list[dict[str, Any]] = []
+        if REPLY_TASKS_REGISTRY_FILE.is_file():
+            data = json.loads(REPLY_TASKS_REGISTRY_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                existing = data
+        seen_keys = {
+            f"{e.get('sku', '')}|{e.get('commenter', '')}|{e.get('question', '')}|{e.get('scheduled_date', '')}"
+            for e in existing
+            if isinstance(e, dict)
+        }
+        for e in entries:
+            k = f"{e.get('sku', '')}|{e.get('commenter', '')}|{e.get('question', '')}|{e.get('scheduled_date', '')}"
+            if k in seen_keys:
+                existing = [
+                    e if f"{x.get('sku', '')}|{x.get('commenter', '')}|{x.get('question', '')}|{x.get('scheduled_date', '')}" == k else x
+                    for x in existing
+                ]
+            else:
+                existing.insert(0, e)
+                seen_keys.add(k)
+        REPLY_TASKS_REGISTRY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        REPLY_TASKS_REGISTRY_FILE.write_text(
+            json.dumps(existing[:300], ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
+def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
+    """Assign extracted TikTok comment-reply tasks onto OMNI 5 (`reply_fallback`) slots across consecutive days."""
+    plan = dict(payload.get("plan") or {})
+    days = plan.get("days") or []
+    if not days:
+        raise ValueError("ยังไม่มีแผนรายเดือน กรุณาสร้างตารางในแท็บที่ 1 ก่อนครับ")
+
+    raw_comments = payload.get("comments") or []
+    comments = [
+        {
+            "commenter": normalize_thai_text(str(c.get("commenter") or "ลูกค้า")).strip()[:40] or "ลูกค้า",
+            "question": normalize_thai_text(str(c.get("question") or "")).strip()[:160],
+            "comment_date": normalize_thai_text(str(c.get("comment_date") or "")).strip()[:30],
+            "source_cover_hint": normalize_thai_text(str(c.get("source_cover_hint") or "")).strip()[:80],
+            "source_video_url": str(c.get("source_video_url") or payload.get("source_video_url") or "").strip(),
+        }
+        for c in raw_comments
+        if isinstance(c, dict) and str(c.get("question") or "").strip()
+    ]
+    if not comments:
+        raise ValueError("กรุณาเลือกหรือเพิ่มอย่างน้อย 1 คำถามคอมเมนต์ก่อนวางลงตารางครับ")
+
+    raw_sku = str(payload.get("sku_or_link") or "").strip()
+    cat_list = plan.get("catalog") or []
+    sku_clean = extract_clean_sku(raw_sku)
+    existing_prod = next((p for p in cat_list if sku_clean and extract_clean_sku(p.get("sku")) == sku_clean), None)
+
+    resolved: dict[str, Any] = {}
+    if existing_prod:
+        resolved = dict(existing_prod)
+        sku = extract_clean_sku(existing_prod.get("sku"))
+    else:
+        unwrapped = unwrap_tiktok_link_or_sku(raw_sku)
+        sku = extract_clean_sku(unwrapped.get("sku") or raw_sku)
+        if not sku:
+            raise ValueError("กรุณาเลือกสินค้าจากตาราง หรือระบุรหัสสินค้า 19 หลัก / ลิงก์ TikTok Shop ที่ถูกต้องครับ")
+        resolved = resolve_product_metadata(
+            {
+                "sku": sku,
+                "name": normalize_thai_text(payload.get("name") or unwrapped.get("og_title") or ""),
+                "image": unwrapped.get("og_image", ""),
+                "link": unwrapped.get("resolved_url", ""),
+            },
+            use_remote_api=True,
+        )
+
+    final_name = normalize_thai_text(payload.get("name") or resolved.get("name") or "").strip()
+    if not final_name:
+        raise ValueError("ไม่พบชื่อสินค้า กรุณาพิมพ์ชื่อสินค้าเต็มก่อนกดแทรกครับ")
+
+    images_b64 = payload.get("images_base64") or []
+    final_image = str(resolved.get("image") or "")
+    if images_b64:
+        try:
+            final_image = save_uploaded_sample_image(sku, str(images_b64[0]))
+        except Exception:
+            pass
+
+    link_url = str(resolved.get("link") or f"https://shop.tiktok.com/view/product/{sku}?region=TH&locale=th-TH")
+    prod_code = str(resolved.get("code") or f"R{sum(1 for p in cat_list if str(p.get('code','')).startswith('R')) + 1:02d}")
+    prod_tier = str(resolved.get("tier") or "winner")
+
+    today_str = dt.date.today().isoformat()
+    start_date = str(payload.get("start_date") or today_str).strip() or today_str
+    overwrite_existing = bool(payload.get("overwrite_existing") or False)
+
+    candidate_slots: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for day in days:
+        if str(day.get("date") or "") < start_date:
+            continue
+        slots = day.get("slots") or []
+        target = next((s for s in slots if s.get("slot_role") == "reply_fallback"), None)
+        if target is None:
+            target = next((s for s in slots if int(s.get("slot_num") or 0) == 5), None)
+        if target is None and slots:
+            target = slots[-1]
+        if not target:
+            continue
+        if target.get("reply_comment") and not overwrite_existing:
+            continue
+        candidate_slots.append((day, target))
+
+    if not candidate_slots:
+        raise ValueError(
+            f"ไม่พบช่อง OMNI 5 ที่ว่างตั้งแต่วันที่ {start_date} เป็นต้นไป (ติ๊ก 'ทับงานตอบเม้นต์เดิม' หรือขยับวันเริ่มใหม่ครับ)"
+        )
+
+    st_obj = STYLE_BY_NUM[12]
+    injected_events: list[dict[str, Any]] = []
+    registry_entries: list[dict[str, Any]] = []
+    skip_registry = bool(payload.get("_skip_registry_write") or False)
+
+    for idx, comment in enumerate(comments):
+        if idx >= len(candidate_slots):
+            break
+        day, sl = candidate_slots[idx]
+        prev_name = str(sl.get("name") or "")
+        prev_code = str(sl.get("code") or "")
+        reply_obj = {
+            "commenter": comment["commenter"],
+            "question": comment["question"],
+            "comment_date": comment["comment_date"],
+            "source_cover_hint": comment["source_cover_hint"],
+            "source_video_url": comment["source_video_url"],
+            "created_at": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        safe_fn = build_reply_video_filename(sku, final_name, reply_obj)
+        cov_txt = f' จากปก "{reply_obj["source_cover_hint"]}"' if reply_obj["source_cover_hint"] else ""
+        dt_txt = f" ({reply_obj['comment_date']})" if reply_obj["comment_date"] else ""
+
+        sl.update({
+            "code": prod_code,
+            "sku": sku,
+            "name": final_name,
+            "image": final_image,
+            "cat": str(resolved.get("cat") or ""),
+            "price": float(resolved.get("price") or 0),
+            "comm": float(resolved.get("comm") or 0),
+            "tier": prod_tier,
+            "starred": True,
+            "style_num": 12,
+            "style_name": "12. ตอบกลับคอมเมนต์ลูกค้าตรงคำถาม",
+            "style_chip_match": st_obj["chip_match"],
+            "angle_code": "",
+            "angle_label": "",
+            "angle_persona": "",
+            "angle_behavior": "",
+            "angle_objection": "",
+            "angle_hook": "",
+            "angle_visual": "",
+            "angle_brief": "",
+            "reply_comment": reply_obj,
+            "urgent_badge": f'💬 ตอบคุณ {reply_obj["commenter"]}: "{reply_obj["question"]}"',
+            "fallback_note": f"💬 งานตอบเม้นต์{cov_txt}{dt_txt} — บอทจะแปลง 1080p60 ส่งเข้า Telegram แทนการตั้งเวลา",
+            "brief_note": f'ตอบคอมเมนต์คุณ {reply_obj["commenter"]}: "{reply_obj["question"]}"',
+            "link": link_url,
+            "safe_filename": safe_fn,
+            "reason": f"แทรกงานตอบคอมเมนต์ลง OMNI 5 แทน {prev_code}",
+        })
+        injected_events.append({
+            "clip_index": idx + 1,
+            "date": day.get("date"),
+            "date_thai": day.get("date_thai"),
+            "slot_label": sl.get("slot_label"),
+            "commenter": reply_obj["commenter"],
+            "question": reply_obj["question"],
+            "source_cover_hint": reply_obj["source_cover_hint"],
+            "replaced_code": prev_code,
+            "replaced_name": prev_name[:60],
+            "safe_filename": safe_fn,
+        })
+        registry_entries.append({
+            "safe_filename": safe_fn,
+            "sku": sku,
+            "product_name": final_name,
+            "commenter": reply_obj["commenter"],
+            "question": reply_obj["question"],
+            "comment_date": reply_obj["comment_date"],
+            "source_cover_hint": reply_obj["source_cover_hint"],
+            "source_video_url": reply_obj["source_video_url"],
+            "scheduled_date": day.get("date"),
+            "created_at": reply_obj["created_at"],
+        })
+
+    if not skip_registry:
+        _sync_reply_tasks_registry(registry_entries)
+
+    plan["catalog"] = cat_list
+    plan["updated_at"] = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    plan = recompute_plan_counts(plan)
+    plan["ok"] = True
+    plan["injected_events"] = injected_events
+    plan["unplaced_count"] = max(0, len(comments) - len(injected_events))
+    return plan
+
+
 def _pick_style_simple(role: str, preferred: list[int], used_today: set[int]) -> dict[str, Any]:
     """Pick a style for a single re-assigned slot: angle preference first, avoid styles already used that day."""
     if role == "hardsell":
@@ -3341,7 +3578,7 @@ def _repair_future_omni5(plan: dict[str, Any], after_date: str) -> int:
         if not day:
             continue
         sl = next((s for s in day.get("slots") or [] if s.get("slot_num") == v.get("slot_num")), None)
-        if not sl:
+        if not sl or sl.get("reply_comment"):
             continue
         main_today = {s.get("sku") for s in day.get("slots") or [] if s.get("slot_role") != "reply_fallback"}
         cands = [
@@ -3936,6 +4173,9 @@ class PlannerHTTPHandler(http.server.BaseHTTPRequestHandler):
                 return
             if path == "/api/inject-free-sample":
                 self._send_json(inject_free_sample_into_plan(body))
+                return
+            if path == "/api/inject-comment-replies":
+                self._send_json(inject_comment_replies_into_plan(body))
                 return
             if path == "/api/weekly-review":
                 self._send_json(weekly_review_plan(body))

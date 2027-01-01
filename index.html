@@ -3133,6 +3133,13 @@ ${itemCountLockNote}`
 - โทนเสียง: คนรู้จริง น่าเชื่อถือ กระชับชัดเจน (zero pushy sales tone)
 ${itemCountLockNote}`
           : '');
+      const replyCommentRule = (activeReplyComment && activeReplyComment.question)
+        ? `\n💬 กฎพิเศษงานตอบคอมเมนต์ลูกค้า (OMNI 5 Reply Comment — สำคัญมาก!):
+- คำถามจริงจากลูกค้าที่ต้องตอบในคลิปนี้: "${activeReplyComment.question}"${activeReplyComment.source_cover_hint ? ` (จากคลิปเดิมปก "${activeReplyComment.source_cover_hint}")` : ''}
+- วินาทีที่ 0.0 ต้องเปิดด้วยการตอบคำถามนี้ทันทีแบบเป็นกันเอง เช่น "มีพี่ถามเข้ามาว่า ${activeReplyComment.question} เดี๋ยวเช็ก/วัด/กางให้ดูสดๆ เลย!" (ห้ามอ่านชื่อแอคเคานต์แปลกๆ ของลูกค้าออกเสียง!)
+- ถ้าคำถามเกี่ยวกับราคา **ห้ามพูดตัวเลขราคาเป๊ะๆ หรือคำว่าหลักสิบเด็ดขาด!** ต้องใช้เพดานราคาปลอดภัย ("...ร้อยมีทอน" / "งบไม่ถึง...") และบอกให้เช็กเรทล่าสุดในตะกร้าเหลืองซ้ายล่าง
+- ภาพในข้อ 3.1 และ 3 ต้องลงมือพิสูจน์คำตอบของคำถามนี้ให้เห็นจะๆ หน้ากล้อง (และยังคงกฎ ZERO on-screen text / ZERO comment bubble sticker ในวิดีโอ AI!)`
+        : '';
       const povThaiHomeRule = isStyle17Roadside
         ? `\n🛣️ กฎพิเศษแนว 17 (2-Step Roadside Outdoor Hands-Only POV):
 - ฉากหลังต้องเป็น "ริมถนนไทย ลานจอดรถกลางแจ้ง หรือหน้าบ้านติดถนน" แสงแดดธรรมชาติ มีต้นไม้/รถจอดเบลอๆ ด้านหลังสมจริง (**ห้ามฉากห้องครัว ห้องน้ำ ห้องนอน สตูดิโอ หรือบ้านหรูเด็ดขาด!**)
@@ -3189,7 +3196,7 @@ ${itemCountLockNote}
       });
 
       userPromptParts.push({
-        text: `กรุณาวิเคราะห์ข้อมูลจากภาพสินค้าที่แนบมานี้ ${infoText ? `(ข้อมูลเพิ่มเติมจากผู้ใช้: ${infoText})` : ''}\n${styleInstruction}\n${livelyInstruction}${planAngleInstruction}${povThaiHomeRule}${utilityExpertRule}${audioModeRule}\nจำกฎเหล็ก:\n0) ต้องถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำครบทุกตัวอักษรใส่ใน exact_product_name_from_image (ส่วนในบทพูด ปก แคปชั่น ตะกร้า ห้ามมีคำว่า ปวดหลัง/แก้ปวดหลัง/ไม่ปวดหลัง/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% เด็ดขาด)\n1) ${isMusicSilentMode ? 'โหมด [music]: ห้ามแต่งบทพูดใน Video Prompt ให้เน้นช็อตใช้งานจริงด้วยมือล้วน 6–8 วิ วนลูปสวยๆ!' : 'ห้ามเปิดบทพูดด้วยคำว่า "เบื่อไหม...", "ใครเคย...", "ทุกคน วันนี้..." และห้ามพูดคำว่า "จะรอดหรือร่วง" เด็ดขาด! รอบนี้ต้องเปิดใน 1.5 วิแรกตามสูตรฮุคประจำรอบคือ -> ' + hookArchetype + ' <- และต้องใส่อินเนอร์เสียงพูดภาษาอังกฤษแบบเร้าใจมีชีวิตชีวาใน Video Prompt (ห้ามใช้คำว่า speaking warmly)'}\n2) คุม Lip-Sync vs Hands-Only: ${isMusicSilentMode ? 'ต้องเป็น hands-only / POV framing ไม่เห็นหน้าคนเด็ดขาด!' : 'ถ้าเห็นหน้าคนต้องระบุให้ปากขยับพูดภาษาไทยเป๊ะตามบท (accurate Thai lip-sync, never silent smiling face); ถ้าใช้เสียงบรรยายนอกจอให้ถ่ายเฉพาะมือกับสินค้า (hands-only below-chin framing)'}\n3) ห้ามพูดคำว่า "ราคาหลักสิบ" ให้ปัดเป็นเพดานราคาปลอดภัย (เช่น 79 บาท -> "งบไม่ถึงร้อย / แบงก์ร้อยมีทอน", 2XX บาท -> "สามร้อยมีทอน") และถ้าพูด % ส่วนลด ต้องปัดลงให้ต่ำกว่าในภาพและลงท้ายด้วย 0 หรือ 5 เท่านั้น (เช่น 78% -> 75%)\n4) ห้ามมีข้อความขึ้นในคลิปและใน Storyboard และต้องใส่ "no background music" ใน Negatives ของ Gemini Omni Video Prompt (ฟิลด์ kling_master_prompt) พร้อมใส่บล็อก [Living Background & Natural Life Detail] และห้ามใช้ไวยากรณ์ Kling อย่าง <<<image_1>>> หรือ ++\n5) ชุดแฮชแท็กต้องมี 5 แบบ แบบละ 5 แฮชแท็กเป๊ะๆ`
+        text: `กรุณาวิเคราะห์ข้อมูลจากภาพสินค้าที่แนบมานี้ ${infoText ? `(ข้อมูลเพิ่มเติมจากผู้ใช้: ${infoText})` : ''}\n${styleInstruction}\n${livelyInstruction}${planAngleInstruction}${povThaiHomeRule}${utilityExpertRule}${replyCommentRule}${audioModeRule}\nจำกฎเหล็ก:\n0) ต้องถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำครบทุกตัวอักษรใส่ใน exact_product_name_from_image (ส่วนในบทพูด ปก แคปชั่น ตะกร้า ห้ามมีคำว่า ปวดหลัง/แก้ปวดหลัง/ไม่ปวดหลัง/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% เด็ดขาด)\n1) ${isMusicSilentMode ? 'โหมด [music]: ห้ามแต่งบทพูดใน Video Prompt ให้เน้นช็อตใช้งานจริงด้วยมือล้วน 6–8 วิ วนลูปสวยๆ!' : 'ห้ามเปิดบทพูดด้วยคำว่า "เบื่อไหม...", "ใครเคย...", "ทุกคน วันนี้..." และห้ามพูดคำว่า "จะรอดหรือร่วง" เด็ดขาด! รอบนี้ต้องเปิดใน 1.5 วิแรกตามสูตรฮุคประจำรอบคือ -> ' + hookArchetype + ' <- และต้องใส่อินเนอร์เสียงพูดภาษาอังกฤษแบบเร้าใจมีชีวิตชีวาใน Video Prompt (ห้ามใช้คำว่า speaking warmly)'}\n2) คุม Lip-Sync vs Hands-Only: ${isMusicSilentMode ? 'ต้องเป็น hands-only / POV framing ไม่เห็นหน้าคนเด็ดขาด!' : 'ถ้าเห็นหน้าคนต้องระบุให้ปากขยับพูดภาษาไทยเป๊ะตามบท (accurate Thai lip-sync, never silent smiling face); ถ้าใช้เสียงบรรยายนอกจอให้ถ่ายเฉพาะมือกับสินค้า (hands-only below-chin framing)'}\n3) ห้ามพูดคำว่า "ราคาหลักสิบ" ให้ปัดเป็นเพดานราคาปลอดภัย (เช่น 79 บาท -> "งบไม่ถึงร้อย / แบงก์ร้อยมีทอน", 2XX บาท -> "สามร้อยมีทอน") และถ้าพูด % ส่วนลด ต้องปัดลงให้ต่ำกว่าในภาพและลงท้ายด้วย 0 หรือ 5 เท่านั้น (เช่น 78% -> 75%)\n4) ห้ามมีข้อความขึ้นในคลิปและใน Storyboard และต้องใส่ "no background music" ใน Negatives ของ Gemini Omni Video Prompt (ฟิลด์ kling_master_prompt) พร้อมใส่บล็อก [Living Background & Natural Life Detail] และห้ามใช้ไวยากรณ์ Kling อย่าง <<<image_1>>> หรือ ++\n5) ชุดแฮชแท็กต้องมี 5 แบบ แบบละ 5 แฮชแท็กเป๊ะๆ`
       });
 
       const modelsToTry = getModelQueue();
@@ -3933,11 +3940,21 @@ ${itemCountLockNote}
 
     function buildSafeVideoFilename(sku, fullName, angleCode = '', forceMusic = null) {
       const cleanSku = extractCleanSku(sku);
-      let cleanName = sanitizeFilenamePart(
-        String(fullName || '')
-          .replace(/\s*\[(?:tiktok_)?music\]|\s*\[ใส่เพลง(?:ตต|tiktok)?\]/gi, ' ')
-          .replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, ' ')
-      );
+      let rawName = String(fullName || '')
+        .replace(/^\s*ตอบเม้น[_\-\s]*/i, '')
+        .replace(/\s*\[R=[^\]]*\]/gi, ' ')
+        .replace(/\s*\[(?:tiktok_)?music\]|\s*\[ใส่เพลง(?:ตต|tiktok)?\]/gi, ' ')
+        .replace(/\s*\[(?:มุม\s*)?A[1-3]\]/gi, ' ');
+      let cleanName = sanitizeFilenamePart(rawName);
+      if (activeReplyComment && activeReplyComment.question) {
+        const shortName = cleanName.slice(0, 70).trim() || 'สินค้า_TikTok';
+        const cUser = sanitizeReplyTagField(activeReplyComment.commenter || 'ลูกค้า', 20);
+        const cQ = sanitizeReplyTagField(activeReplyComment.question || '', 38);
+        const cCov = sanitizeReplyTagField(activeReplyComment.source_cover_hint || '', 24);
+        const cDate = sanitizeReplyTagField(activeReplyComment.comment_date || '', 14);
+        const tag = `[R=${cUser}~${cQ}~${cCov}~${cDate}]`;
+        return cleanSku ? `${cleanSku}__ตอบเม้น_${shortName} ${tag}` : `ตอบเม้น_${shortName} ${tag}`;
+      }
       const code = String(angleCode || '').trim().toUpperCase();
       if (/^A[1-3]$/.test(code)) cleanName = `${cleanName} [${code}]`;
       const useMusic = forceMusic === null ? (selectedAudioMode === 'music') : Boolean(forceMusic);
@@ -3945,15 +3962,60 @@ ${itemCountLockNote}
       return cleanSku ? `${cleanSku}__${cleanName}` : cleanName;
     }
 
+    function sanitizeReplyTagField(val, maxLen = 32) {
+      return String(val || '')
+        .replace(/[\[\]~<>:"/\\|?*\x00-\x1f]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen)
+        .trim();
+    }
+
     // Marketing angle carried from the monthly plan slot (A1/A2/A3) — tags the Drive filename for sales attribution
     var activePlanAngle = null;
     var activePlanSlotRef = null;
+    var activeReplyComment = null;
 
     function clearActivePlanAngle() {
       activePlanAngle = null;
       activePlanSlotRef = null;
+      activeReplyComment = null;
       const box = document.getElementById('planAngleBanner');
       if (box) box.style.display = 'none';
+      const rBox = document.getElementById('planReplyBanner');
+      if (rBox) rBox.style.display = 'none';
+    }
+
+    function renderPlanReplyBanner() {
+      let box = document.getElementById('planReplyBanner');
+      const anchor = document.getElementById('liveFilenameBanner');
+      if (!box && anchor && anchor.parentNode) {
+        box = document.createElement('div');
+        box.id = 'planReplyBanner';
+        box.className = 'filename-ready-box';
+        box.style.borderColor = 'rgba(37,244,238,0.65)';
+        box.style.background = 'rgba(37,244,238,0.08)';
+        anchor.parentNode.insertBefore(box, anchor);
+      }
+      if (!box) return;
+      if (!activeReplyComment || !activeReplyComment.question) {
+        box.style.display = 'none';
+        return;
+      }
+      const rc = activeReplyComment;
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div style="font-size:14.5px; font-weight:800; color:var(--accent-2); margin-bottom:6px;">
+          💬 โหมดงานตอบคอมเมนต์ลูกค้า (แทนช่อง OMNI 5 — บอทจะส่งคลิปพร้อมการ์ดพิกัดเข้า Telegram เจ้าของช่อง)
+        </div>
+        <div style="font-size:13.2px; line-height:1.65;">
+          <b>👤 คนเม้นต์:</b> ${escapeHtml(rc.commenter || 'ลูกค้า')} ${rc.comment_date ? `(${escapeHtml(rc.comment_date)})` : ''}<br>
+          <b>❓ คำถามที่ต้องตอบในคลิป:</b> &quot;${escapeHtml(rc.question)}&quot;<br>
+          ${rc.source_cover_hint ? `<b>🎬 ปกคลิปต้นทาง:</b> ${escapeHtml(rc.source_cover_hint)}<br>` : ''}
+        </div>
+        <div style="font-size:11.8px; color:var(--gold); margin-top:6px; font-weight:700;">
+          ⚠️ เจนคลิปแบบปกติไร้ตัวหนังสือเหมือนเดิม — ห้ามพิมพ์ข้อความแปะในคลิป (เจ้าของช่องจะเอาไปกด Reply แท้ใต้เม้นต์เอง) · ห้ามลบป้าย [R=...] ในชื่อไฟล์!
+        </div>`;
     }
 
     function renderPlanAngleBanner() {
@@ -4303,7 +4365,7 @@ ${itemCountLockNote}
 
     function selectStyleChipByNumber(styleNum) {
       const num = parseInt(styleNum, 10);
-      if (!num || num < 1 || num > 18) return;
+      if (!num || num < 1 || num > 20) return;
       const targetPrefix = `${num}. `;
       const chips = Array.from(document.querySelectorAll('#styleChips .chip'));
       const matched = chips.find(c => (c.getAttribute('data-val') || '').startsWith(targetPrefix));
@@ -4355,7 +4417,8 @@ ${itemCountLockNote}
 
       selectedKalodataProduct = { sku: sl.sku, name: sl.name, image: sl.image };
       activePlanSlotRef = { date: dateStr, slotNum: Number(slotNum) };
-      activePlanAngle = sl.angle_code ? {
+      activeReplyComment = (sl.reply_comment && sl.reply_comment.question) ? { ...sl.reply_comment } : null;
+      activePlanAngle = (!activeReplyComment && sl.angle_code) ? {
         code: sl.angle_code,
         label: sl.angle_label || '',
         persona: sl.angle_persona || '',
@@ -4365,6 +4428,7 @@ ${itemCountLockNote}
         visual: sl.angle_visual || ''
       } : null;
       renderPlanAngleBanner();
+      renderPlanReplyBanner();
       const origHtml = btn ? btn.innerHTML : '';
       if (btn) {
         btn.disabled = true;
@@ -4387,18 +4451,29 @@ ${itemCountLockNote}
           if (sl.angle_visual) extraLines.push(`ช็อตเปิด 2 วินาทีแรก: ${sl.angle_visual}`);
           if (sl.angle_hook) extraLines.push(`ฮุคเปิดที่วางไว้: "${sl.angle_hook}"`);
         }
+        if (activeReplyComment) {
+          extraLines.push(`งานตอบคอมเมนต์ลูกค้า (OMNI 5 Reply): คนเม้นต์="${activeReplyComment.commenter || 'ลูกค้า'}" | คำถาม="${activeReplyComment.question}"`);
+          if (activeReplyComment.source_cover_hint) extraLines.push(`ปกคลิปต้นทาง: "${activeReplyComment.source_cover_hint}"`);
+        }
         if (sl.brief_note) extraLines.push(`คำสั่งพิเศษ: ${sl.brief_note}`);
         infoEl.value = extraLines.join('\n');
       }
 
-      // 2. Auto-select scheduled Style Chip (1..18) & sync [music] audio mode
-      selectStyleChipByNumber(sl.style_num);
-      const slotHasMusic = Number(sl.style_num) === 17 || /\[(?:tiktok_)?music\]|\[ใส่เพลง/i.test(String(sl.safe_filename || ''));
-      selectAudioMode(slotHasMusic ? 'music' : 'voice', true);
+      // 2. Auto-select scheduled Style Chip (1..20) & sync [music] audio mode (Reply comments always force Style 12 + voice)
+      if (activeReplyComment) {
+        selectStyleChipByNumber(12);
+        selectAudioMode('voice', true);
+      } else {
+        selectStyleChipByNumber(sl.style_num);
+        const slotHasMusic = Number(sl.style_num) === 17 || /\[(?:tiktok_)?music\]|\[ใส่เพลง/i.test(String(sl.safe_filename || ''));
+        selectAudioMode(slotHasMusic ? 'music' : 'voice', true);
+      }
       updateLiveFilenamePreview();
 
       // 3. Copy safe Drive filename immediately
-      const fname = sl.safe_filename || buildSafeVideoFilename(sl.sku, sl.name, sl.angle_code, slotHasMusic);
+      const fname = activeReplyComment
+        ? (sl.safe_filename || buildSafeVideoFilename(sl.sku, sl.name, '', false))
+        : (sl.safe_filename || buildSafeVideoFilename(sl.sku, sl.name, sl.angle_code, Number(sl.style_num) === 17 || /\[(?:tiktok_)?music\]|\[ใส่เพลง/i.test(String(sl.safe_filename || ''))));
       copyToClipboard(fname);
 
       // 4. Load product image (relative ./plan_assets/... or TikTok CDN CORS) into Studio
@@ -4432,6 +4507,7 @@ ${itemCountLockNote}
     function renderPlanSlotCard(day, sl) {
       const doneKey = `${day.date}__${sl.slot_num}`;
       const isDone = Boolean(planDoneMap[doneKey]);
+      const hasReply = Boolean(sl.reply_comment && sl.reply_comment.question);
       const cardCls = [
         'plan-slot-card',
         sl.tier === 'free_sample' ? 'tier-free_sample' : `role-${sl.slot_role || 'ugc'}`,
@@ -4439,11 +4515,13 @@ ${itemCountLockNote}
       ].filter(Boolean).join(' ');
 
       const productUrl = sl.link || (sl.sku ? `https://shop.tiktok.com/view/product/${sl.sku}?region=TH&locale=th-TH` : '#');
-      const tierTag = sl.tier === 'free_sample'
-        ? `<span class="plan-tag" style="color:var(--accent); border-color:rgba(254,44,85,0.6);">🚨 ตัวอย่างฟรีด่วน</span>`
-        : (sl.tier === 'new_star'
-          ? `<span class="plan-tag" style="color:var(--gold); border-color:rgba(245,158,11,0.5);">🌟 ใหม่น่าลอง</span>`
-          : `<span class="plan-tag" style="color:var(--green); border-color:rgba(16,185,129,0.45);">⭐ ขายดีช่องเรา</span>`);
+      const tierTag = hasReply
+        ? `<span class="plan-tag" style="color:var(--accent-2); border-color:rgba(37,244,238,0.65); background:rgba(37,244,238,0.12);">💬 งานตอบเม้นต์</span>`
+        : (sl.tier === 'free_sample'
+          ? `<span class="plan-tag" style="color:var(--accent); border-color:rgba(254,44,85,0.6);">🚨 ตัวอย่างฟรีด่วน</span>`
+          : (sl.tier === 'new_star'
+            ? `<span class="plan-tag" style="color:var(--gold); border-color:rgba(245,158,11,0.5);">🌟 ใหม่น่าลอง</span>`
+            : `<span class="plan-tag" style="color:var(--green); border-color:rgba(16,185,129,0.45);">⭐ ขายดีช่องเรา</span>`));
 
       const imgHtml = sl.image
         ? `<a href="${escapeHtml(productUrl)}" target="_blank" rel="noopener" title="คลิกเปิดหน้าสินค้าจริงบน TikTok (SKU ${escapeHtml(sl.sku)})">
@@ -4482,11 +4560,17 @@ ${itemCountLockNote}
             ${sl.brief_note ? `<div style="font-size:11.3px; color:var(--gold); margin-top:2px;">📝 ${escapeHtml(sl.brief_note)}</div>` : ''}
           </div>
 
-          ${sl.slot_role === 'reply_fallback' ? `
+          ${hasReply ? `
+            <div style="background:rgba(37,244,238,0.11); border:1px solid rgba(37,244,238,0.55); border-radius:8px; padding:7px 9px; font-size:11.8px; line-height:1.45;">
+              <div style="font-weight:800; color:var(--accent-2);">💬 ตอบคุณ ${escapeHtml(sl.reply_comment.commenter || 'ลูกค้า')}:</div>
+              <div style="font-weight:700; color:var(--text);">&quot;${escapeHtml(sl.reply_comment.question)}&quot;</div>
+              ${sl.reply_comment.source_cover_hint ? `<div style="font-size:10.8px; color:var(--muted);">ปกคลิปเดิม: ${escapeHtml(sl.reply_comment.source_cover_hint)}</div>` : ''}
+            </div>
+          ` : (sl.slot_role === 'reply_fallback' ? `
             <div style="font-size:11.2px; font-weight:700; color:var(--gold); line-height:1.35;">
               💬 ${escapeHtml(sl.fallback_note || 'ตอบคอมเมนต์แทนได้: ถ้ามีเม้นต์ทำตอบเม้นต์ · ไม่มีทำสินค้าสำรองนี้')}
             </div>
-          ` : ''}
+          ` : '')}
 
           ${sl.urgent_badge ? `
             <div style="font-size:11.5px; font-weight:800; color:var(--accent); line-height:1.35;">
@@ -4519,32 +4603,51 @@ ${itemCountLockNote}
       const tomorrowIso = getLocalIsoDate(1);
       const q = (document.getElementById('planSearchFilter')?.value || '').trim().toLowerCase();
 
-      // Urgent Free Sample banner for any upcoming uncompleted Free Sample slots
+      // Urgent Free Sample + Assigned Comment-Reply banner for upcoming uncompleted slots
       const urgentSlots = [];
+      const replySlots = [];
       for (const d of days) {
         if (d.date < todayIso && days.some(x => x.date >= todayIso)) continue;
         for (const sl of (d.slots || [])) {
-          if (sl.tier === 'free_sample' && !planDoneMap[`${d.date}__${sl.slot_num}`]) {
-            urgentSlots.push({ day: d, sl });
+          if (!planDoneMap[`${d.date}__${sl.slot_num}`]) {
+            if (sl.tier === 'free_sample') urgentSlots.push({ day: d, sl });
+            if (sl.reply_comment && sl.reply_comment.question) replySlots.push({ day: d, sl });
           }
         }
       }
       if (urgentBanner) {
-        if (urgentSlots.length > 0) {
+        if (urgentSlots.length > 0 || replySlots.length > 0) {
           urgentBanner.style.display = 'block';
-          urgentBanner.innerHTML = `
-            <div style="font-weight:800; color:var(--accent); font-size:14.5px; margin-bottom:8px;">
-              🚨 งานด่วนกลางเดือน: มีคิว "สินค้ารีวิวฟรี" รอทำ ${urgentSlots.length} คลิป (ต้องส่งก่อนกำหนด & ห้ามผิดร้านเด็ดขาด!)
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              ${urgentSlots.map(({ day, sl }) => `
-                <button type="button" class="btn-copy" onclick="usePlanSlotInStudio('${escapeHtml(day.date)}', ${Number(sl.slot_num)}, this)"
-                  style="border-color:rgba(254,44,85,0.65); background:var(--card);">
-                  🎁 ${escapeHtml(day.date_thai)} (${escapeHtml(sl.slot_label)}): <b>${escapeHtml(sl.name.slice(0, 26))}...</b> ⚡ ทำเลย
-                </button>
-              `).join('')}
-            </div>
-          `;
+          let bannerHtml = '';
+          if (urgentSlots.length > 0) {
+            bannerHtml += `
+              <div style="font-weight:800; color:var(--accent); font-size:14.5px; margin-bottom:8px;">
+                🚨 งานด่วนกลางเดือน: มีคิว &quot;สินค้ารีวิวฟรี&quot; รอทำ ${urgentSlots.length} คลิป (ต้องส่งก่อนกำหนด &amp; ห้ามผิดร้านเด็ดขาด!)
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; ${replySlots.length > 0 ? 'margin-bottom:10px;' : ''}">
+                ${urgentSlots.map(({ day, sl }) => `
+                  <button type="button" class="btn-copy" onclick="usePlanSlotInStudio('${escapeHtml(day.date)}', ${Number(sl.slot_num)}, this)"
+                    style="border-color:rgba(254,44,85,0.65); background:var(--card);">
+                    🎁 ${escapeHtml(day.date_thai)} (${escapeHtml(sl.slot_label)}): <b>${escapeHtml(sl.name.slice(0, 26))}...</b> ⚡ ทำเลย
+                  </button>
+                `).join('')}
+              </div>`;
+          }
+          if (replySlots.length > 0) {
+            bannerHtml += `
+              <div style="font-weight:800; color:var(--accent-2); font-size:14.5px; margin-bottom:8px;">
+                💬 งานตอบคอมเมนต์ลูกค้า (ช่อง OMNI 5) รอทำ ${replySlots.length} คลิป — กดทำได้เลย!
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                ${replySlots.map(({ day, sl }) => `
+                  <button type="button" class="btn-copy" onclick="usePlanSlotInStudio('${escapeHtml(day.date)}', ${Number(sl.slot_num)}, this)"
+                    style="border-color:rgba(37,244,238,0.65); background:var(--card);">
+                    💬 ${escapeHtml(day.date_thai)} (${escapeHtml(sl.slot_label)}): ตอบ &quot;${escapeHtml(String(sl.reply_comment.question || '').slice(0, 26))}&quot; ⚡ ทำเลย
+                  </button>
+                `).join('')}
+              </div>`;
+          }
+          urgentBanner.innerHTML = bannerHtml;
         } else {
           urgentBanner.style.display = 'none';
         }

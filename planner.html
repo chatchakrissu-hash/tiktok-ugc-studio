@@ -606,12 +606,16 @@
         <span>🎁 2. แทรกสินค้ารีวิวฟรีกลางเดือน (ด่วน 3 คลิป)</span>
         <small>แทรกลงช่องหลักภายในเดดไลน์ ไม่ลง OMNI 5 · สลับเฉพาะตัวท็อปโควตาเยอะ</small>
       </button>
+      <button type="button" class="tab-btn" onclick="switchTab('replycomment', this)">
+        <span>💬 3. แทรกงานตอบเม้นต์ (ลงช่อง OMNI 5)</span>
+        <small>โยนรูปแคปคอมเมนต์ → AI ดึงคำถาม → วางทับ OMNI 5 ให้น้องทำ</small>
+      </button>
       <button type="button" class="tab-btn" onclick="switchTab('schedule', this)">
-        <span>📅 3. ตรวจ & แก้ไขตารางทั้งเดือน (7 Omni)</span>
-        <small>ตรวจตารางรายวัน ยืนยันกฎ OMNI 5 & พุชขึ้นหน้าเว็บให้น้องดูทันที</small>
+        <span>📅 4. ตรวจ &amp; แก้ไขตารางทั้งเดือน (7 Omni)</span>
+        <small>ตรวจตารางรายวัน ยืนยันกฎ OMNI 5 &amp; พุชขึ้นหน้าเว็บให้น้องดูทันที</small>
       </button>
       <button type="button" class="tab-btn" onclick="switchTab('weekly', this)">
-        <span>🔁 4. อัปเดตยอดขายราย 7 วัน (ทุกวันอาทิตย์)</span>
+        <span>🔁 5. อัปเดตยอดขายราย 7 วัน (ทุกวันอาทิตย์)</span>
         <small>ตัดตัวแป้ก เสียบตัวใหม่ ล็อกมุมที่ขายออก — แก้เฉพาะคิววันข้างหน้า</small>
       </button>
     </div>
@@ -842,6 +846,105 @@
       </div>
     </div>
 
+    <!-- TAB 3: COMMENT REPLY INJECTOR (OMNI 5) -->
+    <div id="tab-replycomment" class="tab-panel">
+      <div class="card" style="border-color:rgba(37,244,238,0.5);">
+        <div class="card-title">
+          <span>💬 แทรกงานตอบคอมเมนต์ลูกค้า → วางลงช่อง OMNI 5 อัตโนมัติ</span>
+          <span class="badge" id="activePlanBadgeForReply">กำลังตรวจแผนปัจจุบัน...</span>
+        </div>
+        <p style="font-size:13.2px; color:var(--muted); margin-bottom:14px;">
+          ✅ 1) โยนรูปแคปคอมเมนต์ TikTok (เช่นหน้าแจ้งเตือนที่มีชื่อคนเม้นต์ คำถาม วันที่ ปกคลิปเดิม) → AI คัดเฉพาะคำถามซื้อจริงมาให้ติ๊กเลือก<br>
+          ✅ 2) ผูกกับสินค้าในตาราง → ระบบวางทับช่อง <b>OMNI 5</b> วันละ 1 เม้นต์ (น้องกด <b>⚡ โหลดเข้า Studio</b> ปุ่มเดียวจบ)<br>
+          ✅ 3) พอน้องทำคลิปผ่าน QA ส่งขึ้น Drive → คอมแปลง 1080p60 + <b>ส่งคลิปพร้อมการ์ดพิกัดเข้า Telegram มือถือคุณ</b> (ไม่โยนลง Drafts ไม่ชนคิว 7 ช่วง!)
+        </p>
+
+        <!-- Gemini API Key Bar for screenshot OCR -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:10px 12px; border-radius:12px; background:var(--card-2); border:1px solid var(--border); margin-bottom:14px;">
+          <span style="font-size:12.5px; font-weight:700; color:var(--gold);">🔑 Gemini API Key (ใช้อ่านรูปแคปคอมเมนต์):</span>
+          <input type="password" id="rcGeminiKeyInput" placeholder="วางคีย์ AIza... / AQ... หรือ Magic Link (#key=...) จากหน้า Studio" style="flex:1; min-width:220px;" />
+          <button type="button" class="btn btn-sm btn-green" onclick="saveRcGeminiKey()">💾 บันทึกคีย์</button>
+          <span id="rcKeyStatus" style="font-size:12px; color:var(--muted);"></span>
+        </div>
+
+        <!-- Screenshot upload / drag / paste -->
+        <div style="margin-bottom:14px;">
+          <label class="field-label">📸 ขั้นที่ 1: แนบรูปแคปคอมเมนต์ TikTok (เลือกได้หลายรูป หรือกด Ctrl+V วางรูปแคปจอได้เลย)</label>
+          <input type="file" id="rcScreenshotFiles" accept="image/*" multiple
+            style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;"
+            onchange="handleRcScreenshots(this.files)" />
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:8px;">
+            <label for="rcScreenshotFiles" class="btn" style="cursor:pointer;">📷 เลือกรูปแคปคอมเมนต์</label>
+            <button type="button" class="btn btn-gold" id="btnExtractComments" onclick="extractCommentsFromScreenshots()">🤖 อ่านคอมเมนต์จากรูปแคปด้วย Gemini AI</button>
+            <button type="button" class="btn btn-sm" onclick="addBlankRcCommentRow()">➕ เพิ่มแถวคอมเมนต์เอง</button>
+            <button type="button" class="btn btn-sm" onclick="clearRcScreenshots()">🗑️ ล้างรูป</button>
+          </div>
+          <div id="rcScreenshotPreview" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+          <div id="rcExtractStatus" style="font-size:12.5px; color:var(--accent-2); margin-top:6px;"></div>
+        </div>
+
+        <!-- Extracted comments checklist -->
+        <div id="rcCommentsListWrap" style="margin-bottom:16px;">
+          <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">
+            📋 ขั้นที่ 2: ตรวจสอบ / ติ๊กเลือกคอมเมนต์ที่จะให้น้องทำคลิปตอบ (แก้ไขข้อความได้ทุกช่อง)
+          </div>
+          <div id="rcCommentsRows" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:12.5px; color:var(--muted); padding:10px 12px; border:1px dashed var(--border); border-radius:10px;">
+              ยังไม่มีรายการคอมเมนต์ — แนบรูปแคปแล้วกด &quot;🤖 อ่านคอมเมนต์จากรูปแคปด้วย Gemini AI&quot; หรือกด &quot;➕ เพิ่มแถวคอมเมนต์เอง&quot; ครับ
+            </div>
+          </div>
+        </div>
+
+        <!-- Product binding -->
+        <div style="border-top:1px dashed var(--border); padding-top:14px; margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:10px;">
+            🛒 ขั้นที่ 3: ผูกคู่กับสินค้าที่จะปักตะกร้า &amp; วันเริ่มลงช่อง OMNI 5
+          </div>
+          <div style="margin-bottom:10px;">
+            <label class="field-label">📦 เลือกสินค้าจากคลังในตารางเดือนนี้ (แนะนำ — เร็วสุด ไม่ผิด SKU)</label>
+            <select id="rcCatalogSelect" onchange="onRcCatalogSelect(this.value)">
+              <option value="">-- เลือกสินค้าในตาราง หรือกรอก SKU/ลิงก์ด้านล่าง --</option>
+            </select>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; margin-bottom:10px;">
+            <div>
+              <label class="field-label">🔗 หรือวางรหัสสินค้า 19 หลัก / ลิงก์สินค้า TikTok</label>
+              <input type="text" id="rcSkuOrLink" placeholder="เช่น 1729596200363067636 หรือลิงก์สินค้า" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" class="btn btn-gold" onclick="lookupReplyProductMeta()">🔍 ดึงชื่อ &amp; รูป</button>
+            </div>
+          </div>
+          <div class="config-grid" style="margin-top:0; margin-bottom:10px;">
+            <div style="grid-column: span 2;">
+              <label class="field-label">🏷️ ชื่อสินค้าเต็ม</label>
+              <input type="text" id="rcProdName" placeholder="ระบบจะเติมให้อัตโนมัติเมื่อเลือกจากคลังด้านบน..." />
+            </div>
+            <div>
+              <label class="field-label">📅 เริ่มลงช่อง OMNI 5 ตั้งแต่วันที่</label>
+              <input type="date" id="rcStartDate" />
+            </div>
+            <div>
+              <label class="field-label">🔗 ลิงก์คลิปต้นทาง TikTok (ไม่บังคับ — ส่งเข้า Telegram)</label>
+              <input type="text" id="rcSourceVideoUrl" placeholder="https://www.tiktok.com/@.../video/..." />
+            </div>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; cursor:pointer; color:var(--muted);">
+            <input type="checkbox" id="rcOverwriteExisting" />
+            <span>ทับช่อง OMNI 5 ที่มีงานตอบเม้นต์เดิมอยู่แล้ว (ปกติระบบจะข้ามไปวันว่างถัดไปให้เอง)</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary"
+          style="width:100%; justify-content:center; padding:14px; font-size:16px; background:linear-gradient(135deg,#0891b2,#2563eb);"
+          onclick="injectCommentReplies()">
+          💬 วางงานตอบเม้นต์ที่ติ๊กเลือกลงช่อง OMNI 5 ทันที!
+        </button>
+
+        <div id="rcInjectResultBox" style="display:none; margin-top:16px;" class="alert-box"></div>
+      </div>
+    </div>
+
     <!-- TAB 3: FULL SCHEDULE & PUBLISH -->
     <div id="tab-schedule" class="tab-panel">
       <div class="card">
@@ -1017,7 +1120,7 @@
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       if (btn) btn.classList.add('active');
       else {
-        const idx = { analyze: 0, freesample: 1, schedule: 2, weekly: 3 }[tabKey] ?? 0;
+        const idx = { analyze: 0, freesample: 1, replycomment: 2, schedule: 3, weekly: 4 }[tabKey] ?? 0;
         document.querySelectorAll('.tab-btn')[idx]?.classList.add('active');
       }
       document.getElementById(`tab-${tabKey}`)?.classList.add('active');
@@ -1037,8 +1140,11 @@
       const plus7 = new Date(now.getTime() + 8 * 86400000);
       document.getElementById('fsStartDate').value = fmt(tomorrow);
       document.getElementById('fsDeadlineDate').value = fmt(plus7);
+      const rcDate = document.getElementById('rcStartDate');
+      if (rcDate) rcDate.value = fmt(now);
       const wrd = document.getElementById('weeklyReviewDate');
       if (wrd) wrd.value = fmt(now);
+      initRcGeminiKeyUI();
     }
 
     function updateWeeklyPlanBadge() {
@@ -1103,9 +1209,14 @@
           updateWeeklyPlanBadge();
           const fBadge = document.getElementById('activePlanBadgeForSample');
           if (fBadge) fBadge.textContent = `📌 แผนปัจจุบัน: ${currentPlan.days.length} วัน (${currentPlan.start_date} – ${currentPlan.end_date})`;
+          const rBadge = document.getElementById('activePlanBadgeForReply');
+          if (rBadge) rBadge.textContent = `📌 แผนปัจจุบัน: ${currentPlan.days.length} วัน (${currentPlan.start_date} – ${currentPlan.end_date})`;
+          populateRcCatalogDropdown();
         } else {
           const fBadge = document.getElementById('activePlanBadgeForSample');
           if (fBadge) fBadge.textContent = 'ℹ️ ยังไม่มีแผนรายเดือน — ให้สร้างในแท็บ 1 ก่อนแทรกครับ';
+          const rBadge = document.getElementById('activePlanBadgeForReply');
+          if (rBadge) rBadge.textContent = 'ℹ️ ยังไม่มีแผนรายเดือน — ให้สร้างในแท็บ 1 ก่อนครับ';
         }
       } catch (err) {
         document.getElementById('serverStatusBadge').textContent = '❌ ยังไม่ได้เชื่อมต่อ planner_server.py';
@@ -1132,15 +1243,19 @@
       weeklyDz.addEventListener('drop', e => { if (e.dataTransfer?.files?.length) handleWeeklyFiles(e.dataTransfer.files); });
     }
 
-    // Global paste support for Tab 2 Free Sample real product image
+    // Global paste support for Tab 2 Free Sample & Tab 3 Comment Reply screenshots
     window.addEventListener('paste', e => {
       const tab2Active = document.getElementById('tab-freesample')?.classList.contains('active');
-      if (!tab2Active) return;
+      const tab3Active = document.getElementById('tab-replycomment')?.classList.contains('active');
+      if (!tab2Active && !tab3Active) return;
       const items = e.clipboardData?.items || [];
       for (const it of items) {
         if (it.type && it.type.startsWith('image/')) {
           const file = it.getAsFile();
-          if (file) handleFsImageUpload([file]);
+          if (file) {
+            if (tab3Active) handleRcScreenshots([file]);
+            else handleFsImageUpload([file]);
+          }
           break;
         }
       }
@@ -1641,6 +1756,282 @@
       }
     }
 
+    // Tab 3: Comment Reply Screenshot Extractor & OMNI 5 Injector
+    let rcScreenshots = []; // [{ name, dataUrl, mimeType, base64 }]
+    let rcExtractedComments = []; // [{ checked, commenter, question, comment_date, source_cover_hint, source_video_url, is_actionable_question, note_th }]
+
+    function _extractCleanGeminiKey(raw) {
+      const s = String(raw || '').trim();
+      const m = s.match(/(?:AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z._-]{20,})/);
+      if (m) return m[0];
+      const h = s.indexOf('#');
+      if (h >= 0) {
+        try {
+          const k = new URLSearchParams(s.slice(h + 1)).get('key') || '';
+          if (k) return k.trim();
+        } catch (_) {}
+      }
+      return s.replace(/[^\x21-\x7E]/g, '');
+    }
+
+    function initRcGeminiKeyUI() {
+      const inp = document.getElementById('rcGeminiKeyInput');
+      const st = document.getElementById('rcKeyStatus');
+      const k = _extractCleanGeminiKey(localStorage.getItem('AGY_TIKTOK_STUDIO_GEMINI_KEY') || '');
+      if (inp && k && !inp.value) inp.value = k;
+      if (st) {
+        st.textContent = k ? '✅ พร้อมใช้' : '⚠️ ยังไม่ได้วางคีย์';
+        st.style.color = k ? 'var(--green)' : 'var(--gold)';
+      }
+    }
+
+    function saveRcGeminiKey() {
+      const inp = document.getElementById('rcGeminiKeyInput');
+      const st = document.getElementById('rcKeyStatus');
+      const k = _extractCleanGeminiKey(inp?.value || '');
+      if (!k || k.length < 20) {
+        alert('กรุณาวาง Gemini API Key (AIza... หรือ AQ...) หรือลิงก์ Magic Link เต็มๆ ครับ');
+        return;
+      }
+      localStorage.setItem('AGY_TIKTOK_STUDIO_GEMINI_KEY', k);
+      if (inp) inp.value = k;
+      if (st) { st.textContent = '✅ บันทึกแล้ว'; st.style.color = 'var(--green)'; }
+    }
+
+    function populateRcCatalogDropdown() {
+      const sel = document.getElementById('rcCatalogSelect');
+      if (!sel) return;
+      const curVal = sel.value;
+      const catalog = (currentPlan && Array.isArray(currentPlan.catalog)) ? currentPlan.catalog : [];
+      sel.innerHTML = `<option value="">-- เลือกสินค้าในตาราง (${catalog.length} รายการ) หรือกรอก SKU ด้านล่าง --</option>` +
+        catalog.map(p => `<option value="${escapeHtml(p.sku || '')}">${escapeHtml(p.code || '')} · ${escapeHtml(String(p.name || '').slice(0, 65))} (${escapeHtml(p.sku || '')})</option>`).join('');
+      if (curVal) sel.value = curVal;
+    }
+
+    function onRcCatalogSelect(sku) {
+      if (!sku) return;
+      const p = ((currentPlan && currentPlan.catalog) || []).find(x => String(x.sku) === String(sku));
+      if (!p) return;
+      document.getElementById('rcSkuOrLink').value = p.sku || '';
+      document.getElementById('rcProdName').value = p.name || '';
+    }
+
+    async function lookupReplyProductMeta() {
+      const raw = (document.getElementById('rcSkuOrLink').value || '').trim();
+      if (!raw) { alert('วางลิงก์ TikTok หรือรหัส 19 หลักก่อนครับ'); return; }
+      try {
+        showToast('🔍 กำลังดึงชื่อและรูปสินค้า...', 0);
+        const res = await apiPost('/api/resolve-item', { sku_or_link: raw });
+        const item = res.item || {};
+        if (item.sku) document.getElementById('rcSkuOrLink').value = item.sku;
+        if (item.name) document.getElementById('rcProdName').value = item.name;
+        showToast(item.sku ? `✅ พบ SKU: ${item.sku}` : '⚠️ ยังไม่พบ SKU 19 หลัก');
+      } catch (err) {
+        showToast(`❌ ${err.message}`, 6000);
+      }
+    }
+
+    async function handleRcScreenshots(files) {
+      const list = Array.from(files || []).filter(f => f && (!f.type || f.type.startsWith('image/')));
+      for (const f of list.slice(0, 6 - rcScreenshots.length)) {
+        try {
+          const dataUrl = await fileToBase64(f);
+          const base64 = dataUrl.split(',')[1] || '';
+          const mimeType = f.type || 'image/jpeg';
+          rcScreenshots.push({ name: f.name || 'capture.jpg', dataUrl, mimeType, base64 });
+        } catch (err) {
+          showToast(`❌ อ่านรูปไม่สำเร็จ: ${err.message}`);
+        }
+      }
+      renderRcScreenshotPreviews();
+    }
+
+    function clearRcScreenshots() {
+      rcScreenshots = [];
+      renderRcScreenshotPreviews();
+    }
+
+    function renderRcScreenshotPreviews() {
+      const wrap = document.getElementById('rcScreenshotPreview');
+      if (!wrap) return;
+      wrap.innerHTML = rcScreenshots.map((im, i) => `
+        <div style="position:relative;">
+          <img src="${im.dataUrl}" alt="" style="width:92px; height:122px; object-fit:cover; border-radius:10px; border:1px solid var(--border);" />
+          <button type="button" onclick="rcScreenshots.splice(${i},1);renderRcScreenshotPreviews();"
+            style="position:absolute; top:4px; right:4px; width:22px; height:22px; border-radius:50%; border:none; background:rgba(0,0,0,0.75); color:#fff; cursor:pointer; font-size:11px;">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderRcCommentRows() {
+      const wrap = document.getElementById('rcCommentsRows');
+      if (!wrap) return;
+      if (!rcExtractedComments.length) {
+        wrap.innerHTML = `<div style="font-size:12.5px; color:var(--muted); padding:10px 12px; border:1px dashed var(--border); border-radius:10px;">ยังไม่มีรายการคอมเมนต์</div>`;
+        return;
+      }
+      wrap.innerHTML = rcExtractedComments.map((c, idx) => `
+        <div style="display:grid; grid-template-columns: auto 130px 1.4fr 1fr 110px auto; gap:8px; align-items:center; padding:10px; border-radius:10px; background:var(--card-2); border:1px solid ${c.checked ? 'rgba(37,244,238,0.55)' : 'var(--border)'};">
+          <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="rcExtractedComments[${idx}].checked=this.checked;renderRcCommentRows();" style="width:18px;height:18px;cursor:pointer;" />
+          <input type="text" value="${escapeHtml(c.commenter || '')}" placeholder="ชื่อคนเม้นต์" oninput="rcExtractedComments[${idx}].commenter=this.value;" />
+          <input type="text" value="${escapeHtml(c.question || '')}" placeholder="คำถามคอมเมนต์" oninput="rcExtractedComments[${idx}].question=this.value;" />
+          <input type="text" value="${escapeHtml(c.source_cover_hint || '')}" placeholder="ข้อความปกคลิปเดิม" oninput="rcExtractedComments[${idx}].source_cover_hint=this.value;" />
+          <input type="text" value="${escapeHtml(c.comment_date || '')}" placeholder="วันที่เม้นต์" oninput="rcExtractedComments[${idx}].comment_date=this.value;" />
+          <div style="display:flex; gap:5px; align-items:center;">
+            ${c.is_actionable_question === false ? `<span class="badge" style="color:var(--muted); font-size:10.5px;">ข้ามแนะนำ</span>` : `<span class="badge" style="color:var(--green); border-color:var(--green); font-size:10.5px;">น่าตอบ</span>`}
+            <button type="button" class="btn btn-sm" style="padding:3px 7px;" onclick="rcExtractedComments.splice(${idx},1);renderRcCommentRows();">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addBlankRcCommentRow() {
+      rcExtractedComments.push({
+        checked: true,
+        commenter: '',
+        question: '',
+        comment_date: '',
+        source_cover_hint: '',
+        is_actionable_question: true,
+      });
+      renderRcCommentRows();
+    }
+
+    async function extractCommentsFromScreenshots() {
+      const apiKey = _extractCleanGeminiKey(document.getElementById('rcGeminiKeyInput')?.value || localStorage.getItem('AGY_TIKTOK_STUDIO_GEMINI_KEY') || '');
+      if (!apiKey) {
+        alert('กรุณาวาง Gemini API Key ด้านบนก่อนกดอ่านรูปแคปครับ');
+        return;
+      }
+      if (!rcScreenshots.length) {
+        alert('กรุณาแนบรูปแคปคอมเมนต์อย่างน้อย 1 รูปก่อนครับ');
+        return;
+      }
+      localStorage.setItem('AGY_TIKTOK_STUDIO_GEMINI_KEY', apiKey);
+      const btn = document.getElementById('btnExtractComments');
+      const st = document.getElementById('rcExtractStatus');
+      if (btn) btn.disabled = true;
+      if (st) st.textContent = '⏳ กำลังให้ Gemini AI อ่านรูปแคปคอมเมนต์...';
+
+      const promptText = `อ่านคอมเมนต์ TikTok ทั้งหมดในรูปแคปหน้าจอที่แนบมา แล้วคัดแยกเป็น JSON Object เท่านั้น:
+{
+  "comments": [
+    {
+      "commenter": "ชื่อผู้แสดงความคิดเห็นแบบตรงตัว",
+      "question": "ข้อความคอมเมนต์ตรงตัว",
+      "comment_date": "วันที่ เช่น 20 ธ.ค. 2026",
+      "source_cover_hint": "ข้อความสั้นๆ ที่เห็นบนรูปปกคลิปด้านขวา (ถ้ามี เช่น '5 ฟุตเท่าไหร่?')",
+      "is_actionable_question": true หรือ false (true = เป็นคำถามจริงก่อนตัดสินใจซื้อ เช่น ความหนา/ขนาด/สี/ราคา/วิธีใช้/มีของไหม; false = แค่คำสั้นๆ ไม่ใช่คำถาม เช่น สนใจ, สนใจค่ะ, 97ปค, ตัวเลขลอยๆ, อีโมจิ),
+      "note_th": "เหตุผลสั้นๆ"
+    }
+  ]
+}`;
+
+      const parts = rcScreenshots.map(im => ({ inline_data: { mime_type: im.mimeType, data: im.base64 } }));
+      parts.push({ text: promptText });
+      const models = ['gemini-2.5-flash', 'gemini-3-flash-preview', 'gemini-4-hydrogen', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+      let parsed = null;
+      let lastErr = '';
+      for (const mName of models) {
+        try {
+          if (st) st.textContent = `⏳ กำลังอ่านคอมเมนต์ด้วย ${mName}...`;
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts }],
+              generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            lastErr = data.error?.message || `HTTP ${resp.status}`;
+            continue;
+          }
+          const rawText = (data.candidates?.[0]?.content?.parts || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+          const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          parsed = JSON.parse(cleaned);
+          break;
+        } catch (err) {
+          lastErr = err.message;
+        }
+      }
+      if (btn) btn.disabled = false;
+      if (!parsed || !Array.isArray(parsed.comments)) {
+        if (st) st.textContent = `❌ อ่านรูปไม่สำเร็จ: ${lastErr}`;
+        return;
+      }
+      rcExtractedComments = parsed.comments.map(c => ({
+        checked: Boolean(c.is_actionable_question),
+        commenter: String(c.commenter || '').trim(),
+        question: String(c.question || '').trim(),
+        comment_date: String(c.comment_date || '').trim(),
+        source_cover_hint: String(c.source_cover_hint || '').trim(),
+        is_actionable_question: Boolean(c.is_actionable_question),
+        note_th: String(c.note_th || '').trim(),
+      })).filter(c => c.question);
+      renderRcCommentRows();
+      const qCount = rcExtractedComments.filter(c => c.checked).length;
+      if (st) st.textContent = `✅ อ่านได้ ${rcExtractedComments.length} เม้นต์ (ติ๊กเลือกคำถามน่าตอบให้แล้ว ${qCount} ข้อ — อย่าลืมเลือกสินค้าด้านล่างก่อนกดวางลง OMNI 5!)`;
+    }
+
+    async function injectCommentReplies() {
+      const selected = rcExtractedComments.filter(c => c.checked && String(c.question || '').trim());
+      if (!selected.length) {
+        alert('กรุณาติ๊กเลือกอย่างน้อย 1 คอมเมนต์ที่มีคำถามก่อนครับ');
+        return;
+      }
+      const skuOrLink = (document.getElementById('rcSkuOrLink').value || '').trim();
+      if (!skuOrLink) {
+        alert('กรุณาเลือกสินค้าจากคลัง หรือกรอก SKU 19 หลักก่อนครับ');
+        return;
+      }
+      showToast('💬 กำลังวางงานตอบเม้นต์ลงช่อง OMNI 5...', 0);
+      try {
+        const res = await apiPost('/api/inject-comment-replies', {
+          plan: currentPlan,
+          sku_or_link: skuOrLink,
+          name: document.getElementById('rcProdName').value.trim(),
+          start_date: document.getElementById('rcStartDate').value,
+          source_video_url: document.getElementById('rcSourceVideoUrl').value.trim(),
+          overwrite_existing: Boolean(document.getElementById('rcOverwriteExisting').checked),
+          comments: selected.map(c => ({
+            commenter: c.commenter,
+            question: c.question,
+            comment_date: c.comment_date,
+            source_cover_hint: c.source_cover_hint,
+          })),
+        });
+        currentPlan = res;
+        await apiPost('/api/save-draft', { plan: currentPlan });
+        renderScheduleTab();
+
+        const injected = res.injected_events || [];
+        const box = document.getElementById('rcInjectResultBox');
+        box.style.display = 'block';
+        box.style.borderColor = 'var(--accent-2)';
+        box.style.background = 'rgba(37,244,238,0.09)';
+        box.innerHTML = `
+          <div style="font-weight:800; color:var(--accent-2); font-size:15.5px; margin-bottom:6px;">
+            ✅ วางงานตอบเม้นต์ลงช่อง OMNI 5 สำเร็จ ${injected.length} คลิป${res.unplaced_count ? ` (ค้างอีก ${res.unplaced_count} ข้อ)` : ''}!
+          </div>
+          <ul style="padding-left:20px; font-size:13.3px; line-height:1.7;">
+            ${injected.map(ev => `
+              <li><b>วันที่ ${escapeHtml(ev.date_thai)} (${escapeHtml(ev.slot_label)}):</b> ตอบคุณ <b>${escapeHtml(ev.commenter)}</b> — &quot;${escapeHtml(ev.question)}&quot;
+              ${ev.source_cover_hint ? `<span style="color:var(--muted);"> (ปกเดิม: ${escapeHtml(ev.source_cover_hint)})</span>` : ''}</li>
+            `).join('')}
+          </ul>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-green" onclick="publishToGitHub()">🚀 อัปเดตตารางใหม่ขึ้นเว็บให้น้องเลยตอนนี้ (GitHub Pages)</button>
+            <button type="button" class="btn" onclick="switchTab('schedule')">📅 เปิดดูตารางรวม</button>
+          </div>
+        `;
+        showToast(`✅ วางงานตอบเม้นต์ ${injected.length} คลิปลง OMNI 5 เรียบร้อย!`);
+      } catch (err) {
+        showToast(`❌ ${err.message}`, 7000);
+      }
+    }
+
     // Tab 3: Schedule Matrix & Product Summary Rendering
     function renderScheduleTab() {
       if (!currentPlan || !Array.isArray(currentPlan.days) || !currentPlan.days.length) {
@@ -1651,6 +2042,7 @@
       }
 
       const sm = currentPlan.summary || {};
+      populateRcCatalogDropdown();
       document.getElementById('scheduleTitleHeader').textContent = currentPlan.title || '📅 ตารางสั่งทำคลิปประจำเดือน';
       document.getElementById('scheduleSummaryStrip').innerHTML = `
         <div class="stat-pill">🗓️ จำนวนวัน: <b>${sm.total_days || 0}</b> วัน</div>
@@ -1658,6 +2050,7 @@
         <div class="stat-pill">⭐ ขายดีช่องเรา: <b>${sm.winners_count || 0}</b></div>
         <div class="stat-pill">🌟 ใหม่น่าลอง: <b>${sm.new_stars_count || 0}</b></div>
         <div class="stat-pill">🎁 ตัวอย่างฟรี: <b>${sm.free_samples_count || 0}</b></div>
+        ${sm.reply_comments_count ? `<div class="stat-pill" style="border-color:var(--accent-2);">💬 ตอบเม้นต์ OMNI 5: <b style="color:var(--accent-2);">${sm.reply_comments_count}</b></div>` : ''}
         <div class="stat-pill" style="border-color:${sm.omni5_invariant_ok ? 'var(--green)' : 'var(--accent)'};">
           🛡️ กฎ OMNI 5 (สำรองทุกตัวมีคิวหลัก >= 2 คลิป):
           <b style="color:${sm.omni5_invariant_ok ? 'var(--green)' : 'var(--accent)'};">${sm.omni5_invariant_ok ? 'ผ่าน 100%' : 'ต้องตรวจ'}</b>
@@ -1717,11 +2110,13 @@
           <td class="date-col">${escapeHtml(day.date_thai)}<br><span style="font-size:10.8px; color:var(--muted); font-weight:400;">${escapeHtml(day.date)}</span></td>
           ${(day.slots || []).map((sl, sIdx) => {
         const cls = sl.tier === 'free_sample' ? 'tier-free_sample' : `role-${sl.slot_role}`;
-        const tag = sl.tier === 'free_sample'
-          ? `<div style="font-size:10.8px; font-weight:800; color:var(--accent);">${escapeHtml(sl.urgent_badge || '🎁 ตัวอย่างฟรี')}</div>`
-          : (sl.slot_role === 'reply_fallback'
-            ? `<div style="font-size:10.5px; font-weight:700; color:var(--warn);">💬 ตอบเม้นต์แทนได้ · สำรอง</div>`
-            : '');
+        const tag = (sl.reply_comment && sl.reply_comment.question)
+          ? `<div style="font-size:10.5px; font-weight:800; color:var(--accent-2);">💬 ตอบคุณ ${escapeHtml(sl.reply_comment.commenter || '')}: &quot;${escapeHtml(String(sl.reply_comment.question || '').slice(0, 26))}&quot;</div>`
+          : (sl.tier === 'free_sample'
+            ? `<div style="font-size:10.8px; font-weight:800; color:var(--accent);">${escapeHtml(sl.urgent_badge || '🎁 ตัวอย่างฟรี')}</div>`
+            : (sl.slot_role === 'reply_fallback'
+              ? `<div style="font-size:10.5px; font-weight:700; color:var(--warn);">💬 ตอบเม้นต์แทนได้ · สำรอง</div>`
+              : ''));
         return `
               <td class="${cls}">
                 <div class="cell-card">
