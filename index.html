@@ -1654,7 +1654,7 @@
 
         <div>
           <div class="section-label">
-            3. เลือกแนวคลิปจาก 18 แนวหลัก (12 แนวครีเอเตอร์ + 4 แนวฮาร์ดเซล + 2 แนว POV 2 สเต็ป/ใส่เพลง TikTok)
+            3. เลือกแนวคลิปจาก 20 แนวหลัก (12 แนวครีเอเตอร์ + 4 แนวฮาร์ดเซล + 2 แนว POV 2 สเต็ป + 2 แนวความรู้/Home Hack ดึงผู้ติดตาม)
             <span class="opt-tag">เลือก 1 แนว หรือให้ AI เลือกแนวที่หยุดนิ้วดีที่สุดให้อัตโนมัติ</span>
           </div>
           <div class="chips" id="styleChips">
@@ -1754,6 +1754,17 @@
               onclick="selectChip(this)">
               🏡 18. POV สาธิตใช้งานจริงบ้านไทย 2 สเต็ป (สไตล์ปืนพ่นโฟม — ห้ามหรู)
             </div>
+            <!-- 2 New Follower-Growth Value Styles (Home Hack & Expert Buying Guide) -->
+            <div class="chip" style="border-color: rgba(168,85,247,0.65); background: rgba(168,85,247,0.09);"
+              data-val="19. ทริคแก้ปัญหาในบ้าน / Home Hack ไม่เปิดมาขายตรง (Utility-First Home Hack): 3 วินาทีแรกห้ามเปิดมาขายของหรือพูดราคา ให้เปิดด้วยเคล็ดลับแก้ปัญหาจุกจิกที่ทุกบ้านเจอ (เช่น พื้นเปียกลื่น ห้องอับชื้น ฟูกแข็ง ของรก) ให้คนหยุดดูและกดเซฟ แล้วค่อยหยิบสินค้าจริงมาเป็นตัวจบปัญหาอย่างเป็นธรรมชาติ ปิดท้ายชี้พิกัดเบาๆ"
+              onclick="selectChip(this)">
+              🧠 19. ทริคแก้ปัญหาในบ้าน / Home Hack (ไม่เปิดมาขายตรง — ดึงคนเซฟ)
+            </div>
+            <div class="chip" style="border-color: rgba(245,158,11,0.7); background: rgba(245,158,11,0.09);"
+              data-val="20. ผู้รู้สอนเช็กของดี vs ของทั่วไปก่อนซื้อ (Expert Buyer's Checklist): เปิดด้วยประโยคเตือนแบบคนรู้จริง เช่น 'ก่อนซื้อ...ดู 2 จุดนี้ก่อนไม่งั้นเสียเงินฟรี!' แล้วใช้มือพลิก/กด/ซูมเช็กจุดสังเกตจริง 2 จุด (ตะเข็บ ฐานกันลื่น ความหนา เนื้อวัสดุ) ให้คนดูได้ความรู้จริงจนต้องกดติดตามและเชื่อใจกดตะกร้า"
+              onclick="selectChip(this)">
+              🎓 20. ผู้รู้สอนเช็กของดี vs ของทั่วไปก่อนซื้อ (สร้างความน่าเชื่อถือ)
+            </div>
           </div>
           <div id="audioModeBar"
             style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; margin-bottom:10px; padding:10px 12px; border-radius:12px; background:var(--card-2); border:1px solid var(--border);">
@@ -1813,7 +1824,7 @@
             </div>
           </div>
           <input type="text" id="customLively" oninput="onCustomLivelyInput()"
-            placeholder="(ตัวเลือกเสริม) ถ้าอยากกำหนดฉากเองค่อยพิมพ์ตรงนี้ เช่น 'มีแมวส้มเดินผ่านพรม' — ถ้าเว้นว่างไว้ AI จะคิดให้เข้ากับสินค้าเองอัตโนมัติครับ" />
+            placeholder="(ตัวเลือกเสริม) ถ้าอยากกำหนดฉากเองค่อยพิมพ์ตรงนี้ เช่น 'แสงแดดเช้าส่องผ่านม่านพริ้ว หรือ มีคนในบ้านเดินผ่านด้านหลังเบลอๆ' — ถ้าเว้นว่างไว้ AI จะคิดให้เข้ากับสินค้าเองอัตโนมัติครับ" />
         </div>
       </div>
 
@@ -2775,7 +2786,7 @@
       'มุมที่ 4 (Physics & Durability Proof in Action): พิสูจน์คุณสมบัติเด่นของสินค้าด้วยแรงกระทำจริง เช่น น้ำกระเด็น กดทับ ดึง สะบัด หรือของกลิ้งผ่าน',
       'มุมที่ 5 (Morning / Daytime Fresh Routine): บรรยากาศแสงธรรมชาติสดใสยามเช้าหรือกลางวัน มีลมพัดเบาๆ หรือกิจวัตรประจำวันที่ดูมีชีวิตชีวา',
       'มุมที่ 6 (After-Work / Cozy Evening Comfort): บรรยากาศช่วงพักผ่อนหรือเลิกงานกลับมาใช้งานสินค้าด้วยความรู้สึกผ่อนคลายสบายใจ',
-      'มุมที่ 7 (Playful Companion / Pet or Family Interaction): มีสิ่งมีชีวิตในบ้าน (เช่น สัตว์เลี้ยงเดินผ่าน) หรือคนในครอบครัว/เพื่อนร่วมอยู่ในบริบทการใช้งานจริง',
+      'มุมที่ 7 (Everyday Background Human Activity): มีคนในบ้านหรือสมาชิกครอบครัวทำกิจวัตรธรรมดาอยู่ด้านหลังแบบเบลอธรรมชาติ (เช่น เดินผ่านชงน้ำ จัดโต๊ะ เปิดม่าน) — ห้ามใส่สัตว์เลี้ยงโดยไม่ถูกสั่ง',
       'มุมที่ 8 (Before-vs-After Instant Contrast): เปิดด้วยความลำบากหรือความไม่เรียบร้อยก่อนใช้ แล้วตัดเข้าจังหวะที่สินค้าเปลี่ยนทุกอย่างให้ดีขึ้นทันตา',
       'มุมที่ 9 (Fresh Stock / Unpack & Inspect): จังหวะหยิบสินค้าชิ้นใหม่เอี่ยมออกมาคลี่/กาง/เปิดใช้งานสดๆ โชว์เนื้อวัสดุจะๆ หน้ากล้อง',
       'มุมที่ 10 (Close-Up Micro-Story Hook): เปิดด้วยภาพระยะใกล้ที่ชวนสงสัยว่ากำลังทำอะไรกับสินค้า แล้วถอยกล้องเฉลยการใช้งานจริงที่น่าทึ่ง'
@@ -2812,17 +2823,30 @@
       '5. แกะเช็กของจริงตรงปกไหม (Unbox & Spec Check): เปิดด้วยจังหวะหยิบของจริงมาเทียบขนาด/ความหนา/ฟังก์ชัน ตอบจุดที่คนซื้อกลัวไม่ตรงปก',
       '6. สถานการณ์จริงในบ้านรับจบ (Real-Life Incident Proof): เปิดด้วยเหตุการณ์จริงในชีวิตประจำวัน (น้ำกระเด็น, พื้นลื่น, ฟูกแข็ง, ของรก) ที่ตัวนี้รับมือได้ทันที',
       '7. จับจุดเด่นลับที่คนไม่รู้ (Hidden Detail Spotlight): เปิดด้วยการพลิกโชว์ดีเทลสำคัญที่ทำให้ตัวนี้ต่างจากของทั่วไปในตลาด',
-      '8. บุกคลัง/หน้างานปล่อยโปรคุ้ม (Live Stock & Deal Drop): เปิดด้วยจังหวะคึกคักหยิบของจากกองสต็อก/หน้างาน ย้ำความคุ้มแบบพ่อค้าแม่ค้าตัวจริง (ถ้าเป็นแนว 1–12 ให้ปรับเป็นจังหวะหยิบเซ็ตสุดคุ้มในบ้านแบบเป็นกันเอง)'
+      '8. บุกคลัง/หน้างานปล่อยโปรคุ้ม (Live Stock & Deal Drop): เปิดด้วยจังหวะคึกคักหยิบของจากกองสต็อก/หน้างาน ย้ำความคุ้มแบบพ่อค้าแม่ค้าตัวจริง (ถ้าเป็นแนว 1–12 ให้ปรับเป็นจังหวะหยิบเซ็ตสุดคุ้มในบ้านแบบเป็นกันเอง)',
+      '9. ทริคแก้ปัญหาในบ้านไม่เปิดมาขาย (Utility-First Home Hack): 3 วินาทีแรกห้ามเอ่ยราคาหรือขายของ แต่เปิดด้วยทริคแก้ปัญหาที่ทุกบ้านเจอให้คนหยุดดูและกดเซฟ แล้วค่อยหยิบสินค้ามาจบปัญหา',
+      '10. ผู้รู้สอนเช็ก 2 จุดก่อนซื้อ (Expert Buyer Checklist): เปิดด้วยคำเตือนสั้นๆ แบบคนรู้จริงว่าก่อนซื้อสินค้าประเภทนี้ต้องเช็กจุดไหน 2 จุด (เช่น ฐานกันลื่น เนื้อผ้า ความหนา ตะเข็บ) แล้วโชว์ให้เห็นจริงกับตา'
     ];
 
     function pickNextHookArchetype(styleText = '') {
-      const isHardsell = /(?:^|\b)(?:13\.|14\.|15\.|16\.|โกดัง|โรงงาน|ตลาด|ค้าส่ง|พนักงาน|แพ็ก|warehouse|market|mall|showroom|packing|hard-sell)/i.test(String(styleText || ''));
+      const s = String(styleText || '');
+      if (/(?:^|\b)19\.\s|Home Hack|ทริคแก้ปัญหาในบ้าน/i.test(s)) {
+        lastHookArchetypeIdx = 8;
+        try { localStorage.setItem('ugc_hook_rot_idx', '8'); } catch (_) {}
+        return HOOK_OPENING_ARCHETYPES[8];
+      }
+      if (/(?:^|\b)20\.\s|Expert Buyer|สอนเช็กของดี/i.test(s)) {
+        lastHookArchetypeIdx = 9;
+        try { localStorage.setItem('ugc_hook_rot_idx', '9'); } catch (_) {}
+        return HOOK_OPENING_ARCHETYPES[9];
+      }
+      const isHardsell = /(?:^|\b)(?:13\.|14\.|15\.|16\.|โกดัง|โรงงาน|ตลาด|ค้าส่ง|พนักงาน|แพ็ก|warehouse|market|mall|showroom|packing|hard-sell)/i.test(s);
       if (isHardsell && Math.random() < 0.35) {
         lastHookArchetypeIdx = 7;
         try { localStorage.setItem('ugc_hook_rot_idx', '7'); } catch (_) {}
         return HOOK_OPENING_ARCHETYPES[7];
       }
-      const idx = pickRotatingIndex('ugc_hook_rot_idx', HOOK_OPENING_ARCHETYPES.length, lastHookArchetypeIdx, (v) => { lastHookArchetypeIdx = v; });
+      const idx = pickRotatingIndex('ugc_hook_rot_idx', 8, lastHookArchetypeIdx, (v) => { lastHookArchetypeIdx = v; });
       return HOOK_OPENING_ARCHETYPES[idx];
     }
 
@@ -2847,6 +2871,7 @@
 - **กฎเหล็กอินเนอร์เสียงพูด (Vocal Inner & Emotion Engine — ห้ามเสียงเรียบเหมือนหุ่นยนต์/TTS):**
   ในบทพูดและการกำกับเสียงพูดภาษาอังกฤษ (Audio Block) ห้ามใช้คำสั่งเสียงเรียบๆ แบบ "speaking warmly" หรือ "calm narrator" เด็ดขาด! ต้องใส่อินเนอร์เสียงให้ตรงกับแนวคลิป:
   * ถ้าเป็นแนวที่ 13–16 (โกดัง/ตลาด/ห้าง/แพ็กของ): น้ำเสียงเร่งจังหวะ ตื่นเต้น กระตือรือร้น มีเน้นเสียงสูงต่ำจริงจังแบบพ่อค้าแม่ค้าไลฟ์สดปล่อยโปร (High-energy live-seller urgency & deal excitement)
+  * ถ้าเป็นแนวที่ 19–20 (Home Hack / ผู้รู้สอนเช็กของก่อนซื้อ): น้ำเสียงคนรู้จริง มั่นใจ กระชับ ฟังแล้วน่าเชื่อถือเหมือนเพื่อนสายช่าง/แม่บ้านมือโปรมาบอกทริคประหยัดเงิน ไม่ตะโกนขาย (Knowledgeable, confident Thai insider voice — clear helpful authority, zero pushy sales tone)
   * ถ้าเป็นแนวท้าพิสูจน์ / รีวิวใช้จริง (1, 2, 5, 8, 9): น้ำเสียงขี้สงสัย ท้าทายชวนลุ้นตอนเปิด แล้วเปลี่ยนเป็นเสียงตื่นเต้นประทับใจจริงตอนเฉลย (Curious playful challenge inflection flipping into genuine "wow!" excitement)
   * ถ้าเป็นแนวเพื่อนคุย / ตอบเม้นต์ (6, 11, 12): น้ำเสียงสนุก เป็นกันเอง รัวจังหวะธรรมชาติ มีอารมณ์ร่วมและขำขันเบาๆ (Animated friend-to-friend banter)
   * ถ้าเป็นแนวมือสาธิต / POV / Macro / Aesthetic (3, 4, 7, 10): เสียงชัดใกล้ไมค์ กระฉับกระเฉง มีจังหวะจะโคนและโฟกัสสัมผัสจริง (Crisp, upbeat close-mic creator energy)
@@ -2854,12 +2879,15 @@
   ห้ามยึดติดหรือวนใช้แต่ฉากตัวอย่างเดิมๆ ซ้ำไปซ้ำมา! แต่ให้คุณวิเคราะห์ "สินค้าในภาพคืออะไร + ใช้แก้ปัญหาอะไร + ใช้ในสถานที่และช่วงเวลาไหนได้บ้าง" แล้ว **คิดค้นสถานการณ์ชีวิตจริง (Micro-Story) และองค์ประกอบเคลื่อนไหวเสริมในฉาก (Ambient Life / Secondary Motion) ที่สดใหม่และเข้ากับสินค้านั้นโดยเฉพาะ** โดยเลือกพลิกแพลงจากหลากหลายมิติ เช่น:
   1) **มิติช่วงเวลาและอารมณ์ชีวิตจริง (Real-Life Moments):** เช่น จังหวะตื่นเช้าบิดขี้เกียจรับแดดอุ่น, จังหวะเลิกงานกลับมาเหนื่อยๆ แล้วทิ้งตัวพักผ่อน, จังหวะวันหยุดฝนตกนอกหน้าต่างนั่งชิลจิบเครื่องดื่ม, จังหวะเช้าเร่งรีบแต่งตัวหน้ากระจกก่อนออกจากบ้าน, จังหวะเพิ่งอาบน้ำเสร็จหน้ากระจกมีไอน้ำจางๆ, หรือจังหวะจัดห้อง/ทำกับข้าว/ตั้งวงกินข้าวร้อนๆ ควันฉุย
   2) **มิติเหตุการณ์พิสูจน์การใช้งานจริง (Spontaneous Action & Incident Proof):** เช่น เผลอทำน้ำหก/น้ำกระเด็น/คราบเลอะแล้วสินค้าช่วยรับจบได้ทันที, ของตกหรือแรงกระแทก, การดึง-ก้าวเหยียบ-ทิ้งตัวนั่ง-บิด-พับ-สวมใส่เดินจริง เพื่อพิสูจน์คุณภาพด้วยภาพแทนคำพูด
-  3) **มิติสิ่งมีชีวิตและลูกเล่นรอบข้างในบ้าน (Playful Home Life & Props):** เช่น สัตว์เลี้ยง (หมา/แมว) เดินผ่านหรือวิ่งเล่น, ลูกบอล/ของเล่น/หยดน้ำ/ลมพัดผ้าม่านพริ้ว/ไอน้ำลอย, หรือมีคนในบ้าน/แฟน/เพื่อนเดินเข้ามาในฉากหลังแล้วทึ่งหรือมาแย่งลองใช้สินค้า
+  3) **มิติบรรยากาศและการเคลื่อนไหวธรรมชาติในบ้าน (Natural Home Ambience & Subtle Motion):** เช่น ลมพัดผ้าม่านพริ้ว, แสงแดดส่องลอดหน้าต่าง, ไอน้ำลอยจากแก้ว/อาหาร, หยดน้ำจริง, หรือคนในบ้านเดินผ่านในฉากหลังระยะเบลอ — **กฎเหล็ก: ห้ามใส่แมว หมา หรือสัตว์เลี้ยงใดๆ ลงในฉากเด็ดขาด! ยกเว้นผู้ใช้กดเลือกปุ่มสัตว์เลี้ยงเอง พิมพ์สั่งเอง หรือสินค้านั้นเป็นของสัตว์เลี้ยง**
   4) **มิติเบื้องหลังการทำงานจริงสำหรับสายฮาร์ดเซล (Active Workplace Background สำหรับแนว 13–16):** เปลี่ยนบรรยากาศเบื้องหลังให้หลากหลายตามสินค้า เช่น คนงานเดินยกกล่องพัสดุ/เข็นพาเลท, พนักงานกำลังกรีดเปิดลังสินค้าล็อตใหม่สดๆ, โต๊ะแพ็กของกำลังดึงเทปยิงบาร์โค้ดเร่งส่งรถขนส่ง, สายพานโรงงานและทีม QC กำลังเช็กงานด้านหลัง, หรือหน้าร้าน/โชว์รูมที่มีลูกค้าเดินเลือกซื้อของบนเชลฟ์อย่างคึกคักในระยะชัดตื้น (Shallow Depth of Field f/2.8)
   5) **กฎเหล็กเวลาสั่ง AI วิดีโอ:** ต้องนำสถานการณ์และองค์ประกอบมีชีวิตที่คิดได้นี้ ไปเขียนเชื่อมกันให้ครบทั้งใน **บทพูด (ข้อ 1)**, **ตารางกำกับช็อต (ข้อ 2)**, **บล็อก [Living Background & Natural Life Detail] ใน Gemini Omni Video Prompt (ข้อ 3)** และ **Prompt ภาพนิ่ง (ข้อ 3.1–3.3)** โดยควบคุมให้องค์ประกอบเสริมอยู่ในเลเยอร์ฉากหลังหรือด้านข้าง **ห้ามบังหรือทำให้รูปทรง/ลวดลายของสินค้าหลักบิดเบี้ยวเด็ดขาด!**
 - **กรณีเลือกแนวที่ 13–16 (สายฮาร์ดเซลเน้นขาย: โกดัง/โรงงานปล่อยของ, พ่อค้าแม่ค้าตลาดค้าส่ง/หน้าร้าน, พนักงานขายในห้าง/โชว์รูม, คนงานแพ็กของหน้าคลัง):**
   1) บทพูด (voiceover_10s): ใช้โทนเสียงกระตือรือร้น จริงใจ เร่งจังหวะขายแบบมืออาชีพ เปิดด้วยความคุ้มค่าหน้างาน พร้อมย้ำจุดเด่นสินค้า 2–3 ข้อที่จับต้องได้ แล้วตบเข้าโปรโมชันและราคาแบบเซฟตามกฎข้อที่ 2
   2) ฉากและมุมกล้อง (Storyboard & Video Prompt): ต้องเซ็ตฉากให้ตรงกับแนวที่เลือก พร้อมใส่กิจกรรมเบื้องหลังที่มีชีวิตชีวาในระยะเบลออย่างเป็นธรรมชาติ
+- **กรณีเลือกแนวที่ 19–20 (สายความรู้ & Home Hack ดึงผู้ติดตาม/ยอดเซฟ):**
+  1) แนว 19 (Home Hack ไม่เปิดมาขายตรง): 3 วินาทีแรกห้ามพูดชื่อสินค้าและห้ามพูดเรื่องราคาเด็ดขาด! ให้เปิดด้วยทริคแก้ปัญหาจุกจิกในบ้านที่ทุกบ้านเจอ (ให้คนกดเซฟ) แล้วค่อยหยิบสินค้าจริงมาเป็นตัวจบปัญหา ปิดท้ายชี้พิกัดเบาๆ
+  2) แนว 20 (ผู้รู้สอนเช็กของดี vs ของทั่วไปก่อนซื้อ): เปิดด้วยประโยคเตือนแบบคนรู้จริง ("ก่อนซื้อ...เช็ก 2 จุดนี้ก่อนไม่งั้นเสียเงินฟรี!") แล้วใช้มือพลิก/กด/ซูมให้เห็นจุดต่างของคุณภาพจริง 2 จุดชัดๆ (เช่น ฐานกันลื่น ตะเข็บ ความหนา เนื้อวัสดุ — ห้ามเคลมการแพทย์หรือ 100%)
 
 ============================================================
 กฎเหล็กข้อที่ 2: การพูดราคาและส่วนลดแบบเซฟ 100% (SAFE PRICE & DISCOUNT RULE)
@@ -2890,8 +2918,9 @@
 ============================================================
 กฎเหล็กข้อที่ 4: การกำกับมุมกล้อง แสงวัสดุ และเสียงตามสกิล /video-studio (video-shotcraft + DirectorSKILL + earshot)
 ============================================================
-1. ห้ามใช้คำคุณศัพท์ลอยๆ แบบ "cinematic, masterpiece, 8K" (Adjective Soup) ให้ระบุค่ากล้องทางกายภาพตามหลัก DirectorSKILL:
-   - ขนาดภาพ + เลนส์ + มุมกล้อง + การเคลื่อนกล้องเพียง 1 อย่างต่อช็อต (เช่น "MCU · 35mm · High +20° · Slow Push-in" หรือ "ECU Macro · 100mm f/4 · Raking Side Angle · Locked Camera")
+1. ห้ามใช้คำคุณศัพท์ลอยๆ แบบ "cinematic, masterpiece, 8K" (Adjective Soup) ให้ระบุค่ากล้องทางกายภาพตามหลัก DirectorSKILL พร้อม **Continuous Framing Shift** (เปลี่ยนระยะ/มุมภาพต่อเนื่องในช็อตเดียว ไม่ให้คลิปนิ่งน่าเบื่อ โดยห้ามตัดฉากกลางคลิป!):
+   - ขนาดภาพ + เลนส์ + มุมกล้อง + การเคลื่อนกล้องเพียง 1 แนวทางต่อเนื่อง เช่น เริ่ม **CU/Macro จับปัญหาหรือเนื้อผ้า (0–3s)** → **Smooth Pull-back หรือ 20–30° Orbital Arc ออกเป็น MS เห็นการใช้งานเต็มมือ (3–8s)** → **Hold นิ่ง 0.5s (8–10s)** (หรือ MS → Smooth Push-in เข้า Macro Proof) — ภาพเปลี่ยนขนาดมีพลัง แต่สินค้าไม่กลายพันธุ์!
+   - **Color & Clarity Lock (สีสดคมชัด):** ต้องระบุในทั้ง Video Prompt และ Prompt 3.1/3.2 เสมอว่า "rich vivid natural colors, crisp high-clarity daylight exposure, clean accurate white balance, tack-sharp product detail (NEVER flat, muddy, dull, underexposed, or grey-cast — even in ordinary Thai home settings)"
 2. กฎการจัดแสงตามพื้นผิววัสดุ (DirectorSKILL 3 Material Lighting Classes):
    - **ผ้า / พรม / เนื้อแมตต์ / อาหารแห้ง (Matte & Fabric):** ใช้ "Shallow Raking Side Light" (ไฟส่องเฉียงระนาบพื้นผิวเพื่อให้เห็นเส้นใยทอ ตะเข็บ และความนูนหนาชัดเจน ไม่แบน)
    - **โลหะ / พลาสติกเงา / เครื่องใช้ไฟฟ้า (Specular & Gloss):** ใช้ "Travelling Softbox Highlight" (ล็อกสินค้าให้นิ่งแล้วให้แสง Softbox เคลื่อนผ่านผิวเงา เกิดไฮไลต์วิ่งสวยโดยรูปทรงสินค้าไม่บิดเบี้ยว)
@@ -2899,7 +2928,7 @@
 3. กฎการบล็อกกิ้ง (Blocking: Start → Action → End State + Hold 0.5s จาก video-shotcraft R1–R3):
    - ทุกช็อตใน Storyboard และใน Prompt ต้องระบุ "จุดเริ่มต้น ➡️ การกระทำ 1 อย่าง ➡️ จุดจบที่หยุดนิ่ง (End State + Hold 0.5s)" เสมอ เพื่อป้องกันอาการ AI เจนภาพละลายหรือมือขยับมั่วตอนท้ายช็อต
 4. กฎการออกแบบเสียงจริง + อินเนอร์เสียงพูด + กฎปากตรงเสียง/ไม่เห็นหน้าหลอน (earshot Foley + Vocal Inner + Strict Lip-Sync vs Hands-Only):
-   - ระบุเสียง Foley ธรรมชาติของวัสดุจริงในบล็อก [Audio & Real-Sound Foley] (เช่น เสียงสะบัดผ้าพรมทอแน่น เสียงฝ่ามือลูบเนื้อผ้า เสียงยางกันลื่นดูดเกาะพื้นกระเบื้อง) และใส่ "no background music" ใน Negatives เพื่อให้ได้เสียงพูด+Foley คลีนๆ พร้อมสำหรับบอทผสมเพลง Ducking อัตโนมัติทีหลัง
+   - ระบุเสียง Foley ธรรมชาติของวัสดุจริงในบล็อก [Audio & Real-Sound Foley] (เช่น เสียงสะบัดผ้าพรมทอแน่น เสียงฝ่ามือลูบเนื้อผ้า เสียงยางกันลื่นดูดเกาะพื้นกระเบื้อง) บังคับสั่งเสียงพูดคมชัดใกล้ไมค์ไร้เสียงก้อง (**crystal-clear studio-grade close-mic Thai voice with crisp articulation, zero room echo, zero muffled audio**) และใส่ "no background music" ใน Negatives เพื่อให้ได้เสียงพูด+Foley คลีนๆ พร้อมสำหรับบอทผสมเพลง Ducking อัตโนมัติทีหลัง
    - **กฎบังคับ Lip-Sync vs Hands-Only (แก้ปัญหาคนยิ้มนิ่งปากไม่ขยับขณะเสียงพูดดัง):**
      * **กรณีมีหน้าคนในเฟรม:** บุคคลในคลิปต้องอ้าปากพูดบทภาษาไทยหน้ากล้องด้วย **accurate Thai lip-sync, natural expressive mouth movement, animated eyebrows, and hand gestures** ตลอดจังหวะพูด ห้ามให้คนยืนยิ้มปากปิดนิ่งๆ ขณะเสียงบรรยายดังเด็ดขาด!
      * **กรณีใช้เสียงบรรยายนอกจอ (แนวที่ 3, 4, 7, 10 หรือช็อตโชว์มือท้าพิสูจน์):** ต้องคุมมุมกล้องให้เห็น **เฉพาะมือและตัวสินค้า / ระดับต่ำกว่าคางลงมา (hands-only / POV framing, face out of frame)** เท่านั้น ห้ามปล่อยให้เห็นใบหน้าที่ปิดปากเงียบค้างในจอเด็ดขาด!
@@ -2923,7 +2952,7 @@
 ตอบกลับเป็น JSON Object ตามโครงสร้างนี้เท่านั้น (ห้ามมีข้อความอื่นนอก JSON):
 {
   "exact_product_name_from_image": "ถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำ (Exact OCR Verbatim) ทุกตัวอักษร ไม่ตัดคำ ไม่สรุปย่อ",
-  "selected_style_name": "ชื่อแนวคลิปที่เลือกใช้จาก 18 แนว พร้อมเหตุผลสั้นๆ 1 ประโยค",
+  "selected_style_name": "ชื่อแนวคลิปที่เลือกใช้จาก 20 แนว พร้อมเหตุผลสั้นๆ 1 ประโยค",
   "product_title": "ชื่อสินค้าและรุ่น/สีที่วิเคราะห์ได้",
   "product_summary": "สรุปภาพรวมสินค้า จุดขายหลัก การจัดแสงตามวัสดุ (DirectorSKILL) และเพดานราคาแบบเซฟ",
   "specs": [
@@ -2933,9 +2962,9 @@
     {"label": "ขนาด / ในเซ็ตประกอบด้วย", "value": "..."},
     {"label": "วัสดุ & การจัดแสง (DirectorSKILL)", "value": "เช่น ผ้าโพลีเอสเตอร์ทอแน่น (Matte/Fabric) ➡️ ใช้ Shallow Raking Side Light ส่องเฉียงให้เห็นมิติเส้นใยชัด"},
     {"label": "คุณสมบัติเด่น", "value": "..."},
-    {"label": "องค์ประกอบความมีชีวิตชีวา & สถานการณ์ธรรมชาติ", "value": "เช่น เปิดด้วยซีนตื่นนอนบิดขี้เกียจยามเช้า / มีน้องแมวเดินผ่านและลูกบอลกลิ้งข้างพรม / มีคนงานเดินยกของแพ็กกล่องในฉากหลังโกดัง"},
+    {"label": "องค์ประกอบความมีชีวิตชีวา & สถานการณ์ธรรมชาติ", "value": "เช่น แสงแดดเช้าส่องผ่านม่านพริ้ว / ไอน้ำจากแก้วกาแฟบนเคาน์เตอร์ / มีคนงานเดินยกกล่องในฉากหลังโกดัง"},
     {"label": "ราคาในภาพ ➡️ คำพูดราคาแบบเซฟ", "value": "เช่น ในภาพ 79 บาท (ลด 78%) ➡️ ใช้คำว่า 'งบไม่ถึงร้อย / แบงก์ร้อยมีทอน' และ 'ลด 75%'"},
-    {"label": "แนวคลิปที่ใช้ (จาก 18 แนว)", "value": "..."}
+    {"label": "แนวคลิปที่ใช้ (จาก 20 แนว)", "value": "..."}
   ],
   "voiceover_10s": "บทพูด TikTok 10 วินาที (ประมาณ 25-32 คำไทย พูดเป็นธรรมชาติสอดคล้องกับสถานการณ์ในฉาก เซฟราคาและส่วนลดตามกฎ ปิดท้ายชวนดูที่ตะกร้าเหลืองซ้ายล่าง)...",
   "storyboard": [
@@ -2970,8 +2999,8 @@
       "visual": "Start: ... ➡️ Action: ... ➡️ End State: หยุดนิ่ง Hold 0.5s เห็นสินค้าเต็มตา"
     }
   ],
-  "kling_master_prompt": "[Format]: Photorealistic vertical 9:16 TikTok product video, 10 seconds. Single continuous shot, no scene cuts.\\n\\n[Product Lock]: The product in the attached photo: exact product description (shape, colors, pattern, proportions, size)...\\n\\n[Blocking: Start -> Action -> End State & Lip-Sync Rule]: Starts with ... -> performs natural real-life action ... -> ends in a stable final hold for 0.5s with ... (If presenter face is visible on camera, they actively speak to camera with accurate Thai lip-sync and lively expressions; if voiceover is off-camera, frame strictly hands-and-product / below-chin POV with NO silent face visible).\\n\\n[Living Background & Natural Life Detail]: Authentic ambient life matching the scenario (e.g., warehouse workers carrying cartons and pushing pallet jacks softly out-of-focus in the background / a playful cat or small ball rolling gently beside the mat proving non-slip grip / waking up and stretching naturally in morning sunlight on the plush topper) — kept natural in the background or supporting layer without obstructing or distorting the hero product.\\n\\n[Scene & Material Lighting (DirectorSKILL)]: ... (specify Shallow Raking Light / Travelling Softbox Highlight / Edge Rim Light matching the product surface)...\\n\\n[Spatial & Aspect]: Vertical 9:16 frame, safe margins top 12% and bottom 20% clear...\\n\\n[Camera & Lens (video-shotcraft)]: 35mm / 100mm macro lens, one dominant camera move, zero handheld shake...\\n\\n[Audio & Real-Sound Foley (earshot)]: Authentic physical material foley + subtle natural ambient sound (no background music) + [Dynamic style-matched Thai voice acting direction with high inner energy, lively pitch inflection, and urgent enthusiasm — NEVER calm or monotone] (10s): \\"ใส่บทพูดภาษาไทยตรงกับ voiceover_10s ทุกคำที่นี่\\"\\n\\n[Instance-Level Negatives (DirectorSKILL)]: No text, no on-screen text, no captions, no subtitles, no Thai letters on screen, no logos, no watermarks, no background music, no silent person smiling with a closed motionless mouth while voiceover plays, no frozen ventriloquist face, no lighting rig reflected, no deformed hands, no extra fingers, no object morphing, no distorted product.",
-  "keyframe_image_prompt": "Photorealistic vertical 9:16 start-frame photo for a TikTok product video. Use the attached product photo(s) as the exact product reference (same shape, colors, pattern, proportions, size)... Scene & Living Background: ... (include the natural background life/scenario such as warehouse workers in soft background bokeh, a cute cat/ball near the mat, or morning wake-up stretch on the topper) ... Person & starting pose: ... Camera: ... lens ... Lighting: ... (material-specific) ... Keep top 12% and bottom 20% free of key elements. Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
+  "kling_master_prompt": "[Format]: Photorealistic vertical 9:16 TikTok product video, 10 seconds. Single continuous shot, no scene cuts.\\n\\n[Product Lock]: The product in the attached photo: exact product description (shape, colors, pattern, proportions, size)...\\n\\n[Blocking: Start -> Action -> End State & Lip-Sync Rule]: Starts with ... -> performs natural real-life action ... -> ends in a stable final hold for 0.5s with ... (If presenter face is visible on camera, they actively speak to camera with accurate Thai lip-sync and lively expressions; if voiceover is off-camera, frame strictly hands-and-product / below-chin POV with NO silent face visible).\\n\\n[Living Background & Natural Life Detail]: Authentic ambient life matching the scenario (e.g., gentle morning sunlight through swaying curtains / steam rising from a kitchen mug / warehouse workers carrying cartons softly out-of-focus — NEVER add unrequested cats or pets) — kept natural in the background or supporting layer without obstructing or distorting the hero product.\\n\\n[Scene, Material Lighting & Color Clarity (DirectorSKILL)]: ... (specify Shallow Raking Light / Travelling Softbox Highlight / Edge Rim Light matching the product surface). Rich vivid natural colors, crisp high-clarity daylight exposure, clean accurate white balance, tack-sharp product detail (NEVER flat, muddy, dull, or grey-cast).\\n\\n[Spatial & Aspect]: Vertical 9:16 frame, safe margins top 12% and bottom 20% clear...\\n\\n[Camera & Continuous Framing Shift (video-shotcraft)]: 35mm / 100mm macro lens, smooth continuous framing shift in ONE uninterrupted shot (e.g., tight macro detail transitioning smoothly via pull-back or gentle 20–30° orbital arc into medium shot and steady 0.5s end hold), zero scene cuts, zero handheld shake...\\n\\n[Audio & Real-Sound Foley (earshot)]: Authentic physical material foley + subtle natural ambient sound (no background music) + [Crystal-clear studio-grade close-mic Thai voice acting direction with crisp articulation, zero room echo, zero muffled audio, high inner energy matching the style] (10s): \\"ใส่บทพูดภาษาไทยตรงกับ voiceover_10s ทุกคำที่นี่\\"\\n\\n[Instance-Level Negatives (DirectorSKILL)]: No text, no on-screen text, no captions, no subtitles, no Thai letters on screen, no logos, no watermarks, no background music, no room echo, no muffled audio, no muddy or grey-cast colors, no unrequested cats or pets, no silent person smiling with a closed motionless mouth while voiceover plays, no frozen ventriloquist face, no lighting rig reflected, no deformed hands, no extra fingers, no object morphing, no distorted product.",
+  "keyframe_image_prompt": "Photorealistic vertical 9:16 start-frame photo for a TikTok product video. Use the attached product photo(s) as the exact product reference (same shape, colors, pattern, proportions, size)... Scene & Living Background: ... (natural ambient details such as swaying window curtains in bright daylight, or warehouse workers in soft background bokeh — NO unrequested pets/cats) ... Person & starting pose: ... Camera: ... lens ... Lighting & Color Clarity: ... (material-specific), rich vivid natural colors, crisp well-exposed daylight, clean white balance, tack-sharp product focus (never muddy, flat, or grey-cast). Keep top 12% and bottom 20% free of key elements. Negatives: no text, no captions, no logos, no watermarks, no extra products, no unrequested pets, natural hands with five fingers.",
   "end_frame_image_prompt": "Photorealistic vertical 9:16 end-frame photo, the final held moment of the same video. Same person, same outfit, same location, same living background ambience, same lighting and the exact same product as the start frame... Moment: (End State of the last shot) ... Camera: ... Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
   "storyboard_grid_prompt": "Single storyboard sheet, 5 photorealistic panels: top row 3 panels, bottom row 2 panels, each panel vertical 9:16, thin white gutters. Same product (exactly as the attached photos), same person, same location, same living background elements and lighting in every panel. Panel 1: ... Panel 2: ... Panel 3: ... Panel 4: ... Panel 5: ... No text, no numbers, no captions, no logos anywhere in the image.",
   "cover_headlines": [
@@ -3053,13 +3082,26 @@
       const styleInstruction = customStyle
         ? `แนวความต้องการของผู้ใช้: ${customStyle} (แนวหลักที่เลือก: ${selectedChipStyle})`
         : (selectedChipStyle === 'auto'
-          ? 'แนวความต้องการ: ให้วิเคราะห์สินค้าแล้วเลือก 1 แนวจาก 18 แนวหลักที่หยุดนิ้วและเหมาะกับสินค้านี้มากที่สุดโดยอัตโนมัติ (แนว 1–16 มีบทพูด, แนว 17 ริมถนนไม่พูด+ใส่เพลง, แนว 18 บ้านไทย 2 สเต็ป)'
+          ? 'แนวความต้องการ: ให้วิเคราะห์สินค้าแล้วเลือก 1 แนวจาก 20 แนวหลักที่หยุดนิ้วและเหมาะกับสินค้านี้มากที่สุดโดยอัตโนมัติ (แนว 1–16 มีบทพูด, แนว 17 ริมถนนไม่พูด+ใส่เพลง, แนว 18 บ้านไทย 2 สเต็ป, แนว 19 ทริคแก้ปัญหาในบ้านไม่เปิดมาขายตรง, แนว 20 ผู้รู้สอนเช็กของดีก่อนซื้อ)'
           : `แนวความต้องการ: ${selectedChipStyle}`);
 
       const isStyle17Roadside = /(?:^|\b)17\.\s|POV งานมือริมถนน/i.test(`${customStyle} ${selectedChipStyle}`);
       const isStyle18ThaiHome = /(?:^|\b)18\.\s|POV สาธิตใช้งานจริงบ้านไทย/i.test(`${customStyle} ${selectedChipStyle}`);
+      const isStyle19HomeHack = /(?:^|\b)19\.\s|Home Hack|ทริคแก้ปัญหาในบ้าน/i.test(`${customStyle} ${selectedChipStyle}`);
+      const isStyle20Expert = /(?:^|\b)20\.\s|Expert Buyer|สอนเช็กของดี/i.test(`${customStyle} ${selectedChipStyle}`);
       const isMusicSilentMode = selectedAudioMode === 'music';
       const itemCountLockNote = `- ล็อกจำนวนชิ้นสินค้าให้เป๊ะตั้งแต่ภาพแรก (เขียนลงทั้งข้อ 3.1 และข้อ 3): ถ้าเป็นสินค้าชิ้นเดียวให้ระบุ "STRICTLY ONE single product, ZERO stacked/overlapping/duplicate items"; ถ้าเป็นเซ็ตหลายชิ้น (เช่น 2 ชิ้น / 3 ชิ้น / 6 ชิ้น) ให้ระบุ "exact set count cleanly arranged, NO glitch stacking or extra spawning items"`;
+      const utilityExpertRule = isStyle19HomeHack
+        ? `\n🧠 กฎพิเศษแนว 19 (Utility-First Home Hack — ไม่เปิดมาขายตรง):
+- 3 วินาทีแรกห้ามเอ่ยชื่อสินค้า ห้ามพูดเรื่องราคาหรือโปรโมชันเด็ดขาด! เปิดด้วยทริคแก้ปัญหาจุกจิกที่ทุกบ้านเจอให้คนหยุดดูและกดเซฟ แล้วค่อยหยิบสินค้าจริงมาเป็นตัวจบปัญหา ปิดท้ายชี้พิกัดเบาๆ
+- โทนเสียง: คนรู้จริง มั่นใจ กระชับ เป็นประโยชน์ (zero pushy sales tone)
+${itemCountLockNote}`
+        : (isStyle20Expert
+          ? `\n🎓 กฎพิเศษแนว 20 (Expert Buyer's Checklist — ผู้รู้สอนเช็กของดีก่อนซื้อ):
+- เปิดด้วยประโยคเตือนแบบคนรู้จริง เช่น "ก่อนซื้อ...ดู 2 จุดนี้ก่อนไม่งั้นเสียเงินฟรี!" แล้วใช้มือพลิก/กด/ซูมเช็กจุดสังเกตคุณภาพจริง 2 จุด (ตะเข็บ ฐานกันลื่น ความหนา เนื้อวัสดุ) — ห้ามเคลมการแพทย์หรือ 100%
+- โทนเสียง: คนรู้จริง น่าเชื่อถือ กระชับชัดเจน (zero pushy sales tone)
+${itemCountLockNote}`
+          : '');
       const povThaiHomeRule = isStyle17Roadside
         ? `\n🛣️ กฎพิเศษแนว 17 (2-Step Roadside Outdoor Hands-Only POV):
 - ฉากหลังต้องเป็น "ริมถนนไทย ลานจอดรถกลางแจ้ง หรือหน้าบ้านติดถนน" แสงแดดธรรมชาติ มีต้นไม้/รถจอดเบลอๆ ด้านหลังสมจริง (**ห้ามฉากห้องครัว ห้องน้ำ ห้องนอน สตูดิโอ หรือบ้านหรูเด็ดขาด!**)
@@ -3089,15 +3131,21 @@ ${itemCountLockNote}
         ? `\n🎯 มุมลูกค้าที่ตารางรายเดือนกำหนดไว้ (ต้องยึดมุมนี้เป็นหลักทั้งบทพูด ฮุค ช็อตเปิด และ Video Prompt — ห้ามเปลี่ยนไปมุมอื่น): ${activePlanAngle.code} ${activePlanAngle.label} | ลูกค้า: ${activePlanAngle.persona} | พฤติกรรมการซื้อ: ${activePlanAngle.behavior} | สิ่งที่ลูกค้ากลัวและต้องพิสูจน์ให้เห็นในคลิป: ${activePlanAngle.objection} | ช็อตเปิด 2 วินาทีแรก: ${activePlanAngle.visual} | แนวทางประโยคเปิด (ห้ามก๊อปคำซ้ำตรงตัว และห้ามใช้คำว่า "จะรอดหรือร่วง" ให้แต่งประโยคเปิดใหม่ให้สดเข้ากับสูตรฮุคประจำรอบ): "${safePlanHookHint}"`
         : '';
 
+      const userRequestedPet = /สัตว์เลี้ยง|Playful Pets/i.test(selectedLivelyStyle)
+        || /แมว|หมา|สุนัข|สัตว์เลี้ยง|cat|dog|pet/i.test(customLively);
+      const noUnrequestedPetRule = userRequestedPet
+        ? ''
+        : ' (กฎเหล็กสำคัญ: ห้ามใส่แมว หมา หรือสัตว์เลี้ยงใดๆ ลงในฉากเด็ดขาด! ยกเว้นสินค้านั้นเป็นสินค้าสัตว์เลี้ยง ให้ใช้บรรยากาศจริงของห้อง/แสงแดด/ไอน้ำ/น้ำจริง/คนในบ้านฉากหลังเบลอแทน)';
+
       let livelyInstruction = '';
       if (customLively) {
-        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติที่ผู้ใช้สั่งเน้นเป็นพิเศษ: "${customLively}" (ให้ปรับผูกเข้ากับชนิดสินค้าจริงในภาพและแนวคลิปข้อ 3 อย่างกลมกลืน ใส่ในบทพูด ตารางกำกับช็อต 10 วินาที Gemini Omni Video Prompt และ Prompt ภาพนิ่ง 3.1-3.3 โดยห้ามแย่งโฟกัสหรือบังรูปทรงสินค้าหลัก)`;
+        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติที่ผู้ใช้สั่งเน้นเป็นพิเศษ: "${customLively}" (ให้ปรับผูกเข้ากับชนิดสินค้าจริงในภาพและแนวคลิปข้อ 3 อย่างกลมกลืน ใส่ในบทพูด ตารางกำกับช็อต 10 วินาที Gemini Omni Video Prompt และ Prompt ภาพนิ่ง 3.1-3.3 โดยห้ามแย่งโฟกัสหรือบังรูปทรงสินค้าหลัก)${noUnrequestedPetRule}`;
       } else if (selectedLivelyStyle === 'none') {
         livelyInstruction = 'องค์ประกอบเสริมในฉาก: ไม่ต้องใส่สัตว์เลี้ยงหรือคนเดินผ่านฉากหลัง ให้โฟกัสที่ผู้รีวิวและตัวสินค้าหลักล้วนๆ';
       } else if (selectedLivelyStyle === 'auto') {
-        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติ (Auto Smart Match — รอบนี้ใช้ "${randomAngle}"): ให้ดู 1) ชนิดสินค้าในภาพคืออะไร และใช้ในสถานที่ไหน + 2) แนวคลิปข้อ 3 ที่เลือกคือแนวไหน แล้วคิดค้น "สถานการณ์ชีวิตจริง + องค์ประกอบเคลื่อนไหวเสริมในฉาก" ที่เข้ากับสินค้าชิ้นนี้และแนวคลิปนี้ 100% (ห้ามเอาฉากที่ไม่เข้ากับสินค้ามาใส่เด็ดขาด เช่น ถ้าเป็นพรมครัวต้องอยู่ในครัว ห้ามไปตื่นนอนบนเตียง!) และใส่ลงในทั้งบทพูด ตารางกำกับช็อต และบล็อก [Living Background & Natural Life Detail] ใน Video Prompt`;
+        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติ (Auto Smart Match — รอบนี้ใช้ "${randomAngle}"): ให้ดู 1) ชนิดสินค้าในภาพคืออะไร และใช้ในสถานที่ไหน + 2) แนวคลิปข้อ 3 ที่เลือกคือแนวไหน แล้วคิดค้น "สถานการณ์ชีวิตจริง + องค์ประกอบเคลื่อนไหวเสริมในฉาก" ที่เข้ากับสินค้าชิ้นนี้และแนวคลิปนี้ 100% (ห้ามเอาฉากที่ไม่เข้ากับสินค้ามาใส่เด็ดขาด เช่น ถ้าเป็นพรมครัวต้องอยู่ในครัว ห้ามไปตื่นนอนบนเตียง!) และใส่ลงในทั้งบทพูด ตารางกำกับช็อต และบล็อก [Living Background & Natural Life Detail] ใน Video Prompt${noUnrequestedPetRule}`;
       } else {
-        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติที่เลือก: ${selectedLivelyStyle} (รอบนี้ใช้ "${randomAngle}" — สำคัญมาก: ต้องปรับแต่งองค์ประกอบนี้ให้เข้ากับ "สถานที่ใช้งานจริงของสินค้าในภาพ" และ "แนวคลิปข้อ 3" เสมอ ห้ามขัดแย้งกับตัวสินค้า แล้วผูกเข้ากับบทพูด ตารางกำกับช็อต และบล็อก [Living Background & Natural Life Detail] ใน Video Prompt และ Prompt ภาพนิ่ง 3.1-3.3)`;
+        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติที่เลือก: ${selectedLivelyStyle} (รอบนี้ใช้ "${randomAngle}" — สำคัญมาก: ต้องปรับแต่งองค์ประกอบนี้ให้เข้ากับ "สถานที่ใช้งานจริงของสินค้าในภาพ" และ "แนวคลิปข้อ 3" เสมอ ห้ามขัดแย้งกับตัวสินค้า แล้วผูกเข้ากับบทพูด ตารางกำกับช็อต และบล็อก [Living Background & Natural Life Detail] ใน Video Prompt และ Prompt ภาพนิ่ง 3.1-3.3)${noUnrequestedPetRule}`;
       }
 
       const userPromptParts = [];
@@ -3111,7 +3159,7 @@ ${itemCountLockNote}
       });
 
       userPromptParts.push({
-        text: `กรุณาวิเคราะห์ข้อมูลจากภาพสินค้าที่แนบมานี้ ${infoText ? `(ข้อมูลเพิ่มเติมจากผู้ใช้: ${infoText})` : ''}\n${styleInstruction}\n${livelyInstruction}${planAngleInstruction}${povThaiHomeRule}${audioModeRule}\nจำกฎเหล็ก:\n0) ต้องถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำครบทุกตัวอักษรใส่ใน exact_product_name_from_image (ส่วนในบทพูด ปก แคปชั่น ตะกร้า ห้ามมีคำว่า ปวดหลัง/แก้ปวดหลัง/ไม่ปวดหลัง/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% เด็ดขาด)\n1) ${isMusicSilentMode ? 'โหมด [music]: ห้ามแต่งบทพูดใน Video Prompt ให้เน้นช็อตใช้งานจริงด้วยมือล้วน 6–8 วิ วนลูปสวยๆ!' : 'ห้ามเปิดบทพูดด้วยคำว่า "เบื่อไหม...", "ใครเคย...", "ทุกคน วันนี้..." และห้ามพูดคำว่า "จะรอดหรือร่วง" เด็ดขาด! รอบนี้ต้องเปิดใน 1.5 วิแรกตามสูตรฮุคประจำรอบคือ -> ' + hookArchetype + ' <- และต้องใส่อินเนอร์เสียงพูดภาษาอังกฤษแบบเร้าใจมีชีวิตชีวาใน Video Prompt (ห้ามใช้คำว่า speaking warmly)'}\n2) คุม Lip-Sync vs Hands-Only: ${isMusicSilentMode ? 'ต้องเป็น hands-only / POV framing ไม่เห็นหน้าคนเด็ดขาด!' : 'ถ้าเห็นหน้าคนต้องระบุให้ปากขยับพูดภาษาไทยเป๊ะตามบท (accurate Thai lip-sync, never silent smiling face); ถ้าใช้เสียงบรรยายนอกจอให้ถ่ายเฉพาะมือกับสินค้า (hands-only below-chin framing)'}\n3) ห้ามพูดคำว่า "ราคาหลักสิบ" ให้ปัดเป็นเพดานราคาปลอดภัย (เช่น 79 บาท -> "งบไม่ถึงร้อย / แบงก์ร้อยมีทอน", 2XX บาท -> "สามร้อยมีทอน") และถ้าพูด % ส่วนลด ต้องปัดลงให้ต่ำกว่าในภาพและลงท้ายด้วย 0 หรือ 5 เท่านั้น (เช่น 78% -> 75%)\n4) ห้ามมีข้อความขึ้นในคลิปและใน Storyboard และต้องใส่ "no background music" ใน Negatives ของ Gemini Omni Video Prompt (ฟิลด์ kling_master_prompt) พร้อมใส่บล็อก [Living Background & Natural Life Detail] และห้ามใช้ไวยากรณ์ Kling อย่าง <<<image_1>>> หรือ ++\n5) ชุดแฮชแท็กต้องมี 5 แบบ แบบละ 5 แฮชแท็กเป๊ะๆ`
+        text: `กรุณาวิเคราะห์ข้อมูลจากภาพสินค้าที่แนบมานี้ ${infoText ? `(ข้อมูลเพิ่มเติมจากผู้ใช้: ${infoText})` : ''}\n${styleInstruction}\n${livelyInstruction}${planAngleInstruction}${povThaiHomeRule}${utilityExpertRule}${audioModeRule}\nจำกฎเหล็ก:\n0) ต้องถอดข้อความชื่อสินค้าทั้งหมดที่ปรากฏในรูปภาพแบบคำต่อคำครบทุกตัวอักษรใส่ใน exact_product_name_from_image (ส่วนในบทพูด ปก แคปชั่น ตะกร้า ห้ามมีคำว่า ปวดหลัง/แก้ปวดหลัง/ไม่ปวดหลัง/ภูมิแพ้/ฆ่าเชื้อ/99.9%/100% เด็ดขาด)\n1) ${isMusicSilentMode ? 'โหมด [music]: ห้ามแต่งบทพูดใน Video Prompt ให้เน้นช็อตใช้งานจริงด้วยมือล้วน 6–8 วิ วนลูปสวยๆ!' : 'ห้ามเปิดบทพูดด้วยคำว่า "เบื่อไหม...", "ใครเคย...", "ทุกคน วันนี้..." และห้ามพูดคำว่า "จะรอดหรือร่วง" เด็ดขาด! รอบนี้ต้องเปิดใน 1.5 วิแรกตามสูตรฮุคประจำรอบคือ -> ' + hookArchetype + ' <- และต้องใส่อินเนอร์เสียงพูดภาษาอังกฤษแบบเร้าใจมีชีวิตชีวาใน Video Prompt (ห้ามใช้คำว่า speaking warmly)'}\n2) คุม Lip-Sync vs Hands-Only: ${isMusicSilentMode ? 'ต้องเป็น hands-only / POV framing ไม่เห็นหน้าคนเด็ดขาด!' : 'ถ้าเห็นหน้าคนต้องระบุให้ปากขยับพูดภาษาไทยเป๊ะตามบท (accurate Thai lip-sync, never silent smiling face); ถ้าใช้เสียงบรรยายนอกจอให้ถ่ายเฉพาะมือกับสินค้า (hands-only below-chin framing)'}\n3) ห้ามพูดคำว่า "ราคาหลักสิบ" ให้ปัดเป็นเพดานราคาปลอดภัย (เช่น 79 บาท -> "งบไม่ถึงร้อย / แบงก์ร้อยมีทอน", 2XX บาท -> "สามร้อยมีทอน") และถ้าพูด % ส่วนลด ต้องปัดลงให้ต่ำกว่าในภาพและลงท้ายด้วย 0 หรือ 5 เท่านั้น (เช่น 78% -> 75%)\n4) ห้ามมีข้อความขึ้นในคลิปและใน Storyboard และต้องใส่ "no background music" ใน Negatives ของ Gemini Omni Video Prompt (ฟิลด์ kling_master_prompt) พร้อมใส่บล็อก [Living Background & Natural Life Detail] และห้ามใช้ไวยากรณ์ Kling อย่าง <<<image_1>>> หรือ ++\n5) ชุดแฮชแท็กต้องมี 5 แบบ แบบละ 5 แฮชแท็กเป๊ะๆ`
       });
 
       const modelsToTry = getModelQueue();
@@ -3228,16 +3276,19 @@ ${itemCountLockNote}
 
     function buildVoiceActingDirection(styleText) {
       const s = String(styleText || '');
+      if (/19\.|20\.|Home Hack|Expert|สอนเช็ก|ทริคแก้ปัญหา/i.test(s)) {
+        return 'Knowledgeable, confident, crystal-clear close-mic Thai insider voice with crisp pacing and genuine helpful authority — zero room echo, zero pushy sales tone';
+      }
       if (/13\.|14\.|15\.|16\.|โกดัง|โรงงาน|ตลาด|ค้าส่ง|พนักงาน|แพ็ก|warehouse|market|mall|showroom|packing|hard-sell/i.test(s)) {
-        return 'High-energy, fast-paced, excited Thai warehouse/shop seller voice with punchy pitch variation, real urgency, and infectious deal enthusiasm (live-seller energy, NOT flat or monotone)';
+        return 'High-energy, fast-paced, crystal-clear close-mic Thai warehouse/shop seller voice with punchy pitch variation, real urgency, and infectious deal enthusiasm (live-seller energy, zero room echo, NOT flat or monotone)';
       }
       if (/6\.|11\.|12\.|เพื่อน|Banter|Reply|Social Proof|Mistake/i.test(s)) {
-        return 'Animated, conversational Thai friend-to-friend voice with natural rhythm, bright energy, playful reactions, and authentic excitement (NOT flat or sleepy)';
+        return 'Animated, conversational, crystal-clear close-mic Thai friend-to-friend voice with natural rhythm, bright energy, playful reactions, and authentic excitement (zero room echo, NOT flat or sleepy)';
       }
       if (/3\.|4\.|7\.|10\.|Hands-Only|POV|Macro|Hidden Feature|Aesthetic/i.test(s)) {
-        return 'Crisp, upbeat, close-mic Thai creator voiceover with lively pacing, curious hook energy, and tactile enthusiasm (no background music, clean voice + real foley only)';
+        return 'Crisp, upbeat, crystal-clear close-mic Thai creator voiceover with lively pacing, curious hook energy, and tactile enthusiasm (zero room echo, no background music, clean voice + real foley only)';
       }
-      return 'Expressive, curious, high-conviction Thai creator voice opening with an immediate scroll-stopping hook, lively pitch inflection, and genuine impressed "wow!" energy on the reveal (NEVER flat or monotone)';
+      return 'Expressive, curious, crystal-clear close-mic Thai creator voice opening with an immediate scroll-stopping hook, lively pitch inflection, and genuine impressed "wow!" energy on the reveal (zero room echo, NEVER flat or monotone)';
     }
 
     function ensureVoiceAndNoTextInKlingPrompt(klingPrompt, cleanScript, styleText = '', isMusicMode = false) {
@@ -3263,6 +3314,12 @@ ${itemCountLockNote}
         }
         if (isRoadsideOrThaiHome && !/ordinary Thai|everyday Thai/i.test(kp)) {
           kp += `\n\n[Realism Setting Lock]: Everyday ordinary Thai environment (local concrete/wooden house porch, laundry rack, street-side parked cars, tropical trees bokeh in natural daylight — NO luxury studio, NO fake perfection). Hands actively using the product.`;
+        }
+        if (!/continuous framing|push-in|pull-back|orbital|dolly/i.test(kp)) {
+          kp += `\n\n[Camera Motion]: Smooth continuous framing shift in one uninterrupted shot (tight macro detail transitioning smoothly to medium-wide action shot and steady end hold) — dynamic visual energy with ZERO scene cuts.`;
+        }
+        if (!/vivid natural color|crisp high-clarity|clean white balance/i.test(kp)) {
+          kp += `\n\n[Color & Clarity Lock]: Rich vivid natural colors, crisp high-clarity daylight exposure, clean accurate white balance, tack-sharp product detail (NEVER flat, muddy, dull, or grey-cast).`;
         }
         kp += `\n\n[Camera Framing & Silent Audio Lock (TikTok Music Mode)]: Keep framing strictly on hands and the product (POV / below-chin only, NO person's face visible). NO voiceover, NO dialogue, NO speaking, NO background music (subtle natural physical foley only — music will be added from TikTok Commercial Sounds upon upload).`;
         if (!/no on-screen text/i.test(kp)) {
@@ -3295,6 +3352,18 @@ ${itemCountLockNote}
         }
       } else if (/(?:woman|man|person|creator|owner|seller|vendor|worker|girl|guy|face|smiling)/i.test(kp) && !/lip-sync/i.test(kp)) {
         kp += `\n\n[Lip-Sync Performance Lock]: Whenever a person's face is visible on camera, they MUST actively speak the Thai dialogue directly to camera with accurate Thai lip-sync, natural animated mouth movement, and expressive eyebrows (NEVER show a silent closed-mouth smiling face during voiceover).`;
+      }
+      // Ensure smooth continuous framing shift (dynamic without breaking single-shot consistency)
+      if (!/continuous framing|push-in|pull-back|orbital|dolly/i.test(kp)) {
+        kp += `\n\n[Camera Motion]: Smooth continuous framing shift in one uninterrupted shot (tight macro detail transitioning smoothly to medium-wide action shot and steady end hold) — dynamic visual energy with ZERO scene cuts.`;
+      }
+      // Enforce vivid natural colors & crisp daylight exposure
+      if (!/vivid natural color|crisp high-clarity|clean white balance/i.test(kp)) {
+        kp += `\n\n[Color & Clarity Lock]: Rich vivid natural colors, crisp high-clarity daylight exposure, clean accurate white balance, tack-sharp product detail (NEVER flat, muddy, dull, or grey-cast).`;
+      }
+      // Enforce crystal-clear close-mic audio with zero room echo
+      if (!/zero room echo|close-mic/i.test(kp)) {
+        kp += `\n\n[Audio Clarity Lock]: Crystal-clear close-mic Thai voice with crisp articulation, zero room echo, zero muffled audio + clean real physical foley (no background music).`;
       }
       // Ensure strict no-text & dry audio (no background music) constraints are present
       if (!/no on-screen text/i.test(kp)) {
@@ -3341,6 +3410,13 @@ ${itemCountLockNote}
       return (s.match(/[A-Za-z]{3,}/g) || []).length >= 3 ? s : '';
     }
 
+    function ensureVividColorInImagePrompt(str) {
+      const s = sanitizeStillImagePrompt(str);
+      if (!s) return '';
+      if (/vivid natural color|clean white balance|crisp.*daylight/i.test(s)) return s;
+      return `${s} Color & Clarity: rich vivid natural colors, crisp well-exposed daylight, clean white balance, tack-sharp product focus (never muddy, flat, or grey-cast).`;
+    }
+
     function buildKeyframePromptFallback(d) {
       const first = (d.storyboard || [])[0] || {};
       const cam = stripThaiForImagePrompt(first.camera_lens) || 'MS, 35mm lens, eye level';
@@ -3351,8 +3427,9 @@ ${itemCountLockNote}
         'Moment: the opening pose of the video, the product clearly visible and in focus, hands (if any) holding it naturally.',
         `Camera: ${cam}.`,
         `Lighting: ${light}.`,
+        'Color & Clarity: rich vivid natural colors, crisp well-exposed daylight, clean white balance, tack-sharp product focus (never muddy, flat, or grey-cast).',
         'Composition: keep the top 12% and bottom 20% of the frame free of key elements.',
-        'Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers, no distorted product.'
+        'Negatives: no text, no captions, no logos, no watermarks, no extra products, no unrequested pets, natural hands with five fingers, no distorted product.'
       ].join('\n');
     }
 
@@ -3493,9 +3570,9 @@ ${itemCountLockNote}
       const finalKlingPrompt = ensureVoiceAndNoTextInKlingPrompt(d.kling_master_prompt, cleanScript, styleContext, selectedAudioMode === 'music');
       document.getElementById('klingPromptBox').textContent = finalKlingPrompt;
 
-      // 3.1 Start Frame + 3.2 End Frame + 3.3 Storyboard grid image prompts (sanitized to strip any stray voiceover/Thai dialogue)
-      const keyframePrompt = sanitizeStillImagePrompt(d.keyframe_image_prompt) || buildKeyframePromptFallback(d);
-      const endFramePrompt = sanitizeStillImagePrompt(d.end_frame_image_prompt) || buildEndFramePromptFallback(d);
+      // 3.1 Start Frame + 3.2 End Frame + 3.3 Storyboard grid image prompts (sanitized + vivid color clarity lock on 3.1/3.2)
+      const keyframePrompt = ensureVividColorInImagePrompt(d.keyframe_image_prompt) || buildKeyframePromptFallback(d);
+      const endFramePrompt = ensureVividColorInImagePrompt(d.end_frame_image_prompt) || buildEndFramePromptFallback(d);
       const storyboardImgPrompt = sanitizeStillImagePrompt(d.storyboard_grid_prompt) || buildStoryboardGridPromptFallback(d);
       document.getElementById('keyframePromptBox').textContent = keyframePrompt;
       document.getElementById('endFramePromptBox').textContent = endFramePrompt;
@@ -4926,8 +5003,8 @@ ${itemCountLockNote}
   },
   "defects": [{"timestamp": "เช่น 0:02-0:05", "issue": "จุดบกพร่องที่พบจริงภาษาไทย"}],
   "fix_advice_th": "คำแนะนำการแก้สั้นๆ 1-2 ข้อสำหรับคนทำคลิป",
-  "repaired_keyframe_prompt": "ถ้า FAIL ให้เขียน Prompt สร้างภาพนิ่ง Start Frame 9:16 ภาษาอังกฤษฉบับแก้ใหม่ (NO voiceover/dialogue inside 3.1!, exact product type/shape/material and coherent count matching reference photo or set size, ordinary Thai everyday home/setting, NO glitch stacking/clipping, clean hands with five fingers, no text/logos)",
-  "repaired_video_prompt": "ถ้า FAIL ให้เขียน Gemini Omni Video Prompt ภาษาอังกฤษฉบับแก้ใหม่ (Single continuous shot, NO scene cuts, keep product coherent and consistent with ZERO stacking/duplication/morphing, calm controlled single action, ${isMusicMode ? 'NO voiceover, NO dialogue, NO face visible, subtle foley only' : 'accurate Thai lip-sync or hands-only below-chin framing with clean Thai voiceover'}, no text, no background music)"
+  "repaired_keyframe_prompt": "ถ้า FAIL ให้เขียน Prompt สร้างภาพนิ่ง Start Frame 9:16 ภาษาอังกฤษฉบับแก้ใหม่ (NO voiceover/dialogue inside 3.1!, exact product type/shape/material and coherent count matching reference photo or set size, ordinary Thai everyday home/setting, rich vivid natural colors, crisp lighting (never dull/grey), NO unrequested pets/cats, NO glitch stacking/clipping, clean hands with five fingers, no text/logos)",
+  "repaired_video_prompt": "ถ้า FAIL ให้เขียน Gemini Omni Video Prompt ภาษาอังกฤษฉบับแก้ใหม่ (Single continuous shot, NO scene cuts, smooth continuous framing shift without cuts, keep product coherent and consistent with ZERO stacking/duplication/morphing, calm controlled single action, vivid crisp colors, ${isMusicMode ? 'NO voiceover, NO dialogue, NO face visible, subtle foley only' : 'accurate Thai lip-sync or hands-only below-chin framing with crystal-clear close-mic Thai voice and zero room echo'}, no text, no background music, no unrequested pets/cats)"
 }`;
 
       const buildParts = (includeVideoBlob) => {
