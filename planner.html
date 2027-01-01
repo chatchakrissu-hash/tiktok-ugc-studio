@@ -883,49 +883,33 @@
           <div id="rcExtractStatus" style="font-size:12.5px; color:var(--accent-2); margin-top:6px;"></div>
         </div>
 
-        <!-- Extracted comments checklist -->
+        <!-- Extracted comments checklist with per-row AI product matching -->
         <div id="rcCommentsListWrap" style="margin-bottom:16px;">
-          <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:8px;">
-            📋 ขั้นที่ 2: ตรวจสอบ / ติ๊กเลือกคอมเมนต์ที่จะให้น้องทำคลิปตอบ (แก้ไขข้อความได้ทุกช่อง)
+          <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px;">
+            📋 ขั้นที่ 2: ตรวจสอบ / ติ๊กเลือกคอมเมนต์ &amp; สินค้าปักตะกร้าแยกทีละบรรทัด
           </div>
-          <div id="rcCommentsRows" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+            🤖 AI จะดู <b>รูปปกเล็กด้านขวามือ + ข้อความปก + คำถาม</b> แล้วจับคู่สินค้าจากคลังช่องให้อัตโนมัติรายบรรทัด (1 รูปมีหลายสินค้าก็เลือกแยกกันได้เลย!) — <b style="color:var(--green);">🟢 จับคู่ชัวร์</b> · <b style="color:var(--gold);">🟡 เช็กรุ่นนิดนึง (เช่น 4&quot; vs 8&quot;)</b>
+          </div>
+          <div id="rcCommentsRows" style="display:flex; flex-direction:column; gap:8px; overflow-x:auto;">
             <div style="font-size:12.5px; color:var(--muted); padding:10px 12px; border:1px dashed var(--border); border-radius:10px;">
               ยังไม่มีรายการคอมเมนต์ — แนบรูปแคปแล้วกด &quot;🤖 อ่านคอมเมนต์จากรูปแคปด้วย Gemini AI&quot; หรือกด &quot;➕ เพิ่มแถวคอมเมนต์เอง&quot; ครับ
             </div>
           </div>
         </div>
 
-        <!-- Product binding -->
+        <!-- Schedule settings (per-row products are chosen above) -->
         <div style="border-top:1px dashed var(--border); padding-top:14px; margin-bottom:14px;">
           <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:10px;">
-            🛒 ขั้นที่ 3: ผูกคู่กับสินค้าที่จะปักตะกร้า &amp; วันเริ่มลงช่อง OMNI 5
-          </div>
-          <div style="margin-bottom:10px;">
-            <label class="field-label">📦 เลือกสินค้าจากคลังในตารางเดือนนี้ (แนะนำ — เร็วสุด ไม่ผิด SKU)</label>
-            <select id="rcCatalogSelect" onchange="onRcCatalogSelect(this.value)">
-              <option value="">-- เลือกสินค้าในตาราง หรือกรอก SKU/ลิงก์ด้านล่าง --</option>
-            </select>
-          </div>
-          <div style="display:grid; grid-template-columns: 1fr auto; gap:10px; margin-bottom:10px;">
-            <div>
-              <label class="field-label">🔗 หรือวางรหัสสินค้า 19 หลัก / ลิงก์สินค้า TikTok</label>
-              <input type="text" id="rcSkuOrLink" placeholder="เช่น 1729596200363067636 หรือลิงก์สินค้า" />
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button type="button" class="btn btn-gold" onclick="lookupReplyProductMeta()">🔍 ดึงชื่อ &amp; รูป</button>
-            </div>
+            📅 ขั้นที่ 3: ตั้งค่าวันเริ่มลงช่อง OMNI 5
           </div>
           <div class="config-grid" style="margin-top:0; margin-bottom:10px;">
-            <div style="grid-column: span 2;">
-              <label class="field-label">🏷️ ชื่อสินค้าเต็ม</label>
-              <input type="text" id="rcProdName" placeholder="ระบบจะเติมให้อัตโนมัติเมื่อเลือกจากคลังด้านบน..." />
-            </div>
             <div>
               <label class="field-label">📅 เริ่มลงช่อง OMNI 5 ตั้งแต่วันที่</label>
               <input type="date" id="rcStartDate" />
             </div>
-            <div>
-              <label class="field-label">🔗 ลิงก์คลิปต้นทาง TikTok (ไม่บังคับ — ส่งเข้า Telegram)</label>
+            <div style="grid-column: span 2;">
+              <label class="field-label">🔗 ลิงก์คลิปต้นทางเริ่มต้น TikTok (ไม่บังคับ — ส่งเข้า Telegram)</label>
               <input type="text" id="rcSourceVideoUrl" placeholder="https://www.tiktok.com/@.../video/..." />
             </div>
           </div>
@@ -1201,6 +1185,7 @@
           fetch('/api/plan').then(r => r.json())
         ]);
         stylesList = stResp.styles || [];
+        channelCatalogMemory = Array.isArray(planResp.channel_catalog_items) ? planResp.channel_catalog_items : [];
         document.getElementById('serverStatusBadge').textContent = '✅ พร้อมทำงาน';
         document.getElementById('catalogMemoryBadge').textContent = `คลังจำช่อง: ${planResp.channel_catalog_size || 0} รายการ`;
         if (planResp.plan && Array.isArray(planResp.plan.days) && planResp.plan.days.length > 0) {
@@ -1756,9 +1741,11 @@
       }
     }
 
-    // Tab 3: Comment Reply Screenshot Extractor & OMNI 5 Injector
+    // Tab 3: Comment Reply Screenshot Extractor & Per-Row AI Product Matcher + OMNI 5 Injector
+    let channelCatalogMemory = [];
+    let rcCustomProducts = []; // [{ sku, name, code, cat, price, image, isCustom }]
     let rcScreenshots = []; // [{ name, dataUrl, mimeType, base64 }]
-    let rcExtractedComments = []; // [{ checked, commenter, question, comment_date, source_cover_hint, source_video_url, is_actionable_question, note_th }]
+    let rcExtractedComments = []; // [{ checked, commenter, question, comment_date, source_cover_hint, is_actionable_question, matched_sku, product_name, match_confidence, match_reason_th, show_custom_sku, custom_sku_input }]
 
     function _extractCleanGeminiKey(raw) {
       const s = String(raw || '').trim();
@@ -1798,34 +1785,99 @@
       if (st) { st.textContent = '✅ บันทึกแล้ว'; st.style.color = 'var(--green)'; }
     }
 
+    function getRcProductPool() {
+      const bySku = new Map();
+      const addItem = (p, sourceLabel) => {
+        const sku = String(p?.sku || '').replace(/\D+/g, '');
+        if (!sku || sku.length < 15) return;
+        if (bySku.has(sku)) return;
+        bySku.set(sku, {
+          sku,
+          code: String(p.code || sourceLabel || 'คลัง').trim(),
+          name: String(p.name || '').trim(),
+          cat: String(p.cat || '').trim(),
+          price: Number(p.price || 0),
+          image: String(p.image || '').trim(),
+          sourceLabel,
+        });
+      };
+      ((currentPlan && Array.isArray(currentPlan.catalog)) ? currentPlan.catalog : []).forEach(p => addItem(p, 'ตาราง'));
+      rcCustomProducts.forEach(p => addItem(p, 'ดึงเพิ่ม'));
+      (Array.isArray(channelCatalogMemory) ? channelCatalogMemory : []).forEach(p => addItem(p, 'คลังเดิม'));
+      return Array.from(bySku.values());
+    }
+
     function populateRcCatalogDropdown() {
-      const sel = document.getElementById('rcCatalogSelect');
-      if (!sel) return;
-      const curVal = sel.value;
-      const catalog = (currentPlan && Array.isArray(currentPlan.catalog)) ? currentPlan.catalog : [];
-      sel.innerHTML = `<option value="">-- เลือกสินค้าในตาราง (${catalog.length} รายการ) หรือกรอก SKU ด้านล่าง --</option>` +
-        catalog.map(p => `<option value="${escapeHtml(p.sku || '')}">${escapeHtml(p.code || '')} · ${escapeHtml(String(p.name || '').slice(0, 65))} (${escapeHtml(p.sku || '')})</option>`).join('');
-      if (curVal) sel.value = curVal;
+      // Per-row selectors now read live from getRcProductPool(); re-render rows when plan updates
+      if (rcExtractedComments.length) renderRcCommentRows();
     }
 
-    function onRcCatalogSelect(sku) {
-      if (!sku) return;
-      const p = ((currentPlan && currentPlan.catalog) || []).find(x => String(x.sku) === String(sku));
-      if (!p) return;
-      document.getElementById('rcSkuOrLink').value = p.sku || '';
-      document.getElementById('rcProdName').value = p.name || '';
+    function fallbackMatchProductByText(coverHint, questionText, pool) {
+      const hay = `${coverHint || ''} ${questionText || ''}`.toLowerCase();
+      if (!hay.trim() || !pool.length) return null;
+      const keywords = ['ท็อปเปอร์', 'พรมเช็ดเท้า', 'พรมครัว', 'พรมปูพื้น', 'ผ้าปู', 'ผ้านวม', 'เตาแคมป์', 'ถุงดูดความชื้น', 'ที่วางของ', 'ชั้นวาง', 'ปืนพ่น', 'หมอน', 'topper', 'mat'];
+      const hitKws = keywords.filter(k => hay.includes(k));
+      if (!hitKws.length) return null;
+      let best = null;
+      let bestScore = 0;
+      for (const p of pool) {
+        const nm = `${p.name} ${p.cat}`.toLowerCase();
+        let sc = 0;
+        for (const k of hitKws) if (nm.includes(k)) sc += 2;
+        if (sc > 0) {
+          // Bonus for matching inch/size numbers like 4, 8, 3.5, 5, 6
+          const nums = hay.match(/\d+(?:\.\d+)?/g) || [];
+          for (const n of nums) if (nm.includes(n)) sc += 1;
+          if (sc > bestScore) { bestScore = sc; best = p; }
+        }
+      }
+      return best ? { sku: best.sku, name: best.name, confidence: 'medium', reason: `จับคู่จากคำ "${hitKws.join(', ')}" (เช็กรุ่นให้ชัวร์)` } : null;
     }
 
-    async function lookupReplyProductMeta() {
-      const raw = (document.getElementById('rcSkuOrLink').value || '').trim();
-      if (!raw) { alert('วางลิงก์ TikTok หรือรหัส 19 หลักก่อนครับ'); return; }
+    function onRcRowProductChange(idx, val) {
+      const c = rcExtractedComments[idx];
+      if (!c) return;
+      if (val === '__custom__') {
+        c.show_custom_sku = true;
+        c.matched_sku = '';
+        c.product_name = '';
+        c.match_confidence = 'none';
+        c.match_reason_th = 'วางลิงก์/SKU 19 หลักแล้วกด 🔍 ดึง';
+      } else {
+        c.show_custom_sku = false;
+        const p = getRcProductPool().find(x => x.sku === val);
+        c.matched_sku = val || '';
+        c.product_name = p ? p.name : '';
+        c.match_confidence = val ? 'high' : 'none';
+        c.match_reason_th = val ? 'เลือกด้วยตนเองแล้ว' : '';
+      }
+      renderRcCommentRows();
+    }
+
+    async function resolveRowCustomProduct(idx) {
+      const c = rcExtractedComments[idx];
+      if (!c) return;
+      const raw = String(c.custom_sku_input || '').trim();
+      if (!raw) { alert('วางลิงก์ TikTok หรือรหัส 19 หลักในช่องก่อนครับ'); return; }
       try {
         showToast('🔍 กำลังดึงชื่อและรูปสินค้า...', 0);
         const res = await apiPost('/api/resolve-item', { sku_or_link: raw });
         const item = res.item || {};
-        if (item.sku) document.getElementById('rcSkuOrLink').value = item.sku;
-        if (item.name) document.getElementById('rcProdName').value = item.name;
-        showToast(item.sku ? `✅ พบ SKU: ${item.sku}` : '⚠️ ยังไม่พบ SKU 19 หลัก');
+        const sku = String(item.sku || '').replace(/\D+/g, '');
+        if (!sku || sku.length < 15) {
+          showToast('⚠️ ยังไม่พบ SKU 19 หลัก กรุณาวางเลข 19 หลักตรงๆ ครับ', 6000);
+          return;
+        }
+        if (!rcCustomProducts.some(x => x.sku === sku)) {
+          rcCustomProducts.unshift({ sku, name: item.name || sku, code: 'ดึงเพิ่ม', cat: item.cat || '', price: Number(item.price || 0), image: item.image || '' });
+        }
+        c.matched_sku = sku;
+        c.product_name = item.name || sku;
+        c.match_confidence = 'high';
+        c.match_reason_th = 'ดึงข้อมูลจากลิงก์/SKU สำเร็จ';
+        c.show_custom_sku = false;
+        renderRcCommentRows();
+        showToast(`✅ ผูกสินค้า SKU: ${sku} เรียบร้อย!`);
       } catch (err) {
         showToast(`❌ ${err.message}`, 6000);
       }
@@ -1870,19 +1922,53 @@
         wrap.innerHTML = `<div style="font-size:12.5px; color:var(--muted); padding:10px 12px; border:1px dashed var(--border); border-radius:10px;">ยังไม่มีรายการคอมเมนต์</div>`;
         return;
       }
-      wrap.innerHTML = rcExtractedComments.map((c, idx) => `
-        <div style="display:grid; grid-template-columns: auto 130px 1.4fr 1fr 110px auto; gap:8px; align-items:center; padding:10px; border-radius:10px; background:var(--card-2); border:1px solid ${c.checked ? 'rgba(37,244,238,0.55)' : 'var(--border)'};">
-          <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="rcExtractedComments[${idx}].checked=this.checked;renderRcCommentRows();" style="width:18px;height:18px;cursor:pointer;" />
+      const pool = getRcProductPool();
+      const headerHtml = `
+        <div style="display:grid; grid-template-columns: 28px 120px 1.1fr 0.9fr 96px 270px 64px; gap:8px; align-items:center; padding:6px 10px; font-size:11.6px; font-weight:800; color:var(--muted); min-width:860px;">
+          <div style="text-align:center;">เลือก</div>
+          <div>👤 คนเม้นต์</div>
+          <div>❓ คำถามที่จะตอบ</div>
+          <div>🎬 ข้อความปกคลิปเดิม (ขวา)</div>
+          <div>📅 วันที่</div>
+          <div>🛒 สินค้าปักตะกร้า (แยกทีละบรรทัด)</div>
+          <div style="text-align:center;">สถานะ</div>
+        </div>
+      `;
+      const rowsHtml = rcExtractedComments.map((c, idx) => {
+        const hasSku = Boolean(c.matched_sku);
+        const confBadge = !hasSku
+          ? `<span style="color:#ef4444; font-weight:800; font-size:11px;">🔴 กรุณาเลือกสินค้า</span>`
+          : (c.match_confidence === 'high'
+            ? `<span style="color:var(--green); font-weight:800; font-size:11px;">🟢 AI จับคู่ชัวร์</span>`
+            : `<span style="color:var(--gold); font-weight:800; font-size:11px;">🟡 เช็กรุ่นนิดนึง</span>`);
+        const optHtml = `<option value="">-- เลือกสินค้าในคลัง --</option>` +
+          pool.map(p => `<option value="${escapeHtml(p.sku)}" ${c.matched_sku === p.sku ? 'selected' : ''}>${escapeHtml(p.code)} · ${escapeHtml(p.name.slice(0, 48))}</option>`).join('') +
+          `<option value="__custom__" ${c.show_custom_sku ? 'selected' : ''}>➕ วาง SKU / ลิงก์สินค้าอื่นเอง...</option>`;
+        return `
+        <div style="display:grid; grid-template-columns: 28px 120px 1.1fr 0.9fr 96px 270px 64px; gap:8px; align-items:start; padding:10px; border-radius:10px; background:var(--card-2); border:1px solid ${c.checked ? (hasSku ? 'rgba(37,244,238,0.55)' : 'rgba(239,68,68,0.65)') : 'var(--border)'}; min-width:860px;">
+          <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="rcExtractedComments[${idx}].checked=this.checked;renderRcCommentRows();" style="width:18px;height:18px;margin-top:8px;cursor:pointer;" />
           <input type="text" value="${escapeHtml(c.commenter || '')}" placeholder="ชื่อคนเม้นต์" oninput="rcExtractedComments[${idx}].commenter=this.value;" />
           <input type="text" value="${escapeHtml(c.question || '')}" placeholder="คำถามคอมเมนต์" oninput="rcExtractedComments[${idx}].question=this.value;" />
           <input type="text" value="${escapeHtml(c.source_cover_hint || '')}" placeholder="ข้อความปกคลิปเดิม" oninput="rcExtractedComments[${idx}].source_cover_hint=this.value;" />
-          <input type="text" value="${escapeHtml(c.comment_date || '')}" placeholder="วันที่เม้นต์" oninput="rcExtractedComments[${idx}].comment_date=this.value;" />
-          <div style="display:flex; gap:5px; align-items:center;">
-            ${c.is_actionable_question === false ? `<span class="badge" style="color:var(--muted); font-size:10.5px;">ข้ามแนะนำ</span>` : `<span class="badge" style="color:var(--green); border-color:var(--green); font-size:10.5px;">น่าตอบ</span>`}
-            <button type="button" class="btn btn-sm" style="padding:3px 7px;" onclick="rcExtractedComments.splice(${idx},1);renderRcCommentRows();">✕</button>
+          <input type="text" value="${escapeHtml(c.comment_date || '')}" placeholder="วันที่" oninput="rcExtractedComments[${idx}].comment_date=this.value;" />
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <select onchange="onRcRowProductChange(${idx}, this.value)" style="font-size:12px; padding:6px 8px;">${optHtml}</select>
+            ${c.show_custom_sku ? `
+              <div style="display:flex; gap:4px;">
+                <input type="text" value="${escapeHtml(c.custom_sku_input || '')}" placeholder="วาง SKU 19 หลัก/ลิงก์" oninput="rcExtractedComments[${idx}].custom_sku_input=this.value;" style="font-size:11.5px; padding:5px 7px; flex:1;" />
+                <button type="button" class="btn btn-sm btn-gold" style="padding:4px 8px; font-size:11px;" onclick="resolveRowCustomProduct(${idx})">🔍 ดึง</button>
+              </div>
+            ` : ''}
+            <div style="line-height:1.25;">${confBadge}${c.match_reason_th ? ` <span style="font-size:10.5px; color:var(--muted);">· ${escapeHtml(c.match_reason_th)}</span>` : ''}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
+            ${c.is_actionable_question === false ? `<span class="badge" style="color:var(--muted); font-size:10px; padding:2px 5px;">ข้าม</span>` : `<span class="badge" style="color:var(--green); border-color:var(--green); font-size:10px; padding:2px 5px;">น่าตอบ</span>`}
+            <button type="button" class="btn btn-sm" style="padding:2px 8px;" onclick="rcExtractedComments.splice(${idx},1);renderRcCommentRows();">✕</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+      wrap.innerHTML = headerHtml + rowsHtml;
     }
 
     function addBlankRcCommentRow() {
@@ -1893,6 +1979,12 @@
         comment_date: '',
         source_cover_hint: '',
         is_actionable_question: true,
+        matched_sku: '',
+        product_name: '',
+        match_confidence: 'none',
+        match_reason_th: '',
+        show_custom_sku: false,
+        custom_sku_input: '',
       });
       renderRcCommentRows();
     }
@@ -1911,9 +2003,24 @@
       const btn = document.getElementById('btnExtractComments');
       const st = document.getElementById('rcExtractStatus');
       if (btn) btn.disabled = true;
-      if (st) st.textContent = '⏳ กำลังให้ Gemini AI อ่านรูปแคปคอมเมนต์...';
+      if (st) st.textContent = '⏳ กำลังให้ Gemini AI อ่านคอมเมนต์และจับคู่สินค้าจากรูปปกขวา...';
 
-      const promptText = `อ่านคอมเมนต์ TikTok ทั้งหมดในรูปแคปหน้าจอที่แนบมา แล้วคัดแยกเป็น JSON Object เท่านั้น:
+      const pool = getRcProductPool();
+      const catalogText = pool.slice(0, 80).map(p =>
+        `- SKU: ${p.sku} | รหัส: ${p.code} | ชื่อ: ${p.name.slice(0, 90)}${p.cat ? ` | หมวด: ${p.cat}` : ''}${p.price ? ` | ราคา~${Math.round(p.price)}บ.` : ''}`
+      ).join('\n');
+
+      const promptText = `อ่านคอมเมนต์ TikTok ทั้งหมดในรูปแคปหน้าจอที่แนบมา พร้อมดู "รูปปกคลิปเล็กด้านขวามือ + ข้อความบนปก + คำถาม" ของแต่ละแถว แล้วจับคู่กับรายการสินค้าในคลังช่องด้านล่างนี้ทีละบรรทัด!
+
+คลังสินค้าของช่อง (เลือก matched_sku จากรายการนี้เท่านั้น ถ้าไม่มั่นใจจริงๆ ให้ใส่ ""):
+${catalogText || '(ไม่มีคลังสินค้า)'}
+
+กฎการระบุ match_confidence:
+- "high": มั่นใจมากว่าตรงสินค้านี้ (เช่น มีสินค้าตัวเดียวในหมวดนั้น หรือเห็นลักษณะ/ตัวเลข/สี/ชื่อตรงชัดเจน)
+- "medium": มีสินค้าคล้ายกันหลายรุ่นในคลัง (เช่น ท็อปเปอร์ 4 นิ้ว vs 8 นิ้ว, พรมเช็ดเท้าหลายรุ่น) — ให้เลือกตัวที่น่าจะใช่ที่สุดใส่ matched_sku ไว้ก่อน แล้วเตือนใน match_reason_th ให้เจ้าของช่องเช็ก!
+- "none": หาสินค้าที่เกี่ยวข้องในคลังไม่เจอเลย
+
+ตอบกลับเป็น JSON Object เท่านั้น:
 {
   "comments": [
     {
@@ -1921,8 +2028,10 @@
       "question": "ข้อความคอมเมนต์ตรงตัว",
       "comment_date": "วันที่ เช่น 20 ธ.ค. 2026",
       "source_cover_hint": "ข้อความสั้นๆ ที่เห็นบนรูปปกคลิปด้านขวา (ถ้ามี เช่น '5 ฟุตเท่าไหร่?')",
-      "is_actionable_question": true หรือ false (true = เป็นคำถามจริงก่อนตัดสินใจซื้อ เช่น ความหนา/ขนาด/สี/ราคา/วิธีใช้/มีของไหม; false = แค่คำสั้นๆ ไม่ใช่คำถาม เช่น สนใจ, สนใจค่ะ, 97ปค, ตัวเลขลอยๆ, อีโมจิ),
-      "note_th": "เหตุผลสั้นๆ"
+      "is_actionable_question": true หรือ false (true = คำถามจริงก่อนซื้อ; false = คำสั้นๆ เช่น สนใจ, 97ปค, อีโมจิ),
+      "matched_sku": "เลข SKU 19 หลักจากคลังด้านบนที่ตรงกับรูปปกขวาและคำถาม",
+      "match_confidence": "high หรือ medium หรือ none",
+      "match_reason_th": "เหตุผลสั้นๆ เช่น 'รูปท็อปเปอร์น้ำเงิน + ถามความหนา (เช็ก 4 นิ้ว/8 นิ้ว)'"
     }
   ]
 }`;
@@ -1934,7 +2043,7 @@
       let lastErr = '';
       for (const mName of models) {
         try {
-          if (st) st.textContent = `⏳ กำลังอ่านคอมเมนต์ด้วย ${mName}...`;
+          if (st) st.textContent = `⏳ กำลังอ่านคอมเมนต์ + จับคู่สินค้าด้วย ${mName}...`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1961,18 +2070,46 @@
         if (st) st.textContent = `❌ อ่านรูปไม่สำเร็จ: ${lastErr}`;
         return;
       }
-      rcExtractedComments = parsed.comments.map(c => ({
-        checked: Boolean(c.is_actionable_question),
-        commenter: String(c.commenter || '').trim(),
-        question: String(c.question || '').trim(),
-        comment_date: String(c.comment_date || '').trim(),
-        source_cover_hint: String(c.source_cover_hint || '').trim(),
-        is_actionable_question: Boolean(c.is_actionable_question),
-        note_th: String(c.note_th || '').trim(),
-      })).filter(c => c.question);
+
+      const poolBySku = new Map(pool.map(p => [p.sku, p]));
+      const poolByCode = new Map(pool.map(p => [String(p.code || '').toUpperCase(), p]));
+      rcExtractedComments = parsed.comments.map(c => {
+        const rawMatch = String(c.matched_sku || '').trim();
+        const digits = rawMatch.replace(/\D+/g, '');
+        let prod = poolBySku.get(digits) || poolByCode.get(rawMatch.toUpperCase()) || null;
+        let conf = ['high', 'medium', 'none'].includes(c.match_confidence) ? c.match_confidence : (prod ? 'medium' : 'none');
+        let reason = String(c.match_reason_th || '').trim();
+        if (!prod) {
+          const fb = fallbackMatchProductByText(c.source_cover_hint, c.question, pool);
+          if (fb) {
+            prod = poolBySku.get(fb.sku) || null;
+            conf = fb.confidence;
+            reason = fb.reason;
+          }
+        }
+        return {
+          checked: Boolean(c.is_actionable_question),
+          commenter: String(c.commenter || '').trim(),
+          question: String(c.question || '').trim(),
+          comment_date: String(c.comment_date || '').trim(),
+          source_cover_hint: String(c.source_cover_hint || '').trim(),
+          is_actionable_question: Boolean(c.is_actionable_question),
+          matched_sku: prod ? prod.sku : '',
+          product_name: prod ? prod.name : '',
+          match_confidence: prod ? conf : 'none',
+          match_reason_th: reason,
+          show_custom_sku: false,
+          custom_sku_input: '',
+        };
+      }).filter(c => c.question);
       renderRcCommentRows();
       const qCount = rcExtractedComments.filter(c => c.checked).length;
-      if (st) st.textContent = `✅ อ่านได้ ${rcExtractedComments.length} เม้นต์ (ติ๊กเลือกคำถามน่าตอบให้แล้ว ${qCount} ข้อ — อย่าลืมเลือกสินค้าด้านล่างก่อนกดวางลง OMNI 5!)`;
+      const mCount = rcExtractedComments.filter(c => c.checked && c.matched_sku).length;
+      const warnCount = rcExtractedComments.filter(c => c.checked && c.match_confidence === 'medium').length;
+      if (st) {
+        st.textContent = `✅ อ่านได้ ${rcExtractedComments.length} เม้นต์ · ติ๊กเลือกคำถาม ${qCount} ข้อ · AI จับคู่สินค้าให้แล้ว ${mCount}/${qCount} ข้อ` +
+          (warnCount ? ` (🟡 เช็กรุ่น ${warnCount} ข้อก่อนกดวางลง OMNI 5!)` : '');
+      }
     }
 
     async function injectCommentReplies() {
@@ -1981,17 +2118,15 @@
         alert('กรุณาติ๊กเลือกอย่างน้อย 1 คอมเมนต์ที่มีคำถามก่อนครับ');
         return;
       }
-      const skuOrLink = (document.getElementById('rcSkuOrLink').value || '').trim();
-      if (!skuOrLink) {
-        alert('กรุณาเลือกสินค้าจากคลัง หรือกรอก SKU 19 หลักก่อนครับ');
+      const missingProd = selected.find(c => !String(c.matched_sku || '').trim());
+      if (missingProd) {
+        alert(`เม้นต์ของคุณ "${missingProd.commenter || 'ลูกค้า'}" ("${missingProd.question.slice(0, 30)}") ยังไม่ได้เลือกสินค้าครับ\n\nกรุณาเลือกสินค้าในช่องdropdown ท้ายบรรทัดนั้นก่อนกดวางลง OMNI 5!`);
         return;
       }
-      showToast('💬 กำลังวางงานตอบเม้นต์ลงช่อง OMNI 5...', 0);
+      showToast('💬 กำลังวางงานตอบเม้นต์ (แยกสินค้าตามรายบรรทัด) ลงช่อง OMNI 5...', 0);
       try {
         const res = await apiPost('/api/inject-comment-replies', {
           plan: currentPlan,
-          sku_or_link: skuOrLink,
-          name: document.getElementById('rcProdName').value.trim(),
           start_date: document.getElementById('rcStartDate').value,
           source_video_url: document.getElementById('rcSourceVideoUrl').value.trim(),
           overwrite_existing: Boolean(document.getElementById('rcOverwriteExisting').checked),
@@ -2000,6 +2135,8 @@
             question: c.question,
             comment_date: c.comment_date,
             source_cover_hint: c.source_cover_hint,
+            sku_or_link: c.matched_sku,
+            product_name: c.product_name || '',
           })),
         });
         currentPlan = res;
@@ -2015,10 +2152,11 @@
           <div style="font-weight:800; color:var(--accent-2); font-size:15.5px; margin-bottom:6px;">
             ✅ วางงานตอบเม้นต์ลงช่อง OMNI 5 สำเร็จ ${injected.length} คลิป${res.unplaced_count ? ` (ค้างอีก ${res.unplaced_count} ข้อ)` : ''}!
           </div>
-          <ul style="padding-left:20px; font-size:13.3px; line-height:1.7;">
+          <ul style="padding-left:20px; font-size:13.3px; line-height:1.75;">
             ${injected.map(ev => `
               <li><b>วันที่ ${escapeHtml(ev.date_thai)} (${escapeHtml(ev.slot_label)}):</b> ตอบคุณ <b>${escapeHtml(ev.commenter)}</b> — &quot;${escapeHtml(ev.question)}&quot;
-              ${ev.source_cover_hint ? `<span style="color:var(--muted);"> (ปกเดิม: ${escapeHtml(ev.source_cover_hint)})</span>` : ''}</li>
+              <br><span style="color:var(--green); font-size:12.2px;">🛒 สินค้า: <b>${escapeHtml(ev.product_code || '')}</b> ${escapeHtml(ev.product_name || '')} (SKU ${escapeHtml(ev.sku || '')})</span>
+              ${ev.source_cover_hint ? `<span style="color:var(--muted); font-size:12px;"> · ปกเดิม: ${escapeHtml(ev.source_cover_hint)}</span>` : ''}</li>
             `).join('')}
           </ul>
           <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">

@@ -3337,11 +3337,17 @@ def _sync_reply_tasks_registry(entries: list[dict[str, Any]]) -> None:
 
 
 def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
-    """Assign extracted TikTok comment-reply tasks onto OMNI 5 (`reply_fallback`) slots across consecutive days."""
+    """Assign extracted TikTok comment-reply tasks onto OMNI 5 (`reply_fallback`) slots across consecutive days.
+    Supports per-comment `sku_or_link` / `product_name` (falls back to top-level payload values when omitted).
+    """
     plan = dict(payload.get("plan") or {})
     days = plan.get("days") or []
     if not days:
         raise ValueError("ยังไม่มีแผนรายเดือน กรุณาสร้างตารางในแท็บที่ 1 ก่อนครับ")
+
+    default_raw_sku = str(payload.get("sku_or_link") or "").strip()
+    default_name = normalize_thai_text(payload.get("name") or "").strip()
+    default_src_url = str(payload.get("source_video_url") or "").strip()
 
     raw_comments = payload.get("comments") or []
     comments = [
@@ -3350,7 +3356,9 @@ def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
             "question": normalize_thai_text(str(c.get("question") or "")).strip()[:160],
             "comment_date": normalize_thai_text(str(c.get("comment_date") or "")).strip()[:30],
             "source_cover_hint": normalize_thai_text(str(c.get("source_cover_hint") or "")).strip()[:80],
-            "source_video_url": str(c.get("source_video_url") or payload.get("source_video_url") or "").strip(),
+            "source_video_url": str(c.get("source_video_url") or default_src_url).strip(),
+            "sku_or_link": str(c.get("sku_or_link") or c.get("sku") or default_raw_sku).strip(),
+            "product_name": normalize_thai_text(str(c.get("product_name") or c.get("name") or default_name)).strip(),
         }
         for c in raw_comments
         if isinstance(c, dict) and str(c.get("question") or "").strip()
@@ -3358,45 +3366,90 @@ def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
     if not comments:
         raise ValueError("กรุณาเลือกหรือเพิ่มอย่างน้อย 1 คำถามคอมเมนต์ก่อนวางลงตารางครับ")
 
-    raw_sku = str(payload.get("sku_or_link") or "").strip()
     cat_list = plan.get("catalog") or []
-    sku_clean = extract_clean_sku(raw_sku)
-    existing_prod = next((p for p in cat_list if sku_clean and extract_clean_sku(p.get("sku")) == sku_clean), None)
+    cat_by_sku: dict[str, dict[str, Any]] = {}
+    for p in cat_list:
+        s = extract_clean_sku(p.get("sku"))
+        if s and s not in cat_by_sku:
+            cat_by_sku[s] = p
+    hist_by_sku: dict[str, dict[str, Any]] = {}
+    try:
+        for p in load_channel_catalog().values():
+            s = extract_clean_sku(p.get("sku"))
+            if s and s not in hist_by_sku:
+                hist_by_sku[s] = p
+    except Exception:
+        pass
 
-    resolved: dict[str, Any] = {}
-    if existing_prod:
-        resolved = dict(existing_prod)
-        sku = extract_clean_sku(existing_prod.get("sku"))
-    else:
-        unwrapped = unwrap_tiktok_link_or_sku(raw_sku)
-        sku = extract_clean_sku(unwrapped.get("sku") or raw_sku)
-        if not sku:
-            raise ValueError("กรุณาเลือกสินค้าจากตาราง หรือระบุรหัสสินค้า 19 หลัก / ลิงก์ TikTok Shop ที่ถูกต้องครับ")
-        resolved = resolve_product_metadata(
-            {
-                "sku": sku,
-                "name": normalize_thai_text(payload.get("name") or unwrapped.get("og_title") or ""),
-                "image": unwrapped.get("og_image", ""),
-                "link": unwrapped.get("resolved_url", ""),
-            },
-            use_remote_api=True,
-        )
-
-    final_name = normalize_thai_text(payload.get("name") or resolved.get("name") or "").strip()
-    if not final_name:
-        raise ValueError("ไม่พบชื่อสินค้า กรุณาพิมพ์ชื่อสินค้าเต็มก่อนกดแทรกครับ")
-
+    resolved_cache: dict[str, dict[str, Any]] = {}
     images_b64 = payload.get("images_base64") or []
-    final_image = str(resolved.get("image") or "")
-    if images_b64:
-        try:
-            final_image = save_uploaded_sample_image(sku, str(images_b64[0]))
-        except Exception:
-            pass
+    uploaded_override_img = ""
 
-    link_url = str(resolved.get("link") or f"https://shop.tiktok.com/view/product/{sku}?region=TH&locale=th-TH")
-    prod_code = str(resolved.get("code") or f"R{sum(1 for p in cat_list if str(p.get('code','')).startswith('R')) + 1:02d}")
-    prod_tier = str(resolved.get("tier") or "winner")
+    def resolve_comment_product(comment: dict[str, Any]) -> dict[str, Any]:
+        nonlocal uploaded_override_img
+        raw_sku = str(comment.get("sku_or_link") or "").strip()
+        if not raw_sku:
+            raise ValueError(
+                f'เม้นต์ของ "{comment["commenter"]}" ("{comment["question"][:30]}") ยังไม่ได้เลือกสินค้า กรุณาเลือกสินค้าในบรรทัดนั้นก่อนครับ'
+            )
+        cache_key = f"{raw_sku}|{comment.get('product_name', '')}"
+        if cache_key in resolved_cache:
+            return resolved_cache[cache_key]
+
+        sku_clean = extract_clean_sku(raw_sku)
+        existing_prod = cat_by_sku.get(sku_clean) or hist_by_sku.get(sku_clean)
+        if existing_prod:
+            resolved = dict(existing_prod)
+            sku = extract_clean_sku(existing_prod.get("sku"))
+        else:
+            unwrapped = unwrap_tiktok_link_or_sku(raw_sku)
+            sku = extract_clean_sku(unwrapped.get("sku") or raw_sku)
+            if not sku:
+                raise ValueError(
+                    f'เม้นต์ของ "{comment["commenter"]}" ("{comment["question"][:30]}") ยังไม่ได้เลือกสินค้า หรือรหัส SKU 19 หลักไม่ถูกต้องครับ'
+                )
+            resolved = resolve_product_metadata(
+                {
+                    "sku": sku,
+                    "name": normalize_thai_text(comment.get("product_name") or unwrapped.get("og_title") or ""),
+                    "image": unwrapped.get("og_image", ""),
+                    "link": unwrapped.get("resolved_url", ""),
+                },
+                use_remote_api=True,
+            )
+
+        final_name = normalize_thai_text(comment.get("product_name") or resolved.get("name") or "").strip()
+        if not final_name:
+            raise ValueError(f'ไม่พบชื่อสินค้าสำหรับเม้นต์ของ "{comment["commenter"]}" (SKU {sku})')
+
+        final_image = str(resolved.get("image") or "")
+        if images_b64 and not uploaded_override_img:
+            try:
+                uploaded_override_img = save_uploaded_sample_image(sku, str(images_b64[0]))
+            except Exception:
+                pass
+        if uploaded_override_img and len({c.get("sku_or_link") for c in comments}) == 1:
+            final_image = uploaded_override_img
+
+        prod_code = str(resolved.get("code") or "")
+        if not prod_code:
+            prod_code = f"R{sum(1 for p in cat_list if str(p.get('code', '')).startswith('R')) + 1:02d}"
+        prod_info = {
+            "sku": sku,
+            "name": final_name,
+            "image": final_image,
+            "cat": str(resolved.get("cat") or ""),
+            "price": float(resolved.get("price") or 0),
+            "comm": float(resolved.get("comm") or 0),
+            "link": str(resolved.get("link") or f"https://shop.tiktok.com/view/product/{sku}?region=TH&locale=th-TH"),
+            "code": prod_code,
+            "tier": str(resolved.get("tier") or "winner"),
+        }
+        resolved_cache[cache_key] = prod_info
+        return prod_info
+
+    # Validate every comment row upfront before mutating any slot
+    resolved_per_comment = [resolve_comment_product(c) for c in comments]
 
     today_str = dt.date.today().isoformat()
     start_date = str(payload.get("start_date") or today_str).strip() or today_str
@@ -3428,12 +3481,14 @@ def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
     registry_entries: list[dict[str, Any]] = []
     skip_registry = bool(payload.get("_skip_registry_write") or False)
 
-    for idx, comment in enumerate(comments):
+    for idx, (comment, prod_info) in enumerate(zip(comments, resolved_per_comment)):
         if idx >= len(candidate_slots):
             break
         day, sl = candidate_slots[idx]
         prev_name = str(sl.get("name") or "")
         prev_code = str(sl.get("code") or "")
+        sku = prod_info["sku"]
+        final_name = prod_info["name"]
         reply_obj = {
             "commenter": comment["commenter"],
             "question": comment["question"],
@@ -3447,14 +3502,14 @@ def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
         dt_txt = f" ({reply_obj['comment_date']})" if reply_obj["comment_date"] else ""
 
         sl.update({
-            "code": prod_code,
+            "code": prod_info["code"],
             "sku": sku,
             "name": final_name,
-            "image": final_image,
-            "cat": str(resolved.get("cat") or ""),
-            "price": float(resolved.get("price") or 0),
-            "comm": float(resolved.get("comm") or 0),
-            "tier": prod_tier,
+            "image": prod_info["image"],
+            "cat": prod_info["cat"],
+            "price": prod_info["price"],
+            "comm": prod_info["comm"],
+            "tier": prod_info["tier"],
             "starred": True,
             "style_num": 12,
             "style_name": "12. ตอบกลับคอมเมนต์ลูกค้าตรงคำถาม",
@@ -3471,7 +3526,7 @@ def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
             "urgent_badge": f'💬 ตอบคุณ {reply_obj["commenter"]}: "{reply_obj["question"]}"',
             "fallback_note": f"💬 งานตอบเม้นต์{cov_txt}{dt_txt} — บอทจะแปลง 1080p60 ส่งเข้า Telegram แทนการตั้งเวลา",
             "brief_note": f'ตอบคอมเมนต์คุณ {reply_obj["commenter"]}: "{reply_obj["question"]}"',
-            "link": link_url,
+            "link": prod_info["link"],
             "safe_filename": safe_fn,
             "reason": f"แทรกงานตอบคอมเมนต์ลง OMNI 5 แทน {prev_code}",
         })
@@ -3483,6 +3538,9 @@ def inject_comment_replies_into_plan(payload: dict[str, Any]) -> dict[str, Any]:
             "commenter": reply_obj["commenter"],
             "question": reply_obj["question"],
             "source_cover_hint": reply_obj["source_cover_hint"],
+            "product_code": prod_info["code"],
+            "product_name": final_name[:55],
+            "sku": sku,
             "replaced_code": prev_code,
             "replaced_name": prev_name[:60],
             "safe_filename": safe_fn,
@@ -4101,7 +4159,13 @@ class PlannerHTTPHandler(http.server.BaseHTTPRequestHandler):
             return
         if path == "/api/plan":
             plan = json.loads(PLAN_FILE.read_text(encoding="utf-8")) if PLAN_FILE.exists() else {}
-            self._send_json({"ok": True, "plan": plan, "channel_catalog_size": len(load_channel_catalog())})
+            cat_items = list(load_channel_catalog().values())
+            self._send_json({
+                "ok": True,
+                "plan": plan,
+                "channel_catalog_size": len(cat_items),
+                "channel_catalog_items": cat_items,
+            })
             return
         if path == "/api/pool-suggestions":
             winners = []
