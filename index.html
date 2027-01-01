@@ -1800,9 +1800,9 @@
               🎬 เน้นโมเมนต์ชีวิตจริง (ปรับตามสินค้าอัตโนมัติ)
             </div>
             <div class="chip"
-              data-val="เน้นสัตว์เลี้ยงหลากหลายชนิดและท่าทางในฉาก (Playful Diverse Pets — ให้ AI สุ่มหมุนเปลี่ยนชนิดและท่าทางทุกคลิป เช่น น้องหมาเห่าทัก/เล่นลูกบอล, ปลาทองว่ายในตู้, หนูแฮมสเตอร์วิ่งวงล้อ, กระต่ายกระโดด, หรือแมวนอนเล่นของเล่น — ห้ามซ้ำแต่แมวเดินผ่าน!)"
+              data-val="เน้นมีสิ่งมีชีวิต/สัตว์เลี้ยงร่วมซีนแบบเปิดกว้างไม่ซ้ำซาก (Open-Ended Living Creature / Pet — ให้ AI คิดชนิดสัตว์และพฤติกรรมที่หลากหลายอย่างอิสระตามบริบทจริงของฉาก ห้ามวนซ้ำชนิดหรือท่าทางเดิมจากคลิปก่อนหน้า!)"
               onclick="selectLivelyChip(this)">
-              🐾 เน้นสัตว์เลี้ยงหลากหลาย (หมา/ปลาทอง/แฮมสเตอร์/กระต่าย/แมวเล่น — สุ่มไม่ซ้ำ)
+              🐾 เน้นสิ่งมีชีวิต/สัตว์เลี้ยงร่วมซีน (ให้ AI คิดใหม่หลากหลาย ไม่ซ้ำเดิม)
             </div>
             <div class="chip"
               data-val="เน้นเหตุการณ์ทดสอบคาตา/ฟิสิกส์ของจริง (Live Incident & Action Proof — ให้ AI ปรับตามจุดขายสินค้า เช่น น้ำหก/น้ำกระเด็นใส่จริง, โยนหรือกดทับทดสอบความหนึบ/ความนุ่มเด้ง, ดึงสะบัดโชว์ความแข็งแรงต่อหน้ากล้อง)"
@@ -2778,35 +2778,16 @@
       }
     }
 
-    // 16-slot interleaved diversity deck (~62% non-animal natural life, ~38% diverse animals/actions — zero consecutive animal slots, zero "cat walking" spam)
+    // 5 open-ended creative lenses (ZERO hardcoded animal species or fixed props — AI invents fresh scenarios freely, backed by anti-repetition memory)
     const CREATIVE_VARIATION_ANGLES = [
-      '[NON-ANIMAL] มุมที่ 1 (Spontaneous Real-Life Trigger): เปิดด้วยเหตุการณ์จริงตรงหน้า เช่น น้ำกระเด็น/หยดน้ำ/ของตก แล้วหยิบสินค้ามาแก้ปัญหาทันที — รอบนี้ไม่ต้องใส่สัตว์',
-      '[NON-ANIMAL] มุมที่ 2 (Morning Sunlight & Swaying Curtains): แสงแดดเช้าส่องผ่านผ้าม่านพริ้ว ลมพัดเบาๆ สดชื่นเป็นธรรมชาติ — รอบนี้ไม่ต้องใส่สัตว์',
-      '[ANIMAL-DOG] มุมที่ 3 (Curious Dog Barking / Wagging): มีน้องหมาตัวเล็กโผล่หน้าอยากรู้อยากเห็น กระดิกหางหรือเห่าทักเบาๆ ในระยะเบลอฉากหลัง (ถ้าเป็นฉากโกดัง/ห้าง/ริมถนนให้ปรับเป็นคนงานหรือบรรยากาศหน้างานแทน)',
-      '[NON-ANIMAL] มุมที่ 4 (Sensory First-Touch & Reaction): จังหวะสัมผัส/ใช้งานสินค้าจริงแบบเต็มอารมณ์ โฟกัสวัสดุและการใช้งาน — รอบนี้ไม่ต้องใส่สัตว์',
-      '[NON-ANIMAL] มุมที่ 5 (Kitchen Steam / Morning Brew): บรรยากาศใช้ชีวิตจริงในบ้าน เช่น ไอน้ำลอยจากแก้วกาแฟ/อาหารเช้า หรือก๊อกน้ำ/แสงไฟอบอุ่นในฉากหลัง — รอบนี้ไม่ต้องใส่สัตว์',
-      '[ANIMAL-FISH] มุมที่ 6 (Goldfish Tank in Background): มีตู้ปลาทองน้ำใสวางบนชั้นหรือโต๊ะในฉากหลังเบลอๆ เห็นปลาทองว่ายวนพลิ้วสวยๆ สร้างบรรยากาศบ้านมีชีวิต (ถ้าฉากไม่เข้ากับตู้ปลาให้ปรับเป็นแสงแดด/ใบไม้ไหวแทน)',
-      '[NON-ANIMAL] มุมที่ 7 (Everyday Family Backdrop): มีคนในบ้านหรือสมาชิกครอบครัวทำกิจวัตรธรรมดาเดินผ่านชงน้ำ/จัดโต๊ะในฉากหลังเบลอธรรมชาติ — รอบนี้ไม่ต้องใส่สัตว์',
-      '[NON-ANIMAL] มุมที่ 8 (Physics & Durability Proof): พิสูจน์คุณภาพด้วยแรงกระทำจริง เช่น เทน้ำ กดทับ ดึง สะบัด ให้เห็นความแข็งแรงคาตา — รอบนี้ไม่ต้องใส่สัตว์',
-      '[ANIMAL-HAMSTER] มุมที่ 9 (Hamster Running on Wheel): มีกรงหนูแฮมสเตอร์สะอาดๆ วางบนโต๊ะหรือชั้นด้านหลังเบลอๆ เห็นน้องแฮมสเตอร์วิ่งปั่นวงล้อดุ๊กดิ๊ก (ถ้าฉากไม่เข้ากับในบ้านให้ปรับเป็นกิจกรรมคนรอบข้างแทน)',
-      '[NON-ANIMAL] มุมที่ 10 (After-Work Cozy Evening): บรรยากาศช่วงเย็น/เลิกงานกลับมาพักผ่อน แสงอบอุ่นสบายตา — รอบนี้ไม่ต้องใส่สัตว์',
-      '[ANIMAL-RABBIT] มุมที่ 11 (Fluffy Rabbit Hopping / Nibbling): มีน้องกระต่ายขนฟูนั่งเคี้ยวขนมหรือกระโดดดุ๊กดิ๊กเบาๆ ด้านข้างห้องในระยะเบลอธรรมชาติ (ถ้าฉากไม่เข้ากับในบ้านให้ปรับเป็นบรรยากาศธรรมชาติแทน)',
-      '[NON-ANIMAL] มุมที่ 12 (Rainy Window / Outdoor Breeze): บรรยากาศฝนโปรยปรายนอกหน้าต่าง หรือต้นไม้ใบไม้ไหวตามลมด้านนอก — รอบนี้ไม่ต้องใส่สัตว์',
-      '[NON-ANIMAL] มุมที่ 13 (Before-vs-After Instant Contrast): เปิดด้วยสภาพก่อนใช้ที่ยุ่งยาก/ไม่เรียบร้อย แล้วเปลี่ยนเป็นเรียบร้อยสะดวกขึ้นทันตา — รอบนี้ไม่ต้องใส่สัตว์',
-      '[ANIMAL-CAT] มุมที่ 14 (Playful Cat Lounging or Batting Toy): มีน้องแมวนอนบิดขี้เกียจบนเบาะ/โซฟา หรือใช้เท้าเขี่ยของเล่นเล่นอยู่ด้านหลังระยะเบลอ (ไม่ใช่แค่เดินผ่านทื่อๆ และถ้าฉากไม่เข้ากับในบ้านให้ปรับเป็นบรรยากาศหน้างานแทน)',
-      '[NON-ANIMAL] มุมที่ 15 (Fresh Unpack / Active Workplace): จังหวะแกะของใหม่สดๆ หรือมีคนงานยกกล่อง/แพ็กของ/ลูกค้าเดินเลือกซื้อด้านหลังในระยะเบลอ — รอบนี้ไม่ต้องใส่สัตว์',
-      '[ANIMAL-DOGS] มุมที่ 16 (Playful Dogs / Puppy Chasing Ball): มีน้องหมาวิ่งเล่นคาบลูกบอลหรือเล่นหยอกกันสนุกๆ อยู่ด้านหลังระยะเบลอธรรมชาติ (ถ้าฉากไม่เข้ากับในบ้านให้ปรับเป็นกิจกรรมหน้างานแทน)'
+      '[NON-ANIMAL] เลนส์ที่ 1 (Live Spontaneous Moment): เปิดด้วยเหตุการณ์จริงที่เกิดขึ้นสดๆ ตรงหน้าแล้วใช้สินค้าจัดการทันที — ให้ AI คิดเหตุการณ์ใหม่เองอย่างอิสระให้เข้ากับสินค้าและสถานที่จริง (รอบนี้ไม่ต้องใส่สัตว์)',
+      '[NON-ANIMAL] เลนส์ที่ 2 (Natural Atmosphere & Environment): เน้นบรรยากาศธรรมชาติ แสง ลม อากาศ เสียงแวดล้อม หรือช่วงเวลาของวันที่สมจริงในสถานที่ใช้งานของสินค้านั้น — ให้ AI คิดเองอย่างอิสระ (รอบนี้ไม่ต้องใส่สัตว์)',
+      '[NON-ANIMAL] เลนส์ที่ 3 (Human Daily Life & Background Activity): มีผู้คนรอบข้างหรือกิจวัตรชีวิตประจำวันดำเนินอยู่ในฉากหลังระยะเบลออย่างเป็นธรรมชาติ — ให้ AI คิดสถานการณ์ชีวิตจริงเองอย่างอิสระให้เข้ากับสถานที่และแนวคลิป (รอบนี้ไม่ต้องใส่สัตว์)',
+      '[ANIMAL-OPEN] เลนส์ที่ 4 (Open-Ended Living Creature / Pet Presence): มีสิ่งมีชีวิตหรือสัตว์เลี้ยงในฉากหลัง/ด้านข้างระยะเบลอแบบเป็นธรรมชาติ — ให้ AI คิดชนิดและพฤติกรรมที่หลากหลายอย่างอิสระตามความสมจริงของบริบทไทย (ห้ามยึดติดแค่ชนิดเดียวหรือท่าเดินผ่านซ้ำๆ และห้ามซ้ำกับรายการคลิปก่อนหน้า; ถ้าฉากเป็นสถานที่ที่ไม่เหมาะกับสัตว์เลี้ยงให้ปรับเป็นชีวิตชีวาของสถานที่นั้นแทน)',
+      '[NON-ANIMAL] เลนส์ที่ 5 (Raw Everyday Routine & Before/After Contrast): เปิดด้วยจังหวะใช้งานจริงในชีวิตประจำวันหรือสภาพก่อน-หลังแบบไม่ปรุงแต่งให้เห็นความต่างทันที — ให้ AI คิดโมเมนต์ใหม่เองอย่างอิสระ (รอบนี้ไม่ต้องใส่สัตว์)'
     ];
-    const PET_VARIATION_SEEDS = [
-      'น้องหมาตัวเล็กโผล่หน้าอยากรู้อยากเห็น กระดิกหางหรือเห่าทักเบาๆ ในระยะเบลอฉากหลัง (Dog barking / wagging curiously)',
-      'ตู้ปลาทองน้ำใสวางบนชั้น/โต๊ะด้านหลังเบลอๆ เห็นปลาทองว่ายวนพลิ้วสวยๆ (Goldfish swimming peacefully in a clear tank)',
-      'กรงหนูแฮมสเตอร์สะอาดๆ ด้านหลังเบลอๆ เห็นน้องแฮมสเตอร์วิ่งปั่นวงล้อดุ๊กดิ๊ก (Hamster running playfully on a wheel)',
-      'น้องกระต่ายขนฟูนั่งเคี้ยวขนมหรือกระโดดดุ๊กดิ๊กเบาๆ ด้านข้างห้องระยะเบลอ (Fluffy rabbit hopping / nibbling)',
-      'น้องแมวนอนบิดขี้เกียจบนเบาะ/โซฟา หรือใช้เท้าเขี่ยของเล่นเล่นด้านหลังเบลอๆ (Cat lounging / batting a toy — NOT plain walking)',
-      'น้องหมาวิ่งเล่นคาบลูกบอลหรือหยอกกันสนุกๆ ด้านหลังระยะเบลอ (Playful puppies / dogs playing with a ball)'
-    ];
+    const RECENT_SCENARIOS_KEY = 'ugc_recent_scenarios_v1';
     let lastScenarioIdx = -1;
-    let lastPetIdx = -1;
     let lastHookArchetypeIdx = -1;
 
     function pickRotatingIndex(storageKey, length, memFallbackIdx, setMemIdx) {
@@ -2830,9 +2811,39 @@
       return CREATIVE_VARIATION_ANGLES[idx];
     }
 
-    function pickNextPetSeed() {
-      const idx = pickRotatingIndex('ugc_pet_rot_idx', PET_VARIATION_SEEDS.length, lastPetIdx, (v) => { lastPetIdx = v; });
-      return PET_VARIATION_SEEDS[idx];
+    function getRecentScenarios() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(RECENT_SCENARIOS_KEY) || '[]');
+        return Array.isArray(raw) ? raw.filter(x => typeof x === 'string' && x.trim()).slice(0, 12) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function recordRecentScenario(d) {
+      if (!d || typeof d !== 'object') return;
+      let text = '';
+      if (Array.isArray(d.specs)) {
+        const row = d.specs.find(s => /องค์ประกอบความมีชีวิตชีวา|สถานการณ์ธรรมชาติ/i.test(String(s?.label || '')));
+        if (row && row.value) text = String(row.value).trim();
+      }
+      if (!text && d.kling_master_prompt) {
+        const m = String(d.kling_master_prompt).match(/\[Living Background[^\]]*\]:\s*([^\n]+)/i);
+        if (m && m[1]) text = m[1].trim();
+      }
+      text = text.replace(/\s+/g, ' ').slice(0, 140).trim();
+      if (!text) return;
+      try {
+        const list = getRecentScenarios().filter(item => item !== text);
+        list.unshift(text);
+        localStorage.setItem(RECENT_SCENARIOS_KEY, JSON.stringify(list.slice(0, 12)));
+      } catch (_) {}
+    }
+
+    function buildAntiRepeatScenarioNote() {
+      const recent = getRecentScenarios();
+      if (!recent.length) return '';
+      return `\n🚫 สถานการณ์/บรรยากาศที่ใช้ไปแล้วในคลิปล่าสุด (ห้ามซ้ำไอเดีย ห้ามซ้ำชนิดสัตว์ ห้ามซ้ำท่าทางเดิม — ต้องคิดสถานการณ์ใหม่ที่ไม่ซ้ำเลย!):\n${recent.map((s, i) => `  ${i + 1}. ${s}`).join('\n')}`;
     }
 
     const HOOK_OPENING_ARCHETYPES = [
@@ -2899,7 +2910,7 @@
   ห้ามยึดติดหรือวนใช้แต่ฉากตัวอย่างเดิมๆ ซ้ำไปซ้ำมา! แต่ให้คุณวิเคราะห์ "สินค้าในภาพคืออะไร + ใช้แก้ปัญหาอะไร + ใช้ในสถานที่และช่วงเวลาไหนได้บ้าง" แล้ว **คิดค้นสถานการณ์ชีวิตจริง (Micro-Story) และองค์ประกอบเคลื่อนไหวเสริมในฉาก (Ambient Life / Secondary Motion) ที่สดใหม่และเข้ากับสินค้านั้นโดยเฉพาะ** โดยเลือกพลิกแพลงจากหลากหลายมิติ เช่น:
   1) **มิติช่วงเวลาและอารมณ์ชีวิตจริง (Real-Life Moments):** เช่น จังหวะตื่นเช้าบิดขี้เกียจรับแดดอุ่น, จังหวะเลิกงานกลับมาเหนื่อยๆ แล้วทิ้งตัวพักผ่อน, จังหวะวันหยุดฝนตกนอกหน้าต่างนั่งชิลจิบเครื่องดื่ม, จังหวะเช้าเร่งรีบแต่งตัวหน้ากระจกก่อนออกจากบ้าน, จังหวะเพิ่งอาบน้ำเสร็จหน้ากระจกมีไอน้ำจางๆ, หรือจังหวะจัดห้อง/ทำกับข้าว/ตั้งวงกินข้าวร้อนๆ ควันฉุย
   2) **มิติเหตุการณ์พิสูจน์การใช้งานจริง (Spontaneous Action & Incident Proof):** เช่น เผลอทำน้ำหก/น้ำกระเด็น/คราบเลอะแล้วสินค้าช่วยรับจบได้ทันที, ของตกหรือแรงกระแทก, การดึง-ก้าวเหยียบ-ทิ้งตัวนั่ง-บิด-พับ-สวมใส่เดินจริง เพื่อพิสูจน์คุณภาพด้วยภาพแทนคำพูด
-  3) **มิติบรรยากาศธรรมชาติ & ชีวิตชีวาหลากหลาย (Varied Natural Ambience & Life):** สลับให้หลากหลายทุกคลิปตามโจทย์ประจำรอบที่ระบบส่งให้ — ไม่จำเป็นต้องมีสัตว์ทุกคลิป (ส่วนใหญ่ใช้แสงแดด ม่านพริ้ว ไอน้ำ หยดน้ำ ฝน หรือคนในบ้าน/คนงานด้านหลัง) และรอบที่มีสัตว์เลี้ยงก็ให้หลากหลายชนิดและท่าทาง (เช่น น้องหมาเห่าทัก/เล่นลูกบอล, ปลาทองว่ายในตู้, หนูแฮมสเตอร์วิ่งวงล้อ, กระต่ายดุ๊กดิ๊ก, หรือแมวนอนเล่นของเล่น) — **ห้ามวนใช้แต่ "แมวเดินผ่าน" ซ้ำทุกคลิปเด็ดขาด!**
+  3) **มิติบรรยากาศธรรมชาติ & ชีวิตชีวาหลากหลาย (Varied Natural Ambience & Life):** สลับให้หลากหลายไปเรื่อยๆ อย่างอิสระตามบริบทสินค้าและสถานที่จริง ไม่ยึดติดกรอบตัวอย่างเดิมๆ — มีทั้งคลิปที่เน้นบรรยากาศแสง/อากาศ/กิจวัตรคน/เหตุการณ์สด และบางคลิปที่มีสิ่งมีชีวิตหรือสัตว์เลี้ยงหลากหลายชนิดและพฤติกรรมร่วมฉากแบบไม่ซ้ำซาก (ต้องคิดใหม่ทุกครั้งโดยไม่ซ้ำรายการคลิปล่าสุดที่ส่งให้!)
   4) **มิติเบื้องหลังการทำงานจริงสำหรับสายฮาร์ดเซล (Active Workplace Background สำหรับแนว 13–16):** เปลี่ยนบรรยากาศเบื้องหลังให้หลากหลายตามสินค้า เช่น คนงานเดินยกกล่องพัสดุ/เข็นพาเลท, พนักงานกำลังกรีดเปิดลังสินค้าล็อตใหม่สดๆ, โต๊ะแพ็กของกำลังดึงเทปยิงบาร์โค้ดเร่งส่งรถขนส่ง, สายพานโรงงานและทีม QC กำลังเช็กงานด้านหลัง, หรือหน้าร้าน/โชว์รูมที่มีลูกค้าเดินเลือกซื้อของบนเชลฟ์อย่างคึกคักในระยะชัดตื้น (Shallow Depth of Field f/2.8)
   5) **กฎเหล็กเวลาสั่ง AI วิดีโอ:** ต้องนำสถานการณ์และองค์ประกอบมีชีวิตที่คิดได้นี้ ไปเขียนเชื่อมกันให้ครบทั้งใน **บทพูด (ข้อ 1)**, **ตารางกำกับช็อต (ข้อ 2)**, **บล็อก [Living Background & Natural Life Detail] ใน Gemini Omni Video Prompt (ข้อ 3)** และ **Prompt ภาพนิ่ง (ข้อ 3.1–3.3)** โดยควบคุมให้องค์ประกอบเสริมอยู่ในเลเยอร์ฉากหลังหรือด้านข้าง **ห้ามบังหรือทำให้รูปทรง/ลวดลายของสินค้าหลักบิดเบี้ยวเด็ดขาด!**
 - **กรณีเลือกแนวที่ 13–16 (สายฮาร์ดเซลเน้นขาย: โกดัง/โรงงานปล่อยของ, พ่อค้าแม่ค้าตลาดค้าส่ง/หน้าร้าน, พนักงานขายในห้าง/โชว์รูม, คนงานแพ็กของหน้าคลัง):**
@@ -3019,8 +3030,8 @@
       "visual": "Start: ... ➡️ Action: ... ➡️ End State: หยุดนิ่ง Hold 0.5s เห็นสินค้าเต็มตา"
     }
   ],
-  "kling_master_prompt": "[Format]: Photorealistic vertical 9:16 TikTok product video, 10 seconds. Single continuous shot, no scene cuts.\\n\\n[Product Lock]: The product in the attached photo: exact product description (shape, colors, pattern, proportions, size)...\\n\\n[Blocking: Start -> Action -> End State & Lip-Sync Rule]: Starts with ... -> performs natural real-life action ... -> ends in a stable final hold for 0.5s with ... (If presenter face is visible on camera, they actively speak to camera with accurate Thai lip-sync and lively expressions; if voiceover is off-camera, frame strictly hands-and-product / below-chin POV with NO silent face visible).\\n\\n[Living Background & Natural Life Detail]: Authentic ambient life matching the assigned scenario seed for this run (vary naturally between non-animal ambience like sunlight/steam/curtains/people and diverse pet/life details like barking dog, goldfish tank, hamster wheel, hopping rabbit, or lounging/playing cat — NEVER repeat a generic walking cat in every clip) — kept natural in the background or supporting layer without obstructing or distorting the hero product.\\n\\n[Scene, Material Lighting & Color Clarity (DirectorSKILL)]: ... (specify Shallow Raking Light / Travelling Softbox Highlight / Edge Rim Light matching the product surface). Rich vivid natural colors, crisp high-clarity daylight exposure, clean accurate white balance, tack-sharp product detail (NEVER flat, muddy, dull, or grey-cast).\\n\\n[Spatial & Aspect]: Vertical 9:16 frame, safe margins top 12% and bottom 20% clear...\\n\\n[Camera & Continuous Framing Shift (video-shotcraft)]: 35mm / 100mm macro lens, smooth continuous framing shift in ONE uninterrupted shot (e.g., tight macro detail transitioning smoothly via pull-back or gentle 20–30° orbital arc into medium shot and steady 0.5s end hold), zero scene cuts, zero handheld shake...\\n\\n[Audio & Real-Sound Foley (earshot)]: Authentic physical material foley + subtle natural ambient sound (no background music) + [Crystal-clear studio-grade close-mic Thai voice acting direction with crisp articulation, zero room echo, zero muffled audio, high inner energy matching the style] (10s): \\"ใส่บทพูดภาษาไทยตรงกับ voiceover_10s ทุกคำที่นี่\\"\\n\\n[Instance-Level Negatives (DirectorSKILL)]: No text, no on-screen text, no captions, no subtitles, no Thai letters on screen, no logos, no watermarks, no background music, no room echo, no muffled audio, no muddy or grey-cast colors, no silent person smiling with a closed motionless mouth while voiceover plays, no frozen ventriloquist face, no lighting rig reflected, no deformed hands, no extra fingers, no object morphing, no distorted product.",
-  "keyframe_image_prompt": "Photorealistic vertical 9:16 start-frame photo for a TikTok product video. Use the attached product photo(s) as the exact product reference (same shape, colors, pattern, proportions, size)... Scene & Living Background: ... (matching the assigned scenario seed for this run — vary naturally between non-animal ambience and diverse pet/life details, NEVER repeat a generic walking cat in every clip) ... Person & starting pose: ... Camera: ... lens ... Lighting & Color Clarity: ... (material-specific), rich vivid natural colors, crisp well-exposed daylight, clean white balance, tack-sharp product focus (never muddy, flat, or grey-cast). Keep top 12% and bottom 20% free of key elements. Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
+  "kling_master_prompt": "[Format]: Photorealistic vertical 9:16 TikTok product video, 10 seconds. Single continuous shot, no scene cuts.\\n\\n[Product Lock]: The product in the attached photo: exact product description (shape, colors, pattern, proportions, size)...\\n\\n[Blocking: Start -> Action -> End State & Lip-Sync Rule]: Starts with ... -> performs natural real-life action ... -> ends in a stable final hold for 0.5s with ... (If presenter face is visible on camera, they actively speak to camera with accurate Thai lip-sync and lively expressions; if voiceover is off-camera, frame strictly hands-and-product / below-chin POV with NO silent face visible).\\n\\n[Living Background & Natural Life Detail]: Authentic, freshly invented ambient life matching the product, location, and this run's creative lens — never copy static examples or repeat recent clips — kept natural in the background or supporting layer without obstructing or distorting the hero product.\\n\\n[Scene, Material Lighting & Color Clarity (DirectorSKILL)]: ... (specify Shallow Raking Light / Travelling Softbox Highlight / Edge Rim Light matching the product surface). Rich vivid natural colors, crisp high-clarity daylight exposure, clean accurate white balance, tack-sharp product detail (NEVER flat, muddy, dull, or grey-cast).\\n\\n[Spatial & Aspect]: Vertical 9:16 frame, safe margins top 12% and bottom 20% clear...\\n\\n[Camera & Continuous Framing Shift (video-shotcraft)]: 35mm / 100mm macro lens, smooth continuous framing shift in ONE uninterrupted shot (e.g., tight macro detail transitioning smoothly via pull-back or gentle 20–30° orbital arc into medium shot and steady 0.5s end hold), zero scene cuts, zero handheld shake...\\n\\n[Audio & Real-Sound Foley (earshot)]: Authentic physical material foley + subtle natural ambient sound (no background music) + [Crystal-clear studio-grade close-mic Thai voice acting direction with crisp articulation, zero room echo, zero muffled audio, high inner energy matching the style] (10s): \\"ใส่บทพูดภาษาไทยตรงกับ voiceover_10s ทุกคำที่นี่\\"\\n\\n[Instance-Level Negatives (DirectorSKILL)]: No text, no on-screen text, no captions, no subtitles, no Thai letters on screen, no logos, no watermarks, no background music, no room echo, no muffled audio, no muddy or grey-cast colors, no silent person smiling with a closed motionless mouth while voiceover plays, no frozen ventriloquist face, no lighting rig reflected, no deformed hands, no extra fingers, no object morphing, no distorted product.",
+  "keyframe_image_prompt": "Photorealistic vertical 9:16 start-frame photo for a TikTok product video. Use the attached product photo(s) as the exact product reference (same shape, colors, pattern, proportions, size)... Scene & Living Background: ... (authentic, freshly invented ambient life matching the product, location, and this run's creative lens — never copy static examples or repeat recent clips) ... Person & starting pose: ... Camera: ... lens ... Lighting & Color Clarity: ... (material-specific), rich vivid natural colors, crisp well-exposed daylight, clean white balance, tack-sharp product focus (never muddy, flat, or grey-cast). Keep top 12% and bottom 20% free of key elements. Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
   "end_frame_image_prompt": "Photorealistic vertical 9:16 end-frame photo, the final held moment of the same video. Same person, same outfit, same location, same living background ambience, same lighting and the exact same product as the start frame... Moment: (End State of the last shot) ... Camera: ... Negatives: no text, no captions, no logos, no watermarks, no extra products, natural hands with five fingers.",
   "storyboard_grid_prompt": "Single storyboard sheet, 5 photorealistic panels: top row 3 panels, bottom row 2 panels, each panel vertical 9:16, thin white gutters. Same product (exactly as the attached photos), same person, same location, same living background elements and lighting in every panel. Panel 1: ... Panel 2: ... Panel 3: ... Panel 4: ... Panel 5: ... No text, no numbers, no captions, no logos anywhere in the image.",
   "cover_headlines": [
@@ -3151,8 +3162,8 @@ ${itemCountLockNote}
         ? `\n🎯 มุมลูกค้าที่ตารางรายเดือนกำหนดไว้ (ต้องยึดมุมนี้เป็นหลักทั้งบทพูด ฮุค ช็อตเปิด และ Video Prompt — ห้ามเปลี่ยนไปมุมอื่น): ${activePlanAngle.code} ${activePlanAngle.label} | ลูกค้า: ${activePlanAngle.persona} | พฤติกรรมการซื้อ: ${activePlanAngle.behavior} | สิ่งที่ลูกค้ากลัวและต้องพิสูจน์ให้เห็นในคลิป: ${activePlanAngle.objection} | ช็อตเปิด 2 วินาทีแรก: ${activePlanAngle.visual} | แนวทางประโยคเปิด (ห้ามก๊อปคำซ้ำตรงตัว และห้ามใช้คำว่า "จะรอดหรือร่วง" ให้แต่งประโยคเปิดใหม่ให้สดเข้ากับสูตรฮุคประจำรอบ): "${safePlanHookHint}"`
         : '';
 
-      const isPetChipSelected = /สัตว์เลี้ยง|Playful Diverse Pets|Playful Pets/i.test(selectedLivelyStyle);
-      const petSeedThisRun = isPetChipSelected ? pickNextPetSeed() : '';
+      const isPetChipSelected = /สิ่งมีชีวิต|สัตว์เลี้ยง|Open-Ended Living Creature|Playful Diverse Pets|Playful Pets/i.test(selectedLivelyStyle);
+      const antiRepeatNote = buildAntiRepeatScenarioNote();
 
       let livelyInstruction = '';
       if (customLively) {
@@ -3160,11 +3171,11 @@ ${itemCountLockNote}
       } else if (selectedLivelyStyle === 'none') {
         livelyInstruction = 'องค์ประกอบเสริมในฉาก: ไม่ต้องใส่สัตว์เลี้ยงหรือคนเดินผ่านฉากหลัง ให้โฟกัสที่ผู้รีวิวและตัวสินค้าหลักล้วนๆ';
       } else if (isPetChipSelected) {
-        livelyInstruction = `องค์ประกอบความมีชีวิตชีวา (โหมดสัตว์เลี้ยงหลากหลาย — สุ่มหมุนประจำรอบนี้): ให้ใช้ "${petSeedThisRun}" เป็นองค์ประกอบเสริมในฉากหลัง/ด้านข้างระยะเบลออย่างเป็นธรรมชาติ (ห้ามซ้ำแต่แมวเดินผ่าน! ถ้าสถานที่จริงของแนวคลิปไม่เข้ากับสัตว์ชนิดนี้ ให้ปรับให้กลมกลืนหรือใช้บรรยากาศจริงของสถานที่นั้นแทน) แล้วผูกเข้ากับบทพูด ตารางกำกับช็อต บล็อก [Living Background & Natural Life Detail] และ Prompt 3.1–3.3 โดยห้ามบังหรือบิดเบี้ยวรูปทรงสินค้าหลัก`;
+        livelyInstruction = `องค์ประกอบความมีชีวิตชีวา (โหมดสิ่งมีชีวิต/สัตว์เลี้ยงแบบเปิดกว้าง): ให้ AI คิดชนิดสิ่งมีชีวิตหรือสัตว์เลี้ยงและพฤติกรรมที่หลากหลายอย่างอิสระให้สมจริงกับบริบทไทยและสถานที่ของสินค้านั้น (ห้ามวนซ้ำชนิดหรือท่าทางเดิมจากคลิปก่อนหน้า!) ผูกเข้ากับบทพูด ตารางกำกับช็อต บล็อก [Living Background & Natural Life Detail] และ Prompt 3.1–3.3 โดยอยู่ในระยะเบลอฉากหลังหรือด้านข้าง ห้ามบังหรือบิดเบี้ยวรูปทรงสินค้าหลัก${antiRepeatNote}`;
       } else if (selectedLivelyStyle === 'auto') {
-        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติ (Auto Diversity Deck — รอบนี้ระบบหมุนได้โจทย์: "${randomAngle}"): ให้ยึดโจทย์บรรยากาศประจำรอบนี้เป็นหลักเป๊ะๆ เพื่อให้แต่ละคลิปหลากหลายไม่ซ้ำกัน! ห้ามยัดแมวเดินผ่านซ้ำในรอบที่โจทย์ไม่ได้ระบุสัตว์ และถ้าสถานที่จริงของแนวคลิปไม่เข้ากับสัตว์เลี้ยงในบ้าน (เช่น โกดัง/ห้าง/ริมถนน) ให้ปรับเป็นบรรยากาศมีชีวิตของสถานที่นั้นแทน (ห้ามเอาฉากที่ไม่เข้ากับสินค้ามาใส่ เช่น พรมครัวต้องอยู่ในครัว!) แล้วใส่ลงในบทพูด ตารางกำกับช็อต บล็อก [Living Background & Natural Life Detail] และ Prompt 3.1–3.3`;
+        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติ (Auto Open-Ended — เลนส์กว้างประจำรอบนี้: "${randomAngle}"): ให้ AI คิดสถานการณ์ใหม่เองอย่างอิสระภายในเลนส์กว้างนี้ ให้เข้ากับสินค้าและสถานที่ใช้งานจริงของสินค้านั้น! ไม่ยึดติดกรอบตัวอย่างเดิมๆ และห้ามซ้ำไอเดียกับรายการคลิปล่าสุดด้านล่าง แล้วใส่ลงในบทพูด ตารางกำกับช็อต บล็อก [Living Background & Natural Life Detail] และ Prompt 3.1–3.3${antiRepeatNote}`;
       } else {
-        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติที่เลือก: ${selectedLivelyStyle} (รอบนี้ใช้ "${randomAngle}" — ให้ปรับแต่งให้เข้ากับสถานที่ใช้งานจริงของสินค้าและแนวคลิปข้อ 3 เสมอ ห้ามยัดแมวเดินผ่านซ้ำถ้าโจทย์ไม่ได้ระบุ แล้วผูกเข้ากับบทพูด ตารางกำกับช็อต บล็อก [Living Background & Natural Life Detail] และ Prompt ภาพนิ่ง 3.1-3.3)`;
+        livelyInstruction = `องค์ประกอบความมีชีวิตชีวาและสถานการณ์ธรรมชาติที่เลือก: ${selectedLivelyStyle} (เลนส์ประจำรอบนี้: "${randomAngle}" — ให้คิดรายละเอียดสดใหม่ให้เข้ากับสถานที่ใช้งานจริงของสินค้าและแนวคลิปข้อ 3 โดยห้ามซ้ำรายการคลิปล่าสุดด้านล่าง แล้วผูกเข้ากับบทพูด ตารางกำกับช็อต บล็อก [Living Background & Natural Life Detail] และ Prompt ภาพนิ่ง 3.1-3.3)${antiRepeatNote}`;
       }
 
       const userPromptParts = [];
@@ -3499,6 +3510,9 @@ ${itemCountLockNote}
 
     function renderOutput(d, usedModel = 'gemini-3.6-flash (ตัวอย่าง)', failedModels = []) {
       document.getElementById('outputArea').classList.add('show');
+      if (!String(usedModel || '').includes('ตัวอย่าง')) {
+        recordRecentScenario(d);
+      }
       const badgeEl = document.getElementById('modelUsedBadge');
       if (badgeEl) {
         if (failedModels && failedModels.length > 0) {
